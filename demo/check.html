@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine check</title>
+  <style>html,body{margin:0;background:#16181c;color:#ddd;font:13px system-ui}canvas{display:block;width:100vw;height:100vh}#hud{position:fixed;left:8px;top:6px}</style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="hud"></div>
+  <!-- The bare engine, no UI. ?base=/@fs/<repo>/dist/app/anatomy/ (native, quantized) or /anatomy/ (web, meshopt),
+       ?lod=mobile|high. `npm run demo`, then open /check.html. window.explorer is exposed for scripted checks
+       (scripts/browser_check.mjs). -->
+  <script type="module" src="./check.js"></script>
+</body>
+</html>

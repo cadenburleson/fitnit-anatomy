@@ -1,0 +1,1165 @@
+{
+  "frontalis": {
+    "description": "Thin muscle sheet under the forehead skin, the front belly of the scalp muscle. It raises the eyebrows and creases the forehead.",
+    "origin": "Epicranial aponeurosis (galea aponeurotica)",
+    "insertion": "Skin and subcutaneous tissue of the eyebrows and forehead",
+    "actions": ["Eyebrow elevation", "Forehead wrinkling"],
+    "review": false
+  },
+  "occipitalis": {
+    "description": "Small muscle at the back of the skull, the rear belly of the scalp muscle. It pulls the scalp backward and anchors the tendon sheet that frontalis pulls against.",
+    "origin": "Lateral two-thirds of the superior nuchal line of the occipital bone and mastoid part of the temporal bone",
+    "insertion": "Epicranial aponeurosis",
+    "actions": ["Scalp retraction", "Tenses the epicranial aponeurosis"],
+    "review": false
+  },
+  "epicranial_aponeurosis": {
+    "description": "Tough, flat tendon sheet over the top of the skull that joins the forehead muscle (frontalis) to the muscle at the back of the head (occipitalis).",
+    "origin": "Occipitalis bellies and, between them, the external occipital protuberance and highest nuchal lines",
+    "insertion": "Frontalis bellies in front; thins out over the temporal fascia at the sides",
+    "actions": ["Links frontalis and occipitalis into one scalp muscle", "Transmits pull between the front and back of the scalp", "Forms the tough middle layer of the scalp"],
+    "review": false
+  },
+  "temporalis": {
+    "description": "Fan-shaped chewing muscle on the side of the head over the temple. It closes the jaw and pulls it backward; you can feel it bulge when you clench.",
+    "origin": "Temporal fossa below the inferior temporal line and deep surface of the temporal fascia",
+    "insertion": "Coronoid process and anterior border of the ramus of the mandible",
+    "actions": ["Jaw elevation (closing)", "Jaw retraction (posterior fibres)", "Side-to-side grinding"],
+    "review": false
+  },
+  "masseter": {
+    "description": "Thick chewing muscle on the side of the jaw, running from the cheekbone to the jaw angle. Its superficial and deep parts clamp the jaw shut when you bite or clench.",
+    "origin": "Zygomatic arch: superficial part from the maxillary process of the zygomatic bone and anterior two-thirds of the arch; deep part from the posterior third and deep surface of the arch",
+    "insertion": "Lateral surface of the ramus and angle of the mandible",
+    "actions": ["Jaw elevation (closing)", "Jaw protrusion (superficial part)", "Jaw retraction (deep part)"],
+    "review": false
+  },
+  "orbicularis_oculi": {
+    "description": "Ring of muscle around the eye that spreads into the eyelids. It closes the eyelids, from a light blink to a hard squeeze.",
+    "origin": "Medial orbital margin (nasal part of frontal bone, frontal process of maxilla), medial palpebral ligament and lacrimal bone",
+    "insertion": "Skin around the orbit, lateral palpebral raphe and tarsal plates of the eyelids",
+    "actions": ["Eyelid closure", "Gentle blinking (palpebral part)", "Forceful squeezing shut (orbital part)", "Assists tear drainage (lacrimal part)"],
+    "review": false
+  },
+  "orbicularis_oris": {
+    "description": "Ring of muscle fibres inside the lips. It closes, purses and presses the lips together, as when breathing out through pursed lips.",
+    "origin": "Modiolus at the corners of the mouth, with deep slips from the maxilla and mandible near the midline",
+    "insertion": "Skin and mucous membrane of the lips",
+    "actions": ["Lip closure", "Lip protrusion (puckering)", "Presses the lips against the teeth"],
+    "review": false
+  },
+  "zygomaticus_major": {
+    "description": "Strap running from the cheekbone to the corner of the mouth. It pulls the mouth corner up and outward to form a smile.",
+    "origin": "Lateral surface of the zygomatic bone",
+    "insertion": "Angle of the mouth (modiolus)",
+    "actions": ["Draws the corner of the mouth up and outward", "Smiling and laughing"],
+    "review": false
+  },
+  "zygomaticus_minor": {
+    "description": "Small strap beside zygomaticus major, running from the cheekbone to the upper lip. It lifts the upper lip.",
+    "origin": "Lateral surface of the zygomatic bone, in front of zygomaticus major",
+    "insertion": "Skin and muscle of the upper lip",
+    "actions": ["Upper lip elevation", "Deepens the nasolabial fold"],
+    "review": false
+  },
+  "levator_labii_superioris": {
+    "description": "Flat muscle running from just below the eye socket to the upper lip. It raises the upper lip and turns it outward.",
+    "origin": "Infraorbital margin of the maxilla and zygomatic bone, above the infraorbital foramen",
+    "insertion": "Skin and muscle of the upper lip",
+    "actions": ["Upper lip elevation", "Upper lip eversion"],
+    "review": false
+  },
+  "nasalis": {
+    "description": "Small muscle across the bridge and side of the nose. One part narrows the nostril and the other flares it, as in hard breathing.",
+    "origin": "Maxilla beside the nasal notch (transverse part) and above the lateral incisor (alar part)",
+    "insertion": "Transverse part: aponeurosis over the bridge of the nose; alar part: alar cartilage of the nostril",
+    "actions": ["Nostril compression (transverse part)", "Nostril flaring (alar part)"],
+    "review": false
+  },
+  "procerus": {
+    "description": "Small muscle over the bridge of the nose between the eyebrows. It pulls the inner brows down and makes horizontal wrinkles across the nose bridge.",
+    "origin": "Fascia over the lower nasal bone and upper lateral nasal cartilage",
+    "insertion": "Skin between the eyebrows (glabella)",
+    "actions": ["Pulls the inner eyebrows down", "Wrinkles the skin over the nose bridge"],
+    "review": false
+  },
+  "buccinator": {
+    "description": "Flat muscle forming the wall of the cheek, deep to the other face muscles. It holds the cheek against the teeth during chewing and pushes air out when blowing.",
+    "origin": "Alveolar processes of the maxilla and mandible opposite the molar teeth, and the pterygomandibular raphe",
+    "insertion": "Modiolus at the angle of the mouth, blending into orbicularis oris",
+    "actions": ["Presses the cheek against the teeth", "Keeps food between the teeth while chewing", "Expels air from the cheeks (blowing)"],
+    "review": false
+  },
+  "risorius": {
+    "description": "Thin, variable muscle running from the cheek fascia to the corner of the mouth. It pulls the mouth corner straight sideways, as in a tight grin.",
+    "origin": "Parotid fascia and fascia over the masseter",
+    "insertion": "Angle of the mouth (modiolus)",
+    "actions": ["Draws the corner of the mouth sideways", "Widens the mouth (grinning)"],
+    "review": true,
+    "review_note": "Highly variable muscle: often thin, sometimes absent, and its fascial origin differs between individuals and sources."
+  },
+  "depressor_anguli_oris": {
+    "description": "Triangular muscle running from the jawline up to the corner of the mouth. It pulls the mouth corner downward, as in a frown or grimace.",
+    "origin": "Oblique line of the mandible, below the canine and premolar teeth",
+    "insertion": "Angle of the mouth (modiolus)",
+    "actions": ["Pulls the corner of the mouth down", "Frowning"],
+    "review": false
+  },
+  "depressor_labii_inferioris": {
+    "description": "Small square muscle between the chin and lower lip. It pulls the lower lip down and slightly outward.",
+    "origin": "Oblique line of the mandible between the mental symphysis and the mental foramen",
+    "insertion": "Skin and mucous membrane of the lower lip",
+    "actions": ["Lower lip depression", "Draws the lower lip slightly sideways", "Lower lip eversion"],
+    "review": false
+  },
+  "mentalis": {
+    "description": "Small muscle at the tip of the chin. It lifts and wrinkles the chin skin and pushes the lower lip up and out.",
+    "origin": "Incisive fossa of the mandible",
+    "insertion": "Skin of the chin",
+    "actions": ["Raises and wrinkles the chin skin", "Lower lip protrusion (pouting)"],
+    "review": false
+  },
+  "sternocleidomastoid": {
+    "description": "Thick strap on the side of the neck, from the breastbone and collarbone to behind the ear. It turns the head to the opposite side, tilts it to the same side and flexes the neck.",
+    "origin": "Sternal head: front of the manubrium of the sternum; clavicular head: medial third of the clavicle",
+    "insertion": "Mastoid process of the temporal bone and lateral half of the superior nuchal line",
+    "actions": ["Head rotation to the opposite side", "Neck side-bending to the same side", "Neck flexion (both sides together)", "Assists forced inhalation"],
+    "review": false
+  },
+  "sternohyoid": {
+    "description": "Thin strap muscle at the front of the throat, from the breastbone up to the hyoid bone. It pulls the hyoid down after swallowing.",
+    "origin": "Posterior surface of the manubrium of the sternum and medial end of the clavicle",
+    "insertion": "Lower border of the body of the hyoid bone",
+    "actions": ["Hyoid depression", "Steadies the hyoid bone"],
+    "review": false
+  },
+  "omohyoid": {
+    "description": "Thin two-bellied strap running from the top of the shoulder blade to the hyoid bone, crossing the side of the neck. It pulls the hyoid down and steadies it.",
+    "origin": "Superior border of the scapula near the suprascapular notch (inferior belly)",
+    "insertion": "Lower border of the body of the hyoid bone (superior belly); the bellies meet at an intermediate tendon held to the clavicle by a fascial sling",
+    "actions": ["Hyoid depression", "Draws the hyoid back and steadies it"],
+    "review": false
+  },
+  "sternothyroid": {
+    "description": "Strap muscle lying under sternohyoid, from the breastbone to the thyroid cartilage (Adam's apple). It pulls the voice box down after swallowing.",
+    "origin": "Posterior surface of the manubrium of the sternum and first costal cartilage",
+    "insertion": "Oblique line of the thyroid cartilage",
+    "actions": ["Larynx depression", "Returns the larynx to rest after swallowing"],
+    "review": false
+  },
+  "digastric": {
+    "description": "Two-bellied muscle under the jaw, slung from behind the ear to the chin through a tendon loop on the hyoid bone. It opens the jaw and lifts the hyoid in swallowing.",
+    "origin": "Posterior belly: mastoid notch of the temporal bone; anterior belly: digastric fossa of the mandible",
+    "insertion": "Intermediate tendon, held to the body and greater horn of the hyoid bone by a fibrous sling",
+    "actions": ["Jaw depression (mouth opening)", "Hyoid elevation during swallowing"],
+    "review": false
+  },
+  "mylohyoid": {
+    "description": "Flat sheet forming the muscular floor of the mouth between the two sides of the lower jaw. It lifts the floor of the mouth and the hyoid when swallowing.",
+    "origin": "Mylohyoid line of the mandible",
+    "insertion": "Median fibrous raphe and body of the hyoid bone",
+    "actions": ["Elevates the floor of the mouth", "Hyoid elevation during swallowing", "Assists jaw depression"],
+    "review": false
+  },
+  "scalenus_anterior": {
+    "description": "Deep muscle at the front-side of the neck, from the neck vertebrae to the first rib. It bends the neck forward and sideways and lifts the first rib during hard breathing.",
+    "origin": "Anterior tubercles of the transverse processes of C3-C6",
+    "insertion": "Scalene tubercle on the inner border and upper surface of the first rib",
+    "actions": ["Elevates the first rib (inhalation)", "Neck side-bending to the same side", "Neck flexion (both sides together)"],
+    "review": false
+  },
+  "scalenus_medius": {
+    "description": "Largest of the three scalenes, on the side of the neck from the neck vertebrae to the first rib. It tilts the neck sideways and lifts the first rib during hard breathing.",
+    "origin": "Transverse processes of C2-C7 (posterior tubercles)",
+    "insertion": "Upper surface of the first rib, behind the groove for the subclavian artery",
+    "actions": ["Neck side-bending to the same side", "Elevates the first rib (inhalation)"],
+    "review": true,
+    "review_note": "Vertebral levels of origin differ between textbooks (Gray's: C2-C7, sometimes C1; Moore's lists fewer levels). Gray's version given."
+  },
+  "scalenus_posterior": {
+    "description": "Smallest scalene, at the back-side of the neck, running from the lower neck vertebrae to the second rib. It tilts the neck sideways and lifts the second rib during hard breathing.",
+    "origin": "Posterior tubercles of the transverse processes of C4-C6",
+    "insertion": "Outer surface of the second rib",
+    "actions": ["Neck side-bending to the same side", "Elevates the second rib (inhalation)"],
+    "review": true,
+    "review_note": "Vertebral levels of origin differ between textbooks (C4-C6 in Gray's, C5-C7 in others); the muscle is sometimes blended with scalenus medius or absent."
+  },
+  "levator_scapulae": {
+    "description": "Strap from the upper neck vertebrae to the top inner corner of the shoulder blade. It lifts the shoulder blade, as in shrugs, and helps tilt the neck sideways.",
+    "origin": "Transverse processes of C1-C4",
+    "insertion": "Medial border of the scapula from the superior angle to the root of the spine",
+    "actions": ["Scapular elevation", "Scapular downward rotation", "Neck side-bending to the same side (scapula fixed)"],
+    "review": false
+  },
+  "splenius_capitis": {
+    "description": "Broad strap at the back of the neck, under the trapezius, running from the spine up to the skull. It extends the head and turns it to the same side.",
+    "origin": "Lower half of the ligamentum nuchae and spinous processes of C7-T3 (sometimes T4)",
+    "insertion": "Mastoid process of the temporal bone and lateral third of the superior nuchal line",
+    "actions": ["Head and neck extension (both sides together)", "Head rotation to the same side", "Neck side-bending to the same side"],
+    "review": false
+  },
+  "splenius_cervicis": {
+    "description": "Narrow strap at the back of the neck, running from the upper-back spine to the top neck vertebrae. It extends the neck and turns it to the same side.",
+    "origin": "Spinous processes of T3-T6",
+    "insertion": "Posterior tubercles of the transverse processes of C1-C3",
+    "actions": ["Neck extension (both sides together)", "Neck rotation to the same side", "Neck side-bending to the same side"],
+    "review": false
+  },
+  "longus_colli": {
+    "description": "Deep muscle on the front of the neck vertebrae, behind the throat. It flexes the neck and steadies the cervical spine, as in a chin tuck.",
+    "origin": "Anterior surfaces of the bodies of C5-T3 and anterior tubercles of the transverse processes of C3-C5",
+    "insertion": "Anterior tubercle of the atlas, anterior bodies of C2-C4 and anterior tubercles of the transverse processes of C5-C6",
+    "actions": ["Neck flexion", "Stabilises the front of the cervical spine", "Assists neck side-bending and rotation"],
+    "review": false
+  },
+  "longus_capitis": {
+    "description": "Deep muscle on the front of the upper neck, running up to the base of the skull. It nods the head forward and helps keep the head steady on the neck.",
+    "origin": "Anterior tubercles of the transverse processes of C3-C6",
+    "insertion": "Inferior surface of the basilar part of the occipital bone",
+    "actions": ["Head flexion (nodding)", "Steadies the head on the neck"],
+    "review": false
+  },
+  "pectoralis_major_clavicular": {
+    "description": "Upper portion of the main chest muscle, running from the collarbone to the upper arm. It lifts the arm forward and across the body, as in incline presses.",
+    "origin": "Anterior surface of the medial half of the clavicle",
+    "insertion": "Lateral lip of the intertubercular (bicipital) groove of the humerus",
+    "actions": ["Shoulder flexion", "Horizontal adduction", "Shoulder internal rotation", "Shoulder adduction"],
+    "review": false
+  },
+  "pectoralis_major_sternocostal": {
+    "description": "Largest portion of the main chest muscle, fanning from the breastbone and rib cartilages to the upper arm. It pulls the arm across and down toward the body, as in presses and flyes.",
+    "origin": "Anterior surface of the sternum and the upper six costal cartilages",
+    "insertion": "Lateral lip of the intertubercular (bicipital) groove of the humerus",
+    "actions": ["Horizontal adduction", "Shoulder adduction", "Shoulder internal rotation", "Shoulder extension from a raised position"],
+    "review": false
+  },
+  "pectoralis_major_abdominal": {
+    "description": "Lowest fibres of the main chest muscle, arising from the sheath over the upper abs. They pull the arm down and in toward the body, as in high-to-low cable flyes.",
+    "origin": "Anterior layer of the rectus sheath (aponeurosis of the external oblique)",
+    "insertion": "Lateral lip of the intertubercular (bicipital) groove of the humerus, with the deepest and highest fibres of the folded tendon",
+    "actions": ["Shoulder adduction", "Shoulder extension from a raised position", "Shoulder internal rotation"],
+    "review": true,
+    "review_note": "Named as a separate part in Terminologia Anatomica, but it is small and variable and many texts fold it into the sternocostal head."
+  },
+  "pectoralis_minor": {
+    "description": "Small triangular muscle under pectoralis major, from ribs 3-5 to the coracoid process of the shoulder blade. It pulls the shoulder blade forward and down.",
+    "origin": "Outer surfaces of ribs 3-5 near their costal cartilages",
+    "insertion": "Medial border and upper surface of the coracoid process of the scapula",
+    "actions": ["Scapular depression", "Scapular protraction", "Scapular downward rotation", "Raises ribs 3-5 in forced inhalation (scapula fixed)"],
+    "review": false
+  },
+  "serratus_anterior": {
+    "description": "Finger-like slips wrapping the side of the rib cage under the armpit. It pulls the shoulder blade forward around the ribs and rotates it upward for punching, push-ups and overhead reaching.",
+    "origin": "Outer surfaces of the upper eight or nine ribs",
+    "insertion": "Costal (front) surface of the medial border of the scapula, most heavily at the inferior angle",
+    "actions": ["Scapular protraction", "Scapular upward rotation", "Holds the scapula against the rib cage"],
+    "review": false
+  },
+  "subclavius": {
+    "description": "Small muscle tucked under the collarbone, running to the first rib. It holds the collarbone steady against the breastbone during shoulder movement.",
+    "origin": "First rib at its junction with its costal cartilage",
+    "insertion": "Groove on the underside of the middle third of the clavicle",
+    "actions": ["Anchors and depresses the clavicle", "Stabilises the sternoclavicular joint"],
+    "review": false
+  },
+  "external_intercostals": {
+    "description": "Outer layer of muscle between neighbouring ribs, with fibres slanting down and forward. They lift the ribs to expand the chest when breathing in.",
+    "origin": "Lower border of the rib above (eleven muscles on each side)",
+    "insertion": "Upper border of the rib below",
+    "actions": ["Rib elevation during inhalation", "Stiffen the spaces between the ribs"],
+    "review": false
+  },
+  "internal_intercostals": {
+    "description": "Middle layer of muscle between neighbouring ribs, with fibres at right angles to the external intercostals. They mainly pull the ribs down during forced breathing out.",
+    "origin": "Lower border (floor of the costal groove) of the rib and costal cartilage above",
+    "insertion": "Upper border of the rib and costal cartilage below",
+    "actions": ["Rib depression in forced exhalation (part between the bony ribs)", "Rib elevation in inhalation (part between the costal cartilages)", "Stiffen the spaces between the ribs"],
+    "review": true,
+    "review_note": "The exact breathing roles of the intercostal parts are still debated; actions follow the standard Moore's account (interosseous part expiratory, interchondral part inspiratory)."
+  },
+  "trapezius_upper": {
+    "description": "Top portion of the trapezius, running from the skull and neck to the outer collarbone. It shrugs the shoulder blade up and helps rotate it upward when the arm is raised overhead.",
+    "origin": "Medial third of the superior nuchal line, external occipital protuberance and ligamentum nuchae",
+    "insertion": "Posterior border of the lateral third of the clavicle",
+    "actions": ["Scapular elevation (shrugging)", "Scapular upward rotation (with the lower fibres)", "Neck extension and side-bending (scapula fixed)"],
+    "review": false
+  },
+  "trapezius_middle": {
+    "description": "Horizontal fibres of the trapezius between the shoulder blades. They pull the shoulder blades back toward the spine, as in rows and reverse flyes.",
+    "origin": "Spinous processes of approximately C7-T3 and the supraspinous ligament",
+    "insertion": "Medial margin of the acromion and upper lip of the spine of the scapula",
+    "actions": ["Scapular retraction", "Steadies the scapula during pulling and arm raising"],
+    "review": false
+  },
+  "trapezius_lower": {
+    "description": "Lower portion of the trapezius, angling up from the mid-back spine to the shoulder blade. It pulls the shoulder blade down and helps rotate it upward for overhead work.",
+    "origin": "Spinous processes of approximately T4-T12 and the supraspinous ligament",
+    "insertion": "Medial end of the spine of the scapula (via an aponeurosis at its tubercle)",
+    "actions": ["Scapular depression", "Scapular upward rotation (with the upper fibres)", "Scapular retraction"],
+    "review": false
+  },
+  "latissimus_dorsi": {
+    "description": "Broad, flat muscle covering the lower and mid back and attaching to the upper arm. It pulls the arm down and back toward the body, as in pull-ups, pulldowns and rows.",
+    "origin": "Spinous processes of T7-T12, thoracolumbar fascia, posterior iliac crest, lower three or four ribs and often the inferior angle of the scapula",
+    "insertion": "Floor of the intertubercular (bicipital) groove of the humerus",
+    "actions": ["Shoulder extension", "Shoulder adduction", "Shoulder internal rotation", "Pulls the trunk up toward fixed arms (climbing, pull-ups)"],
+    "review": false
+  },
+  "rhomboid_major": {
+    "description": "Flat muscle under the trapezius, running from the upper-back spine to the inner edge of the shoulder blade. It pulls the shoulder blade back and rotates it downward, as in rows.",
+    "origin": "Spinous processes of T2-T5",
+    "insertion": "Medial border of the scapula from the root of the spine to the inferior angle",
+    "actions": ["Scapular retraction", "Scapular downward rotation", "Scapular elevation", "Holds the scapula against the rib cage"],
+    "review": false
+  },
+  "rhomboid_minor": {
+    "description": "Small muscle just above rhomboid major, from the base of the neck to the inner edge of the shoulder blade. It works with rhomboid major to pull the shoulder blade back.",
+    "origin": "Lower ligamentum nuchae and spinous processes of C7-T1",
+    "insertion": "Medial border of the scapula at the root of the spine",
+    "actions": ["Scapular retraction", "Scapular downward rotation", "Scapular elevation"],
+    "review": false
+  },
+  "teres_major": {
+    "description": "Thick muscle from the lower tip of the shoulder blade to the front of the upper arm, just above the lat. It helps the lat pull the arm down and back and rotate it inward.",
+    "origin": "Posterior surface of the inferior angle of the scapula",
+    "insertion": "Medial lip of the intertubercular (bicipital) groove of the humerus",
+    "actions": ["Shoulder extension", "Shoulder adduction", "Shoulder internal rotation"],
+    "review": false
+  },
+  "teres_minor": {
+    "description": "Small rotator cuff muscle on the outer edge of the shoulder blade, below infraspinatus. It rotates the arm outward and helps hold the ball of the shoulder in its socket.",
+    "origin": "Upper two-thirds of the lateral border of the scapula (posterior surface)",
+    "insertion": "Inferior facet of the greater tubercle of the humerus",
+    "actions": ["Shoulder external rotation", "Stabilises the humeral head in the socket"],
+    "review": false
+  },
+  "infraspinatus": {
+    "description": "Rotator cuff muscle covering the back of the shoulder blade below its spine. It is the main outward rotator of the arm and helps hold the ball of the shoulder in its socket.",
+    "origin": "Infraspinous fossa of the scapula",
+    "insertion": "Middle facet of the greater tubercle of the humerus",
+    "actions": ["Shoulder external rotation", "Stabilises the humeral head in the socket"],
+    "review": false
+  },
+  "supraspinatus": {
+    "description": "Rotator cuff muscle in the hollow on top of the shoulder blade, passing under the acromion. It helps start raising the arm out to the side and keeps the ball centred in the socket.",
+    "origin": "Supraspinous fossa of the scapula",
+    "insertion": "Superior facet of the greater tubercle of the humerus",
+    "actions": ["Initiates and assists shoulder abduction", "Stabilises the humeral head in the socket"],
+    "review": false
+  },
+  "subscapularis": {
+    "description": "Largest rotator cuff muscle, on the front surface of the shoulder blade against the ribs. It rotates the arm inward and braces the front of the shoulder joint.",
+    "origin": "Subscapular fossa (front surface of the scapula)",
+    "insertion": "Lesser tubercle of the humerus",
+    "actions": ["Shoulder internal rotation", "Stabilises the front of the shoulder joint", "Assists shoulder adduction"],
+    "review": false
+  },
+  "iliocostalis_lumborum": {
+    "description": "Outer column of the spinal erectors in the low back, running from the pelvis up to the lower ribs. It extends and side-bends the spine and resists rounding in deadlifts and squats.",
+    "origin": "Iliac crest, posterior sacrum and thoracolumbar fascia (common erector spinae tendon)",
+    "insertion": "Angles of the lower six or seven ribs",
+    "actions": ["Spine extension (both sides together)", "Side-bending to the same side", "Resists forward rounding of the low back"],
+    "review": false
+  },
+  "iliocostalis_thoracis": {
+    "description": "Outer column of the spinal erectors in the mid back, linking the lower ribs to the upper ribs. It helps extend and side-bend the upper back and keep it from rounding.",
+    "origin": "Angles of the lower six ribs, medial to iliocostalis lumborum",
+    "insertion": "Angles of the upper six ribs and transverse process of C7",
+    "actions": ["Thoracic spine extension (both sides together)", "Side-bending to the same side"],
+    "review": false
+  },
+  "longissimus_thoracis": {
+    "description": "Middle and largest column of the spinal erectors, running from the pelvis and low back up the rib cage. It extends the spine and holds it rigid under load.",
+    "origin": "Common erector spinae tendon: posterior sacrum, iliac crest and lumbar spinous and transverse processes",
+    "insertion": "Transverse processes of the thoracic and lumbar vertebrae and the lower nine or ten ribs between their tubercles and angles",
+    "actions": ["Spine extension (both sides together)", "Side-bending to the same side", "Resists forward rounding of the back"],
+    "review": false
+  },
+  "longissimus_cervicis": {
+    "description": "Neck portion of the middle erector column, running from the upper back to the neck vertebrae. It extends the neck and bends it to the same side.",
+    "origin": "Transverse processes of the upper four or five thoracic vertebrae (T1-T5)",
+    "insertion": "Posterior tubercles of the transverse processes of C2-C6",
+    "actions": ["Neck extension (both sides together)", "Neck side-bending to the same side"],
+    "review": false
+  },
+  "longissimus_capitis": {
+    "description": "Topmost portion of the middle erector column, running from the upper back and lower neck to the skull behind the ear. It extends the head and turns it to the same side.",
+    "origin": "Transverse processes of the upper four or five thoracic vertebrae and articular processes of the lower three or four cervical vertebrae",
+    "insertion": "Posterior margin of the mastoid process of the temporal bone",
+    "actions": ["Head extension (both sides together)", "Head rotation to the same side", "Head side-bending to the same side"],
+    "review": false
+  },
+  "spinalis_thoracis": {
+    "description": "Innermost, smallest column of the spinal erectors, lying right beside the spinous processes of the mid back. It helps extend the thoracic spine.",
+    "origin": "Spinous processes of T11-L2",
+    "insertion": "Spinous processes of the upper thoracic vertebrae (variable, roughly the upper four to eight)",
+    "actions": ["Thoracic spine extension", "Assists side-bending to the same side"],
+    "review": false
+  },
+  "spinalis_cervicis": {
+    "description": "Small, inconstant slip of the inner erector column beside the spinous processes of the neck. When present it helps extend the neck.",
+    "origin": "Lower ligamentum nuchae and spinous process of C7 (sometimes T1-T2)",
+    "insertion": "Spinous process of the axis (C2), sometimes C3-C4",
+    "actions": ["Neck extension", "Assists neck side-bending to the same side"],
+    "review": true,
+    "review_note": "Inconstant muscle: often poorly developed or absent, and its attachment levels vary between individuals and textbooks."
+  },
+  "spinalis_capitis": {
+    "description": "Uppermost slip of the inner erector column, usually fused with semispinalis capitis rather than a separate muscle. It helps extend the head.",
+    "origin": "Usually blended with semispinalis capitis: transverse processes of C7-T6 and articular processes of C4-C6",
+    "insertion": "Occipital bone between the superior and inferior nuchal lines, with semispinalis capitis",
+    "actions": ["Head extension", "Assists neck extension"],
+    "review": true,
+    "review_note": "Rarely a distinct muscle; most texts describe it as inseparable from semispinalis capitis, so the attachments given are those of the blended muscle."
+  },
+  "semispinalis": {
+    "description": "Deep muscle of the upper back and neck whose fibres run up and inward, each spanning several vertebrae. It extends the upper back and neck and rotates them to the opposite side.",
+    "origin": "Transverse processes of T1-T10 (cervicis part from about T1-T5, thoracis part from about T6-T10)",
+    "insertion": "Spinous processes of C2-T4 (cervicis part to C2-C5, thoracis part to C6-T4)",
+    "actions": ["Extension of the thoracic and cervical spine", "Rotation to the opposite side", "Assists side-bending to the same side"],
+    "review": false
+  },
+  "multifidus": {
+    "description": "Deep, short muscle bundles packed against the spine from the sacrum to the neck, thickest in the low back. They stiffen and stabilise individual spinal segments and assist extension.",
+    "origin": "Posterior sacrum, posterior superior iliac spine, mammillary processes of lumbar vertebrae, transverse processes of thoracic vertebrae and articular processes of C4-C7",
+    "insertion": "Spinous processes two to four vertebrae above, as high as C2",
+    "actions": ["Segmental spine stabilisation", "Spine extension", "Rotation to the opposite side"],
+    "review": false
+  },
+  "serratus_posterior_superior": {
+    "description": "Thin, flat muscle under the rhomboids, from the lower neck and upper back spine to the upper ribs. It is traditionally said to lift those ribs during breathing in.",
+    "origin": "Lower ligamentum nuchae and spinous processes of C7-T3",
+    "insertion": "Upper borders of ribs 2-5, lateral to their angles",
+    "actions": ["Elevates ribs 2-5 (traditional view)", "May serve mainly as a position sensor"],
+    "review": true,
+    "review_note": "Function is debated: the classic rib-elevating role in inhalation is not well supported, and Moore's suggests a mainly proprioceptive role."
+  },
+  "serratus_posterior_inferior": {
+    "description": "Thin, flat muscle under the lat, from the low back spine to the lowest four ribs. It is traditionally said to pull those ribs down and back during breathing.",
+    "origin": "Spinous processes of T11-L2 (via the thoracolumbar fascia)",
+    "insertion": "Lower borders of ribs 9-12, lateral to their angles",
+    "actions": ["Draws ribs 9-12 down and back (traditional view)", "May serve mainly as a position sensor"],
+    "review": true,
+    "review_note": "Function is debated: the classic rib-depressing role in breathing is not well supported, and Moore's suggests a mainly proprioceptive role."
+  },
+  "deltoid_anterior": {
+    "description": "Front portion of the shoulder cap, running from the outer collarbone to the upper arm. It raises the arm forward, as in front raises and pressing.",
+    "origin": "Anterior border and upper surface of the lateral third of the clavicle",
+    "insertion": "Deltoid tuberosity of the humerus",
+    "actions": ["Shoulder flexion", "Shoulder internal rotation", "Horizontal adduction"],
+    "review": false
+  },
+  "deltoid_lateral": {
+    "description": "Middle portion of the shoulder cap, running from the acromion to the upper arm. It lifts the arm out to the side, as in lateral raises.",
+    "origin": "Lateral margin and upper surface of the acromion of the scapula",
+    "insertion": "Deltoid tuberosity of the humerus",
+    "actions": ["Shoulder abduction", "Steadies the humeral head while the arm is raised"],
+    "review": false
+  },
+  "deltoid_posterior": {
+    "description": "Rear portion of the shoulder cap, running from the spine of the shoulder blade to the upper arm. It pulls the arm backward and rotates it outward, as in reverse flyes and rows.",
+    "origin": "Lower lip of the crest of the spine of the scapula",
+    "insertion": "Deltoid tuberosity of the humerus",
+    "actions": ["Shoulder extension", "Horizontal abduction", "Shoulder external rotation"],
+    "review": false
+  },
+  "biceps_brachii_long_head": {
+    "description": "Outer head of the biceps, whose tendon runs over the top of the shoulder joint. It bends the elbow and turns the palm up, as in curls and chin-ups.",
+    "origin": "Supraglenoid tubercle of the scapula and superior glenoid labrum",
+    "insertion": "Radial tuberosity and, via the bicipital aponeurosis, the fascia of the forearm",
+    "actions": ["Elbow flexion", "Forearm supination", "Weak shoulder flexion", "Helps steady the humeral head"],
+    "review": false
+  },
+  "biceps_brachii_short_head": {
+    "description": "Inner head of the biceps, starting at the coracoid process of the shoulder blade. It bends the elbow and turns the palm up, as in curls and chin-ups.",
+    "origin": "Tip of the coracoid process of the scapula",
+    "insertion": "Radial tuberosity and, via the bicipital aponeurosis, the fascia of the forearm",
+    "actions": ["Elbow flexion", "Forearm supination", "Weak shoulder flexion"],
+    "review": false
+  },
+  "brachialis": {
+    "description": "Flat muscle under the biceps on the front of the lower upper arm. It bends the elbow whatever the grip, which is why it works in hammer and reverse curls as well as regular curls.",
+    "origin": "Distal half of the anterior surface of the humerus",
+    "insertion": "Coronoid process and tuberosity of the ulna",
+    "actions": ["Elbow flexion (in any forearm position)", "Controls elbow straightening when lowering a load"],
+    "review": false
+  },
+  "coracobrachialis": {
+    "description": "Slim muscle on the inner upper arm, from the coracoid process of the shoulder blade to the mid-humerus. It helps raise the arm forward and pull it in toward the body.",
+    "origin": "Tip of the coracoid process of the scapula",
+    "insertion": "Middle third of the medial surface of the humerus",
+    "actions": ["Shoulder flexion", "Shoulder adduction"],
+    "review": false
+  },
+  "triceps_brachii_long_head": {
+    "description": "Inner-rear head of the triceps and the only one that crosses the shoulder. It straightens the elbow and helps pull the arm back and down toward the body.",
+    "origin": "Infraglenoid tubercle of the scapula",
+    "insertion": "Olecranon of the ulna",
+    "actions": ["Elbow extension", "Shoulder extension", "Shoulder adduction"],
+    "review": false
+  },
+  "triceps_brachii_lateral_head": {
+    "description": "Outer head of the triceps, forming the outer side of the horseshoe on the back of the arm. It straightens the elbow, as in pushdowns and presses.",
+    "origin": "Posterior surface of the humerus above the radial groove",
+    "insertion": "Olecranon of the ulna",
+    "actions": ["Elbow extension", "Holds the elbow straight under load"],
+    "review": false
+  },
+  "triceps_brachii_medial_head": {
+    "description": "Deep head of the triceps, lying mostly under the other two heads on the lower back of the arm. It straightens the elbow in pressing and extension movements.",
+    "origin": "Posterior surface of the humerus below the radial groove",
+    "insertion": "Olecranon of the ulna",
+    "actions": ["Elbow extension", "Holds the elbow straight under load"],
+    "review": false
+  },
+  "anconeus": {
+    "description": "Small triangular muscle at the back of the elbow, on its outer side. It assists the triceps in straightening the elbow and steadies the joint.",
+    "origin": "Posterior surface of the lateral epicondyle of the humerus",
+    "insertion": "Lateral surface of the olecranon and upper posterior surface of the ulna",
+    "actions": ["Assists elbow extension", "Stabilises the elbow joint"],
+    "review": false
+  },
+  "brachioradialis": {
+    "description": "Long muscle along the thumb side of the forearm, from the lower upper arm to the wrist end of the radius. It bends the elbow, most effectively with a neutral (hammer) grip.",
+    "origin": "Proximal two-thirds of the lateral supracondylar ridge of the humerus",
+    "insertion": "Lateral surface of the distal radius, just above the styloid process",
+    "actions": ["Elbow flexion (most effective with a neutral grip)", "Returns the forearm to neutral from full pronation or supination"],
+    "review": false
+  },
+  "extensor_carpi_radialis_longus": {
+    "description": "Muscle on the thumb side of the back of the forearm, beside brachioradialis. It bends the wrist back and toward the thumb side, and steadies the wrist when you grip.",
+    "origin": "Distal third of the lateral supracondylar ridge of the humerus",
+    "insertion": "Dorsal surface of the base of the 2nd metacarpal",
+    "actions": ["Wrist extension", "Wrist radial deviation", "Steadies the wrist during gripping"],
+    "review": false
+  },
+  "extensor_carpi_radialis_brevis": {
+    "description": "Shorter partner of extensor carpi radialis longus, lying beneath it on the back of the forearm. It bends the wrist back and steadies it during gripping.",
+    "origin": "Lateral epicondyle of the humerus (common extensor origin)",
+    "insertion": "Dorsal surface of the base of the 3rd metacarpal",
+    "actions": ["Wrist extension", "Wrist radial deviation", "Steadies the wrist during gripping"],
+    "review": false
+  },
+  "extensor_digitorum": {
+    "description": "Main finger-straightening muscle, in the middle of the back of the forearm, with tendons to the four fingers. It opens the hand and helps bend the wrist back.",
+    "origin": "Lateral epicondyle of the humerus (common extensor origin)",
+    "insertion": "Extensor expansions of fingers 2-5, reaching the middle and distal phalanges",
+    "actions": ["Finger extension (mainly at the knuckles)", "Assists wrist extension"],
+    "review": false
+  },
+  "extensor_digiti_minimi": {
+    "description": "Slim muscle beside extensor digitorum on the back of the forearm. It straightens the little finger.",
+    "origin": "Lateral epicondyle of the humerus (common extensor origin)",
+    "insertion": "Extensor expansion of the little finger",
+    "actions": ["Little finger extension", "Assists wrist extension"],
+    "review": false
+  },
+  "extensor_carpi_ulnaris": {
+    "description": "Two-headed muscle along the pinky side of the back of the forearm. It bends the wrist back and toward the pinky side.",
+    "origin": "Humeral head: lateral epicondyle of the humerus; ulnar head: posterior border of the ulna",
+    "insertion": "Dorsal surface of the base of the 5th metacarpal",
+    "actions": ["Wrist extension", "Wrist ulnar deviation"],
+    "review": false
+  },
+  "flexor_carpi_radialis": {
+    "description": "Muscle on the palm side of the forearm running toward the base of the index finger. It bends the wrist forward and toward the thumb side, as in wrist curls.",
+    "origin": "Medial epicondyle of the humerus (common flexor origin)",
+    "insertion": "Palmar surface of the base of the 2nd metacarpal, with a slip to the 3rd",
+    "actions": ["Wrist flexion", "Wrist radial deviation"],
+    "review": false
+  },
+  "flexor_carpi_ulnaris": {
+    "description": "Two-headed muscle along the pinky side of the palm side of the forearm. It bends the wrist forward and toward the pinky side.",
+    "origin": "Humeral head: medial epicondyle of the humerus; ulnar head: olecranon and upper posterior border of the ulna",
+    "insertion": "Pisiform, continuing by ligaments to the hook of the hamate and base of the 5th metacarpal",
+    "actions": ["Wrist flexion", "Wrist ulnar deviation"],
+    "review": false
+  },
+  "palmaris_longus": {
+    "description": "Thin muscle with a long tendon down the middle of the palm side of the forearm, absent in some people. It tightens the fascia of the palm and weakly helps bend the wrist.",
+    "origin": "Medial epicondyle of the humerus (common flexor origin)",
+    "insertion": "Distal flexor retinaculum and apex of the palmar aponeurosis",
+    "actions": ["Tenses the palmar aponeurosis", "Weak wrist flexion"],
+    "review": true,
+    "review_note": "Anatomically variable: absent on one or both sides in roughly 15% of people (rate varies by population), with no meaningful loss of grip strength."
+  },
+  "pronator_teres": {
+    "description": "Short two-headed muscle crossing the front of the elbow from the inner elbow to the middle of the radius. It turns the palm down and helps bend the elbow.",
+    "origin": "Humeral head: medial epicondyle and ridge just above it; ulnar head: coronoid process of the ulna",
+    "insertion": "Middle of the lateral surface of the radius",
+    "actions": ["Forearm pronation", "Weak elbow flexion"],
+    "review": false
+  },
+  "flexor_digitorum_superficialis": {
+    "description": "Broad muscle in the middle layer of the palm side of the forearm, with tendons to the four fingers. It curls the fingers at their middle joints and works in gripping.",
+    "origin": "Humero-ulnar head: medial epicondyle of the humerus, ulnar collateral ligament and coronoid process of the ulna; radial head: upper anterior border of the radius",
+    "insertion": "Sides of the shafts of the middle phalanges of fingers 2-5",
+    "actions": ["Finger flexion at the middle (PIP) joints", "Finger flexion at the knuckles (MCP joints)", "Assists wrist flexion"],
+    "review": false
+  },
+  "flexor_digitorum_profundus": {
+    "description": "Deep muscle on the palm side of the forearm, with tendons reaching the fingertips. It curls the fingertips and drives a full closed-fist grip, as in holding a bar.",
+    "origin": "Upper three-quarters of the anterior and medial surfaces of the ulna and the interosseous membrane",
+    "insertion": "Palmar surfaces of the bases of the distal phalanges of fingers 2-5",
+    "actions": ["Fingertip flexion (DIP joints)", "Assists flexion of the other finger joints", "Assists wrist flexion"],
+    "review": false
+  },
+  "flexor_pollicis_longus": {
+    "description": "Deep muscle on the thumb side of the palm side of the forearm. It bends the tip of the thumb, as when wrapping the thumb around a bar or pinching.",
+    "origin": "Anterior surface of the radius and adjacent interosseous membrane",
+    "insertion": "Palmar surface of the base of the distal phalanx of the thumb",
+    "actions": ["Thumb tip flexion (IP joint)", "Assists thumb flexion at the knuckle (MCP joint)"],
+    "review": false
+  },
+  "pronator_quadratus": {
+    "description": "Flat, square muscle lying deep across the front of the forearm just above the wrist. It turns the palm down and holds the two forearm bones together.",
+    "origin": "Distal quarter of the anterior surface of the ulna",
+    "insertion": "Distal quarter of the anterior surface of the radius",
+    "actions": ["Forearm pronation", "Holds the distal radius and ulna together"],
+    "review": false
+  },
+  "supinator": {
+    "description": "Deep muscle wrapping around the upper radius near the outer elbow. It turns the palm up, working with the biceps.",
+    "origin": "Lateral epicondyle of the humerus, radial collateral and annular ligaments, and supinator crest and fossa of the ulna",
+    "insertion": "Lateral, posterior and anterior surfaces of the proximal third of the radius",
+    "actions": ["Forearm supination", "Supinates in any elbow position, including with the elbow straight"],
+    "review": false
+  },
+  "abductor_pollicis_longus": {
+    "description": "Deep muscle on the back of the forearm whose tendon crosses to the base of the thumb. It pulls the thumb out and away from the hand.",
+    "origin": "Posterior surfaces of the ulna and radius and the interosseous membrane",
+    "insertion": "Base of the 1st metacarpal, often with a slip to the trapezium",
+    "actions": ["Thumb abduction", "Thumb extension at its base (carpometacarpal joint)", "Assists wrist radial deviation"],
+    "review": false
+  },
+  "extensor_pollicis_brevis": {
+    "description": "Small deep muscle on the back of the forearm, with a tendon to the first bone of the thumb. It straightens the thumb at its knuckle.",
+    "origin": "Posterior surface of the distal third of the radius and the interosseous membrane",
+    "insertion": "Dorsal surface of the base of the proximal phalanx of the thumb",
+    "actions": ["Thumb extension at the knuckle (MCP joint)", "Assists thumb extension at its base (carpometacarpal joint)"],
+    "review": false
+  },
+  "extensor_pollicis_longus": {
+    "description": "Deep muscle on the back of the forearm, with a tendon to the tip of the thumb. It straightens the whole thumb, as in a thumbs-up.",
+    "origin": "Posterior surface of the middle third of the ulna and the interosseous membrane",
+    "insertion": "Dorsal surface of the base of the distal phalanx of the thumb",
+    "actions": ["Thumb tip extension (IP joint)", "Thumb extension at the knuckle and base joints"],
+    "review": false
+  },
+  "extensor_indicis": {
+    "description": "Narrow deep muscle on the back of the forearm, with a tendon to the index finger. It straightens the index finger on its own, as in pointing.",
+    "origin": "Posterior surface of the distal third of the ulna and the interosseous membrane",
+    "insertion": "Extensor expansion of the index finger",
+    "actions": ["Index finger extension", "Assists wrist extension"],
+    "review": false
+  },
+  "abductor_pollicis_brevis": {
+    "description": "Most superficial muscle of the pad at the base of the thumb. It lifts the thumb away from the palm.",
+    "origin": "Flexor retinaculum and tubercles of the scaphoid and trapezium",
+    "insertion": "Radial side of the base of the proximal phalanx of the thumb",
+    "actions": ["Thumb abduction (away from the palm)", "Assists thumb opposition"],
+    "review": false
+  },
+  "flexor_pollicis_brevis": {
+    "description": "Short two-headed muscle in the pad at the base of the thumb, beside abductor pollicis brevis. It bends the thumb at its knuckle.",
+    "origin": "Superficial head: flexor retinaculum and tubercle of the trapezium; deep head: trapezoid and capitate",
+    "insertion": "Radial side of the base of the proximal phalanx of the thumb (via the radial sesamoid)",
+    "actions": ["Thumb flexion at the knuckle (MCP joint)", "Assists thumb opposition"],
+    "review": true,
+    "review_note": "The deep head is variable in size, attachments and nerve supply, and sources describe its origin differently; Gray's version given."
+  },
+  "opponens_pollicis": {
+    "description": "Muscle deep in the pad at the base of the thumb. It rotates the thumb across the palm so it can meet the fingertips, the basis of gripping and pinching.",
+    "origin": "Flexor retinaculum and tubercle of the trapezium",
+    "insertion": "Radial side of the shaft of the 1st metacarpal",
+    "actions": ["Thumb opposition", "Draws the 1st metacarpal across the palm and rotates it inward"],
+    "review": false
+  },
+  "adductor_pollicis": {
+    "description": "Fan-shaped two-headed muscle deep in the web between thumb and index finger. It pulls the thumb in toward the palm and supplies pinch force.",
+    "origin": "Oblique head: bases of the 2nd and 3rd metacarpals, capitate and adjacent carpal bones; transverse head: palmar surface of the shaft of the 3rd metacarpal",
+    "insertion": "Ulnar side of the base of the proximal phalanx of the thumb (via the ulnar sesamoid)",
+    "actions": ["Thumb adduction", "Pinch and key-grip force"],
+    "review": false
+  },
+  "abductor_digiti_minimi_hand": {
+    "description": "Outermost muscle of the pad on the pinky side of the palm. It moves the little finger away from the ring finger.",
+    "origin": "Pisiform bone and tendon of flexor carpi ulnaris",
+    "insertion": "Ulnar side of the base of the proximal phalanx of the little finger",
+    "actions": ["Little finger abduction", "Assists little finger flexion at the knuckle"],
+    "review": false
+  },
+  "flexor_digiti_minimi_hand": {
+    "description": "Short muscle in the pad on the pinky side of the palm. It bends the little finger at its knuckle.",
+    "origin": "Hook of the hamate and flexor retinaculum",
+    "insertion": "Ulnar side of the base of the proximal phalanx of the little finger",
+    "actions": ["Little finger flexion at the knuckle (MCP joint)", "Assists grip on the pinky side of the hand"],
+    "review": false
+  },
+  "opponens_digiti_minimi_hand": {
+    "description": "Deep muscle in the pad on the pinky side of the palm. It draws the little finger's metacarpal forward to cup the palm and meet the thumb.",
+    "origin": "Hook of the hamate and flexor retinaculum",
+    "insertion": "Ulnar border of the shaft of the 5th metacarpal",
+    "actions": ["Little finger opposition", "Cups the palm"],
+    "review": false
+  },
+  "lumbricals_hand": {
+    "description": "Four small worm-like muscles in the palm, arising from the deep finger flexor tendons. They bend the fingers at the knuckles while keeping the finger joints straight.",
+    "origin": "Tendons of flexor digitorum profundus in the palm",
+    "insertion": "Radial sides of the extensor expansions of fingers 2-5",
+    "actions": ["Finger flexion at the knuckles (MCP joints)", "Finger extension at the PIP and DIP joints"],
+    "review": false
+  },
+  "dorsal_interossei_hand": {
+    "description": "Four muscles between the metacarpal bones on the back of the hand. They spread the fingers apart.",
+    "origin": "Adjacent sides of two neighbouring metacarpals (each muscle has two heads)",
+    "insertion": "Bases of the proximal phalanges and extensor expansions of fingers 2-4",
+    "actions": ["Finger abduction (spreading away from the middle finger line)", "Assist knuckle flexion with finger-joint extension"],
+    "review": false
+  },
+  "palmar_interossei": {
+    "description": "Small muscles on the palm side between the metacarpal bones. They draw the fingers together toward the middle finger.",
+    "origin": "Palmar surfaces of the 2nd, 4th and 5th metacarpals",
+    "insertion": "Bases of the proximal phalanges and extensor expansions of fingers 2, 4 and 5",
+    "actions": ["Finger adduction (toward the middle finger)", "Assist knuckle flexion with finger-joint extension"],
+    "review": true,
+    "review_note": "Counted as three muscles in Moore's and four in Gray's (which adds a small slip to the thumb); described here as three."
+  },
+  "rectus_abdominis": {
+    "description": "Long muscle running down the front of the abdomen from ribs to pubis; its tendinous bands create the six-pack look. It curls the trunk forward and tilts the pelvis backward.",
+    "origin": "Pubic crest and pubic symphysis",
+    "insertion": "Xiphoid process of the sternum and costal cartilages of ribs 5-7",
+    "actions": ["Trunk flexion", "Posterior pelvic tilt", "Compresses the abdomen (bracing)"],
+    "review": false
+  },
+  "pyramidalis": {
+    "description": "Tiny triangular muscle in front of the lowest part of rectus abdominis, just above the pubic bone. It tenses the midline seam of the abdomen and is absent in some people.",
+    "origin": "Front of the pubis and pubic symphysis",
+    "insertion": "Linea alba, between the pubis and the navel",
+    "actions": ["Tenses the linea alba"],
+    "review": true,
+    "review_note": "Variable muscle, absent on one or both sides in roughly 20% of people; its functional significance is unclear, so only one action is listed."
+  },
+  "external_oblique": {
+    "description": "Outermost of the side abdominal muscles, with fibres running down and forward like hands in pockets. It twists the trunk to the opposite side, bends it sideways and helps brace.",
+    "origin": "Outer surfaces of ribs 5-12",
+    "insertion": "Linea alba, pubic tubercle and anterior half of the iliac crest; its lower edge forms the inguinal ligament",
+    "actions": ["Trunk rotation to the opposite side", "Trunk side-bending to the same side", "Trunk flexion (both sides together)", "Compresses the abdomen (bracing)"],
+    "review": false
+  },
+  "internal_oblique": {
+    "description": "Middle layer of the side abdominal wall, under the external oblique, with fibres running up and forward. It twists the trunk to the same side, bends it sideways and helps brace.",
+    "origin": "Thoracolumbar fascia, anterior two-thirds of the iliac crest and lateral part of the inguinal ligament",
+    "insertion": "Lower borders of ribs 10-12, linea alba and, via the conjoint tendon, the pubis",
+    "actions": ["Trunk rotation to the same side", "Trunk side-bending to the same side", "Trunk flexion (both sides together)", "Compresses the abdomen (bracing)"],
+    "review": false
+  },
+  "transversus_abdominis": {
+    "description": "Deepest abdominal muscle, wrapping horizontally around the waist like a corset. It draws the belly in and raises abdominal pressure to brace the spine.",
+    "origin": "Inner surfaces of costal cartilages 7-12, thoracolumbar fascia, iliac crest and lateral third of the inguinal ligament",
+    "insertion": "Linea alba and, via the conjoint tendon, the pubic crest and pecten pubis",
+    "actions": ["Compresses the abdominal contents", "Raises intra-abdominal pressure for bracing", "Assists forced exhalation"],
+    "review": false
+  },
+  "quadratus_lumborum": {
+    "description": "Deep muscle of the low back between the top of the pelvis and the lowest rib. It bends the trunk sideways, hikes the hip and steadies the lumbar spine under load.",
+    "origin": "Posterior iliac crest and iliolumbar ligament",
+    "insertion": "Medial half of the lower border of the 12th rib and transverse processes of L1-L4",
+    "actions": ["Trunk side-bending to the same side", "Hip hiking (raises the pelvis on one side)", "Anchors the 12th rib during breathing", "Assists lumbar extension (both sides together)"],
+    "review": false
+  },
+  "psoas_major": {
+    "description": "Deep muscle running from the lumbar spine through the pelvis to the top of the thigh bone. With iliacus it forms iliopsoas, the main hip flexor, lifting the knee toward the chest.",
+    "origin": "Sides of the vertebral bodies and discs from T12 to L5 and transverse processes of L1-L5",
+    "insertion": "Lesser trochanter of the femur (shared tendon with iliacus)",
+    "actions": ["Hip flexion", "Trunk flexion toward fixed legs (sit-up)", "Lumbar side-bending to the same side", "Helps steady the lumbar spine"],
+    "review": false
+  },
+  "iliacus": {
+    "description": "Fan-shaped muscle lining the inside of the pelvic bone, joining psoas major to form iliopsoas. It flexes the hip, as in leg raises and sprinting knee drive.",
+    "origin": "Upper two-thirds of the iliac fossa, inner lip of the iliac crest, ala of the sacrum and anterior sacroiliac ligaments",
+    "insertion": "Lesser trochanter of the femur via the psoas tendon, and the femur just below it",
+    "actions": ["Hip flexion", "Trunk flexion toward fixed legs (sit-up)"],
+    "review": false
+  },
+  "tensor_fasciae_latae": {
+    "description": "Small muscle at the front-side of the hip, just below the pelvic crest, feeding into the IT band. It helps flex, abduct and inwardly rotate the hip.",
+    "origin": "Anterior superior iliac spine and front part of the outer lip of the iliac crest",
+    "insertion": "Iliotibial tract, which continues to the lateral condyle of the tibia",
+    "actions": ["Hip flexion", "Hip abduction", "Hip internal rotation", "Tenses the IT band to steady the knee"],
+    "review": false
+  },
+  "iliotibial_tract": {
+    "description": "Long, thick band of fascia running down the outside of the thigh from the pelvis to just below the knee. It transmits pull from TFL and gluteus maximus and steadies the hip and knee.",
+    "origin": "Tubercle of the iliac crest; receives tensor fasciae latae and most of gluteus maximus",
+    "insertion": "Anterolateral (Gerdy's) tubercle on the lateral condyle of the tibia",
+    "actions": ["Transmits TFL and gluteus maximus force to the tibia", "Stabilises the outer side of the hip and knee in standing and gait"],
+    "review": false
+  },
+  "pectineus": {
+    "description": "Flat muscle at the top of the inner thigh, in the groin crease. It pulls the thigh inward and helps flex the hip.",
+    "origin": "Pecten pubis (pectineal line on the superior ramus of the pubis)",
+    "insertion": "Pectineal line of the femur, just below the lesser trochanter",
+    "actions": ["Hip adduction", "Hip flexion"],
+    "review": false
+  },
+  "piriformis": {
+    "description": "Deep muscle under the glutes, running from the front of the sacrum to the top of the thigh bone. It rotates the hip outward and steadies the ball in the socket.",
+    "origin": "Anterior (pelvic) surface of the sacrum at S2-S4 and the sacrotuberous ligament",
+    "insertion": "Upper border of the greater trochanter of the femur",
+    "actions": ["Hip external rotation (hip extended)", "Hip abduction (hip flexed)", "Stabilises the femoral head in the socket"],
+    "review": false
+  },
+  "gemellus_superior": {
+    "description": "Small deep hip muscle lying just above the obturator internus tendon. It helps rotate the thigh outward and steady the hip joint.",
+    "origin": "Ischial spine",
+    "insertion": "Medial surface of the greater trochanter, with the obturator internus tendon",
+    "actions": ["Hip external rotation (hip extended)", "Hip abduction (hip flexed)", "Stabilises the femoral head in the socket"],
+    "review": false
+  },
+  "gemellus_inferior": {
+    "description": "Small deep hip muscle lying just below the obturator internus tendon. It helps rotate the thigh outward and steady the hip joint.",
+    "origin": "Upper part of the ischial tuberosity",
+    "insertion": "Medial surface of the greater trochanter, with the obturator internus tendon",
+    "actions": ["Hip external rotation (hip extended)", "Hip abduction (hip flexed)", "Stabilises the femoral head in the socket"],
+    "review": false
+  },
+  "obturator_internus": {
+    "description": "Deep muscle lining the inner wall of the pelvis; its tendon turns out behind the hip to reach the thigh bone. It rotates the thigh outward and steadies the hip joint.",
+    "origin": "Pelvic surface of the obturator membrane and the bone surrounding the obturator foramen",
+    "insertion": "Medial surface of the greater trochanter of the femur",
+    "actions": ["Hip external rotation (hip extended)", "Hip abduction (hip flexed)", "Stabilises the femoral head in the socket"],
+    "review": false
+  },
+  "obturator_externus": {
+    "description": "Deep muscle covering the outer surface of the obturator foramen of the pelvis and passing behind the hip joint. It rotates the thigh outward and steadies the hip.",
+    "origin": "Outer surface of the obturator membrane and the bony margins of the obturator foramen",
+    "insertion": "Trochanteric fossa of the femur",
+    "actions": ["Hip external rotation", "Stabilises the femoral head in the socket"],
+    "review": false
+  },
+  "quadratus_femoris": {
+    "description": "Short, square muscle deep under the lower glutes, from the sit bone to the back of the thigh bone. It rotates the thigh outward.",
+    "origin": "Lateral border of the ischial tuberosity",
+    "insertion": "Quadrate tubercle on the intertrochanteric crest of the femur",
+    "actions": ["Hip external rotation", "Stabilises the femoral head in the socket"],
+    "review": false
+  },
+  "gluteus_maximus": {
+    "description": "Largest muscle of the buttock, forming its shape. It extends the hip, driving you up from squats, deadlifts and hip thrusts and forward in sprinting.",
+    "origin": "Ilium behind the posterior gluteal line, posterior surface of the sacrum and coccyx, and sacrotuberous ligament",
+    "insertion": "Iliotibial tract (most fibres) and gluteal tuberosity of the femur",
+    "actions": ["Hip extension", "Hip external rotation", "Hip abduction (upper fibres)", "Steadies the extended knee through the IT band"],
+    "review": false
+  },
+  "gluteus_medius": {
+    "description": "Fan-shaped muscle on the outer surface of the pelvis, partly under gluteus maximus. It lifts the leg out to the side and keeps the pelvis level when standing on one leg.",
+    "origin": "Outer surface of the ilium between the anterior and posterior gluteal lines",
+    "insertion": "Lateral surface of the greater trochanter of the femur",
+    "actions": ["Hip abduction", "Keeps the pelvis level in single-leg stance", "Hip internal rotation (anterior fibres)"],
+    "review": false
+  },
+  "gluteus_minimus": {
+    "description": "Smallest and deepest glute, lying under gluteus medius on the outer pelvis. It helps abduct and inwardly rotate the hip and keeps the pelvis level on one leg.",
+    "origin": "Outer surface of the ilium between the anterior and inferior gluteal lines",
+    "insertion": "Anterior surface of the greater trochanter of the femur",
+    "actions": ["Hip abduction", "Hip internal rotation", "Keeps the pelvis level in single-leg stance"],
+    "review": false
+  },
+  "rectus_femoris": {
+    "description": "Central quad muscle running straight down the front of the thigh, and the only quad that crosses the hip. It straightens the knee and helps flex the hip.",
+    "origin": "Anterior inferior iliac spine (straight head) and ilium just above the acetabulum (reflected head)",
+    "insertion": "Base of the patella via the quadriceps tendon, then the tibial tuberosity via the patellar ligament",
+    "actions": ["Knee extension", "Hip flexion"],
+    "review": false
+  },
+  "vastus_lateralis": {
+    "description": "Largest quad muscle, on the outer side of the thigh. It straightens the knee, as in squats, leg presses and leg extensions.",
+    "origin": "Greater trochanter and lateral lip of the linea aspera of the femur",
+    "insertion": "Base and lateral border of the patella via the quadriceps tendon, then the tibial tuberosity via the patellar ligament",
+    "actions": ["Knee extension", "Helps steady the kneecap"],
+    "review": false
+  },
+  "vastus_medialis": {
+    "description": "Quad muscle on the inner side of the thigh, forming the teardrop above the knee. It straightens the knee and its lower fibres help keep the kneecap tracking.",
+    "origin": "Intertrochanteric line, medial lip of the linea aspera and medial supracondylar line of the femur",
+    "insertion": "Base and medial border of the patella via the quadriceps tendon, then the tibial tuberosity via the patellar ligament",
+    "actions": ["Knee extension", "Resists sideways drift of the kneecap (lower oblique fibres)"],
+    "review": false
+  },
+  "vastus_intermedius": {
+    "description": "Deep quad muscle lying against the front of the thigh bone, under rectus femoris. It straightens the knee.",
+    "origin": "Anterior and lateral surfaces of the upper two-thirds of the shaft of the femur",
+    "insertion": "Base of the patella via the deep part of the quadriceps tendon, then the tibial tuberosity via the patellar ligament",
+    "actions": ["Knee extension", "Controls knee bending when lowering under load"],
+    "review": false
+  },
+  "sartorius": {
+    "description": "Long, thin strap crossing the front of the thigh from the outer hip to the inner knee; the longest muscle in the body. It flexes, abducts and outwardly rotates the hip and bends the knee.",
+    "origin": "Anterior superior iliac spine",
+    "insertion": "Upper medial surface of the tibia (pes anserinus)",
+    "actions": ["Hip flexion", "Hip abduction", "Hip external rotation", "Knee flexion"],
+    "review": false
+  },
+  "gracilis": {
+    "description": "Thin strap running down the inner thigh from the pubic bone to just below the knee. It pulls the thigh inward and helps bend the knee.",
+    "origin": "Body and inferior ramus of the pubis",
+    "insertion": "Upper medial surface of the tibia (pes anserinus)",
+    "actions": ["Hip adduction", "Knee flexion", "Internal rotation of the bent knee"],
+    "review": false
+  },
+  "adductor_longus": {
+    "description": "Fan-shaped inner-thigh muscle, the most forward of the adductors, running from the pubis to the middle of the thigh bone. It pulls the thigh inward, as in adductor machine work.",
+    "origin": "Body of the pubis, below the pubic crest",
+    "insertion": "Middle third of the linea aspera of the femur",
+    "actions": ["Hip adduction", "Assists hip flexion"],
+    "review": false
+  },
+  "adductor_brevis": {
+    "description": "Short inner-thigh muscle lying behind adductor longus and pectineus. It pulls the thigh inward and assists hip flexion.",
+    "origin": "Body and inferior ramus of the pubis",
+    "insertion": "Pectineal line and upper part of the linea aspera of the femur",
+    "actions": ["Hip adduction", "Assists hip flexion"],
+    "review": false
+  },
+  "adductor_magnus": {
+    "description": "Largest inner-thigh muscle, spanning from the pubis and sit bone down the thigh bone; includes the small upper adductor minimus. It adducts the thigh and helps extend the hip.",
+    "origin": "Adductor part (with adductor minimus): inferior ramus of the pubis and ramus of the ischium; hamstring part: ischial tuberosity",
+    "insertion": "Adductor part: gluteal tuberosity, linea aspera and medial supracondylar line; hamstring part: adductor tubercle of the femur",
+    "actions": ["Hip adduction", "Hip extension (hamstring part)", "Assists hip flexion (adductor part)"],
+    "review": false
+  },
+  "biceps_femoris_long_head": {
+    "description": "Outer hamstring on the back of the thigh, from the sit bone to the head of the fibula. It bends the knee and extends the hip, as in leg curls and Romanian deadlifts.",
+    "origin": "Ischial tuberosity (shared tendon with semitendinosus)",
+    "insertion": "Head of the fibula",
+    "actions": ["Knee flexion", "Hip extension", "External rotation of the bent knee"],
+    "review": false
+  },
+  "biceps_femoris_short_head": {
+    "description": "Deep part of the outer hamstring, arising from the back of the thigh bone rather than the pelvis. It bends the knee but does not act on the hip.",
+    "origin": "Lateral lip of the linea aspera and lateral supracondylar line of the femur",
+    "insertion": "Head of the fibula",
+    "actions": ["Knee flexion", "External rotation of the bent knee"],
+    "review": false
+  },
+  "semitendinosus": {
+    "description": "Inner hamstring with a long cord-like tendon, lying on top of semimembranosus. It bends the knee and extends the hip.",
+    "origin": "Ischial tuberosity (shared tendon with the long head of biceps femoris)",
+    "insertion": "Upper medial surface of the tibia (pes anserinus)",
+    "actions": ["Knee flexion", "Hip extension", "Internal rotation of the bent knee"],
+    "review": false
+  },
+  "semimembranosus": {
+    "description": "Broad inner hamstring lying under semitendinosus on the back of the thigh. It bends the knee and extends the hip.",
+    "origin": "Ischial tuberosity",
+    "insertion": "Posterior part of the medial condyle of the tibia",
+    "actions": ["Knee flexion", "Hip extension", "Internal rotation of the bent knee"],
+    "review": false
+  },
+  "gastrocnemius_medial_head": {
+    "description": "Inner head of the main calf muscle, usually the larger of the two. It points the foot down, as in calf raises, and assists knee bending.",
+    "origin": "Popliteal surface of the femur above the medial condyle",
+    "insertion": "Posterior surface of the calcaneus via the calcaneal (Achilles) tendon",
+    "actions": ["Ankle plantarflexion (strongest with the knee straight)", "Assists knee flexion"],
+    "review": false
+  },
+  "gastrocnemius_lateral_head": {
+    "description": "Outer head of the main calf muscle. It points the foot down, as in calf raises, and assists knee bending.",
+    "origin": "Lateral surface of the lateral condyle of the femur",
+    "insertion": "Posterior surface of the calcaneus via the calcaneal (Achilles) tendon",
+    "actions": ["Ankle plantarflexion (strongest with the knee straight)", "Assists knee flexion"],
+    "review": false
+  },
+  "soleus": {
+    "description": "Broad, flat calf muscle lying under the gastrocnemius. It points the foot down whether the knee is bent or straight, so it is emphasised in seated calf raises.",
+    "origin": "Posterior surface of the head and upper shaft of the fibula, soleal line and medial border of the tibia",
+    "insertion": "Posterior surface of the calcaneus via the calcaneal (Achilles) tendon",
+    "actions": ["Ankle plantarflexion (knee bent or straight)", "Steadies the leg over the foot in standing"],
+    "review": false
+  },
+  "plantaris": {
+    "description": "Small muscle behind the knee with a very long thin tendon running down the calf; absent in some people. It weakly assists the calf muscles.",
+    "origin": "Lower end of the lateral supracondylar line of the femur and the oblique popliteal ligament",
+    "insertion": "Posterior surface of the calcaneus, medial to or blended with the calcaneal tendon",
+    "actions": ["Weak ankle plantarflexion", "Weak knee flexion"],
+    "review": true,
+    "review_note": "Variable muscle, absent in roughly 5-20% of limbs depending on the study; its tendon insertion also varies (separate on the calcaneus or fused with the Achilles tendon)."
+  },
+  "calcaneal_tendon": {
+    "description": "Thick tendon at the back of the ankle joining the gastrocnemius and soleus to the heel bone. It transmits calf force to the heel for walking, running and jumping.",
+    "origin": "Gastrocnemius and soleus muscle bellies (triceps surae)",
+    "insertion": "Middle of the posterior surface of the calcaneus (heel bone)",
+    "actions": ["Transmits calf force to the heel", "Stores and returns elastic energy in running and jumping"],
+    "review": false
+  },
+  "tibialis_anterior": {
+    "description": "Muscle along the front of the shin, just outside the shin bone. It pulls the foot up toward the shin and turns the sole inward.",
+    "origin": "Lateral condyle and upper half of the lateral surface of the tibia, and the interosseous membrane",
+    "insertion": "Medial and underside surfaces of the medial cuneiform and base of the 1st metatarsal",
+    "actions": ["Ankle dorsiflexion", "Foot inversion", "Supports the inner arch of the foot"],
+    "review": false
+  },
+  "extensor_digitorum_longus": {
+    "description": "Muscle on the front-outer shin whose tendons run across the top of the foot to the four smaller toes. It lifts those toes and helps pull the foot up.",
+    "origin": "Lateral condyle of the tibia, upper three-quarters of the anterior surface of the fibula and the interosseous membrane",
+    "insertion": "Middle and distal phalanges of toes 2-5 via the extensor expansions",
+    "actions": ["Extension of toes 2-5", "Ankle dorsiflexion"],
+    "review": false
+  },
+  "extensor_hallucis_longus": {
+    "description": "Thin muscle on the front of the shin between tibialis anterior and the long toe extensor, with a tendon to the big toe. It lifts the big toe and helps pull the foot up.",
+    "origin": "Middle part of the anterior surface of the fibula and the interosseous membrane",
+    "insertion": "Dorsal surface of the base of the distal phalanx of the big toe",
+    "actions": ["Big toe extension", "Ankle dorsiflexion"],
+    "review": false
+  },
+  "fibularis_longus": {
+    "description": "Muscle on the outer side of the lower leg whose tendon passes behind the outer ankle and under the sole. It turns the sole outward and helps point the foot down.",
+    "origin": "Head and upper two-thirds of the lateral surface of the fibula",
+    "insertion": "Base of the 1st metatarsal and medial cuneiform, after crossing the sole of the foot",
+    "actions": ["Foot eversion", "Weak ankle plantarflexion", "Supports the arches of the foot"],
+    "review": false
+  },
+  "fibularis_brevis": {
+    "description": "Shorter muscle under fibularis longus on the outer lower leg, with a tendon to the outer edge of the foot. It turns the sole outward and helps resist the ankle rolling inward.",
+    "origin": "Lower two-thirds of the lateral surface of the fibula",
+    "insertion": "Tuberosity on the lateral side of the base of the 5th metatarsal",
+    "actions": ["Foot eversion", "Weak ankle plantarflexion"],
+    "review": false
+  },
+  "fibularis_tertius": {
+    "description": "Small slip on the lower front of the shin, often treated as part of the long toe extensor and absent in some people. It helps pull the foot up and turn the sole outward.",
+    "origin": "Lower third of the anterior surface of the fibula and the interosseous membrane",
+    "insertion": "Dorsal surface of the base of the 5th metatarsal",
+    "actions": ["Ankle dorsiflexion", "Assists foot eversion"],
+    "review": true,
+    "review_note": "Variable muscle: absent in a minority of people (commonly quoted around 5-10%) and often regarded as a detached part of extensor digitorum longus."
+  },
+  "tibialis_posterior": {
+    "description": "Deepest muscle at the back of the lower leg, with a tendon passing behind the inner ankle. It turns the sole inward, helps point the foot down and holds up the inner arch.",
+    "origin": "Interosseous membrane and adjacent posterior surfaces of the tibia and fibula",
+    "insertion": "Tuberosity of the navicular, with slips to the cuneiforms, cuboid and bases of metatarsals 2-4",
+    "actions": ["Foot inversion", "Ankle plantarflexion", "Supports the inner arch of the foot"],
+    "review": false
+  },
+  "flexor_digitorum_longus": {
+    "description": "Deep muscle on the shin-bone side of the back of the lower leg, with tendons to the four smaller toes. It curls those toes and helps point the foot down.",
+    "origin": "Medial part of the posterior surface of the tibia, below the soleal line",
+    "insertion": "Plantar surfaces of the bases of the distal phalanges of toes 2-5",
+    "actions": ["Flexion of toes 2-5", "Assists ankle plantarflexion", "Supports the arches of the foot"],
+    "review": false
+  },
+  "flexor_hallucis_longus": {
+    "description": "Deep muscle on the fibula side of the back of the lower leg, with a tendon to the big toe. It curls the big toe and adds push-off force in walking, running and jumping.",
+    "origin": "Lower two-thirds of the posterior surface of the fibula and the interosseous membrane",
+    "insertion": "Plantar surface of the base of the distal phalanx of the big toe",
+    "actions": ["Big toe flexion", "Assists ankle plantarflexion", "Supports the inner arch of the foot"],
+    "review": false
+  },
+  "popliteus": {
+    "description": "Small flat muscle across the back of the knee. It rotates the knee slightly to unlock it from the fully straight position so bending can start.",
+    "origin": "Lateral surface of the lateral condyle of the femur (with fibres to the lateral meniscus)",
+    "insertion": "Posterior surface of the tibia above the soleal line",
+    "actions": ["Unlocks the straight knee", "Internal rotation of the tibia on the femur", "Weak knee flexion"],
+    "review": false
+  },
+  "abductor_hallucis": {
+    "description": "Muscle along the inner edge of the sole, from the heel to the big toe. It moves the big toe away from the others and helps support the inner arch.",
+    "origin": "Medial process of the calcaneal tuberosity, flexor retinaculum and plantar aponeurosis",
+    "insertion": "Medial side of the base of the proximal phalanx of the big toe",
+    "actions": ["Big toe abduction", "Big toe flexion", "Supports the inner arch of the foot"],
+    "review": false
+  },
+  "flexor_digitorum_brevis": {
+    "description": "Muscle in the middle of the sole, just under the plantar fascia, running from the heel to the four smaller toes. It curls those toes.",
+    "origin": "Medial process of the calcaneal tuberosity and plantar aponeurosis",
+    "insertion": "Sides of the middle phalanges of toes 2-5",
+    "actions": ["Flexion of toes 2-5", "Supports the long arch of the foot"],
+    "review": false
+  },
+  "abductor_digiti_minimi_foot": {
+    "description": "Muscle along the outer edge of the sole, from the heel to the little toe. It moves the little toe outward and helps bend it.",
+    "origin": "Medial and lateral processes of the calcaneal tuberosity and plantar aponeurosis",
+    "insertion": "Lateral side of the base of the proximal phalanx of the little toe",
+    "actions": ["Little toe abduction", "Little toe flexion", "Supports the outer arch of the foot"],
+    "review": false
+  },
+  "extensor_digitorum_brevis": {
+    "description": "Small muscle on the top of the foot, in front of the outer ankle. It helps the long extensor lift toes two to four.",
+    "origin": "Upper lateral surface of the calcaneus and inferior extensor retinaculum",
+    "insertion": "Lateral sides of the extensor digitorum longus tendons to toes 2-4",
+    "actions": ["Extension of toes 2-4", "Assists extensor digitorum longus"],
+    "review": false
+  },
+  "extensor_hallucis_brevis": {
+    "description": "Small muscle on the top of the foot, often described as the inner belly of extensor digitorum brevis. It helps lift the big toe at its base joint.",
+    "origin": "Upper lateral surface of the calcaneus and inferior extensor retinaculum",
+    "insertion": "Dorsal surface of the base of the proximal phalanx of the big toe",
+    "actions": ["Big toe extension at its base (MTP) joint", "Assists extensor hallucis longus"],
+    "review": false
+  },
+  "quadratus_plantae": {
+    "description": "Flat muscle deep in the sole, from the heel bone to the long toe flexor tendon. It straightens that tendon's angled pull so the toes curl straight back.",
+    "origin": "Medial surface and lateral border of the underside of the calcaneus (two heads)",
+    "insertion": "Posterolateral margin of the flexor digitorum longus tendon",
+    "actions": ["Assists flexion of toes 2-5", "Straightens the oblique pull of flexor digitorum longus"],
+    "review": false
+  },
+  "flexor_hallucis_brevis": {
+    "description": "Short two-headed muscle under the first metatarsal in the ball of the foot. It bends the big toe at its base joint.",
+    "origin": "Plantar surfaces of the cuboid and lateral cuneiform, with slips from the tibialis posterior tendon",
+    "insertion": "Both sides of the base of the proximal phalanx of the big toe, via the medial and lateral sesamoid bones",
+    "actions": ["Big toe flexion at its base (MTP) joint", "Steadies the big toe during push-off"],
+    "review": false
+  },
+  "adductor_hallucis": {
+    "description": "Two-headed muscle deep in the forefoot. It pulls the big toe toward the second toe and helps hold the transverse arch across the ball of the foot.",
+    "origin": "Oblique head: bases of metatarsals 2-4 and sheath of the fibularis longus tendon; transverse head: plantar ligaments of the 3rd-5th metatarsophalangeal joints",
+    "insertion": "Lateral side of the base of the proximal phalanx of the big toe (via the lateral sesamoid)",
+    "actions": ["Big toe adduction (toward the second toe)", "Supports the transverse arch of the foot", "Assists big toe flexion"],
+    "review": false
+  },
+  "flexor_digiti_minimi_foot": {
+    "description": "Small muscle under the fifth metatarsal on the outer side of the sole. It bends the little toe at its base joint.",
+    "origin": "Base of the 5th metatarsal and sheath of the fibularis longus tendon",
+    "insertion": "Lateral side of the base of the proximal phalanx of the little toe",
+    "actions": ["Little toe flexion at its base (MTP) joint", "Helps press the little toe against the ground"],
+    "review": false
+  },
+  "dorsal_interossei_foot": {
+    "description": "Four muscles between the metatarsal bones, seen from the top of the foot. They spread the toes away from the second toe and help bend them at the base joints.",
+    "origin": "Adjacent sides of two neighbouring metatarsals (each muscle has two heads)",
+    "insertion": "First: medial side of the proximal phalanx of toe 2; second to fourth: lateral sides of the proximal phalanges of toes 2-4; all with slips to the extensor expansions",
+    "actions": ["Toe abduction (away from the second toe line)", "Toe flexion at the base (MTP) joints"],
+    "review": false
+  },
+  "plantar_interossei": {
+    "description": "Three small muscles under the third, fourth and fifth metatarsals. They draw those toes toward the second toe.",
+    "origin": "Bases and medial sides of metatarsals 3-5",
+    "insertion": "Medial sides of the bases of the proximal phalanges of toes 3-5, with slips to the extensor expansions",
+    "actions": ["Toe adduction (toes 3-5 toward the second toe)", "Toe flexion at the base (MTP) joints"],
+    "review": false
+  },
+  "lumbricals_foot": {
+    "description": "Four small muscles in the sole arising from the long toe flexor tendons. They bend the toes at their base joints while helping keep the toe joints straight.",
+    "origin": "Tendons of flexor digitorum longus in the sole",
+    "insertion": "Medial sides of the extensor expansions of toes 2-5",
+    "actions": ["Toe flexion at the base (MTP) joints", "Toe extension at the IP joints"],
+    "review": false
+  },
+  "diaphragm": {
+    "description": "Dome-shaped sheet of muscle separating the chest from the abdomen. It flattens as it contracts to draw air into the lungs and helps build abdominal pressure when bracing.",
+    "origin": "Xiphoid process, inner surfaces of the lower six ribs and their costal cartilages, and the upper lumbar vertebrae via the crura and arcuate ligaments",
+    "insertion": "Central tendon of the diaphragm",
+    "actions": ["Inhalation (main breathing muscle)", "Raises intra-abdominal pressure for bracing"],
+    "review": false
+  },
+  "linea_alba": {
+    "description": "Fibrous seam down the midline of the abdomen from breastbone to pubis, formed where the abdominal muscle sheets from each side meet. It is the vertical groove between the six-pack halves.",
+    "origin": "Xiphoid process of the sternum",
+    "insertion": "Pubic symphysis and pubic crest",
+    "actions": ["Anchors the abdominal muscle aponeuroses at the midline", "Transmits tension between the two sides of the abdominal wall"],
+    "review": false
+  }
+}

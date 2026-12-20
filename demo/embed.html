@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embeddable muscle viewer</title>
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Workout detail component</h1>
+    <p>The compact viewer that sits on an exercise or workout screen. Each one below is a single element with one attribute. <a href="./index.html">Open the full explorer</a>.</p>
+    <div class="grid">
+      <div class="card"><fn-muscle-viewer exercise="squat" explorer-href="./index.html"></fn-muscle-viewer><h2>Squat</h2><small>exercise="squat"</small></div>
+      <div class="card"><fn-muscle-viewer exercise="push_up" explorer-href="./index.html"></fn-muscle-viewer><h2>Push-up</h2><small>exercise="push_up"</small></div>
+      <div class="card"><fn-muscle-viewer exercise="deadlift" explorer-href="./index.html"></fn-muscle-viewer><h2>Deadlift</h2><small>exercise="deadlift"</small></div>
+      <div class="card"><fn-muscle-viewer regions-primary="chest,triceps" regions-secondary="deltoids" autorotate></fn-muscle-viewer><h2>Any library exercise</h2><small>regions-primary="chest,triceps" regions-secondary="deltoids"</small></div>
+    </div>
+  </main>
+  <script type="module" src="./embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+html, body { margin: 0; background: #0a0a0a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+body.full { overflow: hidden; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 16px 80px; }
+.page h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 6px; }
+.page p { color: #9ca3af; margin: 0 0 24px; max-width: 62ch; line-height: 1.5; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.card h2 { font-size: 15px; margin: 10px 2px 2px; }
+.card small { color: #9ca3af; margin: 0 2px; }
+.page a { color: #49de80; }

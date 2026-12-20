@@ -1,0 +1,2366 @@
+{
+  "version": 1,
+  "disclaimer": "Roles (primary / secondary / stabilizer) are qualitative kinesiology classifications of joint actions, not measured EMG or percentage activation. Display intensity is illustrative.",
+  "exercises": [
+    {
+      "id": "push_up",
+      "name": "Push-up",
+      "category": "push",
+      "equipment": "bodyweight",
+      "clip": "push_up",
+      "camera": "left",
+      "librarySlugs": [],
+      "summary": "Shoulder horizontal adduction and flexion plus elbow extension press the body away from the floor while the scapulae protract; the trunk and hips are held straight against gravity.",
+      "muscles": {
+        "primary": [
+          "pectoralis_major_sternocostal",
+          "pectoralis_major_clavicular",
+          "deltoid_anterior",
+          "triceps_brachii_lateral_head",
+          "triceps_brachii_medial_head"
+        ],
+        "secondary": [
+          "triceps_brachii_long_head",
+          "pectoralis_major_abdominal",
+          "serratus_anterior",
+          "anconeus"
+        ],
+        "stabilizer": [
+          "rectus_abdominis",
+          "external_oblique",
+          "internal_oblique",
+          "transversus_abdominis",
+          "rectus_femoris",
+          "subscapularis",
+          "infraspinatus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "push_up_close_grip",
+          "name": "Close-grip (diamond)",
+          "note": "Hands under the sternum keep the elbows close to the ribs, which raises elbow-extension demand and turns the shoulder action from horizontal adduction toward flexion.",
+          "promote": {
+            "primary": [
+              "triceps_brachii_long_head"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "pectoralis_major_sternocostal"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "push_up_feet_elevated",
+          "name": "Feet-elevated (decline)",
+          "note": "Raising the feet angles the press toward overhead, as in an incline press, so the clavicular head and anterior deltoid carry more of the shoulder flexion; more body weight also rests on the hands.",
+          "promote": {},
+          "demote": {
+            "secondary": [
+              "pectoralis_major_sternocostal"
+            ]
+          },
+          "remove": [
+            "pectoralis_major_abdominal"
+          ]
+        }
+      ],
+      "notes": "Wider hands increase the horizontal-adduction (pectoral) share; narrower hands increase the elbow-extension (triceps) share. Serratus anterior only contributes fully when the repetition finishes with the shoulder blades protracted.",
+      "sources": [
+        "ExRx.net Exercise Directory: Push-up",
+        "Delavier, Strength Training Anatomy, 3rd ed., Chest section",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "squat",
+      "name": "Squat",
+      "category": "legs",
+      "equipment": "bodyweight",
+      "clip": "squat",
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Knee extension and hip extension raise the body from the bottom position while the ankles plantarflex slightly and the trunk is held rigid.",
+      "muscles": {
+        "primary": [
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius",
+          "rectus_femoris",
+          "gluteus_maximus"
+        ],
+        "secondary": [
+          "adductor_magnus",
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "soleus"
+        ],
+        "stabilizer": [
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "multifidus",
+          "rectus_abdominis",
+          "external_oblique",
+          "transversus_abdominis",
+          "gluteus_medius",
+          "gluteus_minimus",
+          "gastrocnemius_medial_head",
+          "gastrocnemius_lateral_head"
+        ]
+      },
+      "variations": [
+        {
+          "id": "squat_barbell_back",
+          "name": "Barbell back squat",
+          "note": "A bar across the upper back lengthens the load's lever arm on the trunk, so the spinal erectors work much harder to hold the torso angle and the upper back holds the bar in place.",
+          "promote": {
+            "secondary": [
+              "iliocostalis_lumborum",
+              "longissimus_thoracis"
+            ],
+            "stabilizer": [
+              "trapezius_middle",
+              "rhomboid_major"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        },
+        {
+          "id": "squat_front",
+          "name": "Barbell front squat",
+          "note": "The bar rests on the front of the shoulders, forcing a more upright trunk: knee-extensor and thoracic-extensor demand rise, hip-extensor demand on the hamstrings falls, and the shoulders hold the rack position.",
+          "promote": {
+            "secondary": [
+              "longissimus_thoracis",
+              "iliocostalis_thoracis"
+            ],
+            "stabilizer": [
+              "deltoid_anterior",
+              "serratus_anterior",
+              "trapezius_upper"
+            ]
+          },
+          "demote": {
+            "stabilizer": [
+              "biceps_femoris_long_head",
+              "semitendinosus",
+              "semimembranosus"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "squat_goblet",
+          "name": "Goblet squat",
+          "note": "A dumbbell or kettlebell held against the chest acts as a counterweight for an upright trunk; the elbow flexors and front of the shoulders hold the load isometrically.",
+          "promote": {
+            "stabilizer": [
+              "deltoid_anterior",
+              "brachialis",
+              "biceps_brachii_long_head",
+              "biceps_brachii_short_head"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "Depth, stance width and trunk lean change the split: deeper squats and more forward lean raise hip-extensor demand (gluteus maximus, adductor magnus); an upright trunk with forward knee travel raises knee-extensor demand. Rectus femoris contributes less than the vasti because it also flexes the hip.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Squat",
+        "Delavier, Strength Training Anatomy, 3rd ed., Legs section"
+      ]
+    },
+    {
+      "id": "biceps_curl",
+      "name": "Biceps Curl",
+      "category": "pull",
+      "equipment": "dumbbell",
+      "clip": "biceps_curl",
+      "camera": "front",
+      "librarySlugs": [],
+      "summary": "Elbow flexion with the forearm supinated raises the dumbbells while the upper arms stay still at the sides.",
+      "muscles": {
+        "primary": [
+          "biceps_brachii_long_head",
+          "biceps_brachii_short_head",
+          "brachialis"
+        ],
+        "secondary": [
+          "brachioradialis"
+        ],
+        "stabilizer": [
+          "deltoid_anterior",
+          "trapezius_upper",
+          "trapezius_middle",
+          "levator_scapulae",
+          "flexor_carpi_radialis",
+          "flexor_carpi_ulnaris",
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "biceps_curl_reverse",
+          "name": "Reverse curl (overhand)",
+          "note": "With the forearm pronated the biceps tendon is wrapped around the radius and loses leverage, so brachialis and brachioradialis do most of the elbow flexion and the wrist extensors hold the wrist.",
+          "promote": {
+            "primary": [
+              "brachioradialis"
+            ],
+            "stabilizer": [
+              "extensor_carpi_radialis_longus",
+              "extensor_carpi_radialis_brevis",
+              "extensor_carpi_ulnaris"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "biceps_brachii_long_head",
+              "biceps_brachii_short_head"
+            ]
+          },
+          "remove": [
+            "flexor_carpi_radialis",
+            "flexor_carpi_ulnaris"
+          ]
+        },
+        {
+          "id": "biceps_curl_preacher",
+          "name": "Preacher curl",
+          "note": "The upper arm rests on a pad in front of the body, so the shoulder-girdle muscles no longer have to hold the arm still and the trunk cannot assist.",
+          "promote": {},
+          "demote": {},
+          "remove": [
+            "deltoid_anterior",
+            "trapezius_upper",
+            "trapezius_middle",
+            "levator_scapulae"
+          ]
+        }
+      ],
+      "notes": "Forearm rotation sets the elbow-flexor split: supination favours biceps brachii, a neutral forearm favours brachioradialis, and pronation leaves brachialis and brachioradialis as the main flexors. Swinging the trunk brings in hip and spinal extensors that are not mapped here.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Dumbbell Curl",
+        "Delavier, Strength Training Anatomy, 3rd ed., Arms section"
+      ]
+    },
+    {
+      "id": "pull_up",
+      "name": "Pull-up",
+      "category": "pull",
+      "equipment": "pull_up_bar",
+      "clip": "pull_up",
+      "camera": "three_quarter_back",
+      "librarySlugs": [],
+      "summary": "Hanging from an overhand grip, shoulder adduction and extension with scapular depression and downward rotation raise the body while the elbows flex.",
+      "muscles": {
+        "primary": [
+          "latissimus_dorsi",
+          "teres_major"
+        ],
+        "secondary": [
+          "brachialis",
+          "brachioradialis",
+          "biceps_brachii_long_head",
+          "biceps_brachii_short_head",
+          "trapezius_lower",
+          "trapezius_middle",
+          "rhomboid_major",
+          "rhomboid_minor",
+          "deltoid_posterior"
+        ],
+        "stabilizer": [
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus",
+          "infraspinatus",
+          "teres_minor",
+          "rectus_abdominis",
+          "external_oblique",
+          "triceps_brachii_long_head"
+        ]
+      },
+      "variations": [
+        {
+          "id": "chin_up",
+          "name": "Chin-up (underhand)",
+          "note": "A supinated, shoulder-width grip gives the biceps full leverage at the elbow and moves the shoulder action into the sagittal plane (extension), where the lower sternal fibres of pectoralis major assist from the hanging position.",
+          "promote": {
+            "primary": [
+              "biceps_brachii_long_head",
+              "biceps_brachii_short_head"
+            ],
+            "secondary": [
+              "pectoralis_major_sternocostal"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "A full repetition starts with scapular depression and downward rotation before the elbows bend. Grip width and forearm rotation change the elbow-flexor contribution more than the latissimus contribution.",
+      "sources": [
+        "ExRx.net Exercise Directory: Pull-up and Chin-up",
+        "Delavier, Strength Training Anatomy, 3rd ed., Back section",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "bench_press",
+      "name": "Bench Press",
+      "category": "push",
+      "equipment": "barbell",
+      "clip": "bench_press",
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Lying on a flat bench, shoulder horizontal adduction and flexion plus elbow extension press the bar from the chest to straight arms.",
+      "muscles": {
+        "primary": [
+          "pectoralis_major_sternocostal",
+          "pectoralis_major_clavicular",
+          "deltoid_anterior",
+          "triceps_brachii_lateral_head",
+          "triceps_brachii_medial_head"
+        ],
+        "secondary": [
+          "triceps_brachii_long_head",
+          "pectoralis_major_abdominal",
+          "anconeus"
+        ],
+        "stabilizer": [
+          "subscapularis",
+          "infraspinatus",
+          "supraspinatus",
+          "latissimus_dorsi",
+          "trapezius_middle",
+          "rhomboid_major",
+          "biceps_brachii_short_head"
+        ]
+      },
+      "variations": [
+        {
+          "id": "bench_press_incline",
+          "name": "Incline bench press",
+          "note": "An inclined bench turns the press toward shoulder flexion, so the clavicular head and anterior deltoid lead and the lower pectoral fibres contribute little.",
+          "promote": {},
+          "demote": {
+            "secondary": [
+              "pectoralis_major_sternocostal"
+            ]
+          },
+          "remove": [
+            "pectoralis_major_abdominal"
+          ]
+        },
+        {
+          "id": "bench_press_decline",
+          "name": "Decline bench press",
+          "note": "A declined bench directs the press toward the lower chest, favouring the sternocostal and abdominal fibres and reducing the clavicular head's share.",
+          "promote": {
+            "primary": [
+              "pectoralis_major_abdominal"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "pectoralis_major_clavicular"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "bench_press_close_grip",
+          "name": "Close-grip bench press",
+          "note": "A shoulder-width grip keeps the elbows tucked, which lengthens the elbow-extension range and reduces horizontal adduction, shifting work from the chest to the triceps.",
+          "promote": {
+            "primary": [
+              "triceps_brachii_long_head"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "pectoralis_major_sternocostal"
+            ]
+          },
+          "remove": []
+        }
+      ],
+      "notes": "Grip width matters: a wider grip increases the pectoral share, a narrower grip the triceps share. The shoulder blades are held retracted and depressed throughout, so serratus anterior is not mapped as it is for the push-up.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Barbell Bench Press",
+        "Delavier, Strength Training Anatomy, 3rd ed., Chest section"
+      ]
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "category": "core",
+      "equipment": "bodyweight",
+      "clip": "plank",
+      "camera": "left",
+      "librarySlugs": [],
+      "summary": "Isometric hold on forearms and toes: gravity pulls the hips toward the floor and the lumbar spine into extension, and the abdominal wall resists it.",
+      "muscles": {
+        "primary": [
+          "rectus_abdominis",
+          "external_oblique",
+          "internal_oblique",
+          "transversus_abdominis"
+        ],
+        "secondary": [
+          "serratus_anterior",
+          "rectus_femoris",
+          "iliacus",
+          "psoas_major"
+        ],
+        "stabilizer": [
+          "deltoid_anterior",
+          "pectoralis_major_sternocostal",
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius",
+          "gluteus_maximus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "plank_high",
+          "name": "High plank (straight arms)",
+          "note": "Supporting on the hands with straight elbows adds isometric elbow-extensor work and is the top position of a push-up.",
+          "promote": {
+            "stabilizer": [
+              "triceps_brachii_lateral_head",
+              "triceps_brachii_medial_head",
+              "anconeus"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        },
+        {
+          "id": "plank_knee",
+          "name": "Knee plank",
+          "note": "Supporting on the knees shortens the lever, lowering the load on every muscle and removing the need to hold the knees straight.",
+          "promote": {},
+          "demote": {},
+          "remove": [
+            "vastus_lateralis",
+            "vastus_medialis",
+            "vastus_intermedius"
+          ]
+        }
+      ],
+      "notes": "No muscle changes length in this hold, so roles show which muscles carry the largest share of the anti-extension load rather than movers and helpers. Letting the hips sag passes the load to passive lumbar structures; raising the hips shifts work to the shoulders and hip flexors.",
+      "sources": [
+        "McGill, Low Back Disorders, 3rd ed. (trunk stabilisation exercises)",
+        "ExRx.net Exercise Directory: Front Plank",
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 16 (Exercise Technique for Alternative Modes and Nontraditional Implement Training)"
+      ]
+    },
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "category": "hinge",
+      "equipment": "barbell",
+      "clip": "deadlift",
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Hip extension and knee extension lift the bar from the floor to standing while the spinal erectors hold the back rigid against a large flexion moment.",
+      "muscles": {
+        "primary": [
+          "gluteus_maximus",
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis"
+        ],
+        "secondary": [
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius",
+          "rectus_femoris",
+          "adductor_magnus"
+        ],
+        "stabilizer": [
+          "multifidus",
+          "latissimus_dorsi",
+          "trapezius_upper",
+          "trapezius_middle",
+          "rhomboid_major",
+          "transversus_abdominis",
+          "rectus_abdominis",
+          "external_oblique",
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "deadlift_sumo",
+          "name": "Sumo deadlift",
+          "note": "A wide stance with the hands inside the knees keeps the trunk more upright: knee extensors and hip adductors take a larger share, the lumbar moment is smaller, and the hip abductors hold the knees out.",
+          "promote": {
+            "primary": [
+              "vastus_lateralis",
+              "vastus_medialis",
+              "vastus_intermedius",
+              "adductor_magnus"
+            ],
+            "stabilizer": [
+              "gluteus_medius"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "iliocostalis_lumborum",
+              "longissimus_thoracis"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "deadlift_romanian",
+          "name": "Romanian deadlift",
+          "note": "The bar is lowered from standing with the knees slightly bent and nearly fixed, so the movement is almost pure hip extension loaded through lengthened hamstrings and the quadriceps contribute little.",
+          "promote": {},
+          "demote": {
+            "secondary": [
+              "iliocostalis_lumborum",
+              "longissimus_thoracis"
+            ]
+          },
+          "remove": [
+            "vastus_lateralis",
+            "vastus_medialis",
+            "vastus_intermedius",
+            "rectus_femoris"
+          ]
+        }
+      ],
+      "notes": "The spinal erectors work isometrically here but are mapped as primary because holding the spine neutral is a limiting task of the conventional lift. Starting with higher hips makes the lift more hip- and back-dominant; lower hips bring in more quadriceps.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Barbell Deadlift",
+        "Delavier, Strength Training Anatomy, 3rd ed., Back section"
+      ]
+    },
+    {
+      "id": "shoulder_press",
+      "name": "Overhead Press",
+      "category": "push",
+      "equipment": "barbell",
+      "clip": "shoulder_press",
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Standing, shoulder flexion and abduction with scapular upward rotation plus elbow extension press the bar from the shoulders to overhead.",
+      "muscles": {
+        "primary": [
+          "deltoid_anterior",
+          "deltoid_lateral",
+          "triceps_brachii_lateral_head",
+          "triceps_brachii_medial_head"
+        ],
+        "secondary": [
+          "triceps_brachii_long_head",
+          "pectoralis_major_clavicular",
+          "supraspinatus",
+          "serratus_anterior",
+          "trapezius_upper",
+          "trapezius_lower"
+        ],
+        "stabilizer": [
+          "infraspinatus",
+          "subscapularis",
+          "rectus_abdominis",
+          "external_oblique",
+          "transversus_abdominis",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "gluteus_maximus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "shoulder_press_seated_dumbbell",
+          "name": "Seated dumbbell press",
+          "note": "A backrest takes over trunk support, and dumbbells let the elbows travel out to the sides, so the movement is closer to pure abduction with less help from the upper chest.",
+          "promote": {},
+          "demote": {
+            "stabilizer": [
+              "pectoralis_major_clavicular"
+            ]
+          },
+          "remove": [
+            "iliocostalis_lumborum",
+            "longissimus_thoracis",
+            "gluteus_maximus"
+          ]
+        },
+        {
+          "id": "shoulder_press_push_press",
+          "name": "Push press",
+          "note": "A short dip and drive from the knees, hips and ankles starts the bar moving, so the lower body contributes and the shoulders and triceps finish the lockout.",
+          "promote": {
+            "secondary": [
+              "vastus_lateralis",
+              "vastus_medialis",
+              "vastus_intermedius",
+              "rectus_femoris",
+              "gluteus_maximus",
+              "soleus",
+              "gastrocnemius_medial_head",
+              "gastrocnemius_lateral_head"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "A narrower grip with the elbows in front favours the anterior deltoid and upper chest; a wider grip with the elbows out favours the lateral deltoid. Leaning back turns the press toward an incline press and loads the lumbar spine.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Barbell Military Press",
+        "Delavier, Strength Training Anatomy, 3rd ed., Shoulders section"
+      ]
+    },
+    {
+      "id": "lunge",
+      "name": "Lunge",
+      "category": "legs",
+      "equipment": "bodyweight",
+      "clip": "lunge",
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "In a split stance, knee and hip extension of the front leg raise the body from the bottom position while the rear leg assists and the pelvis is kept level.",
+      "muscles": {
+        "primary": [
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius",
+          "rectus_femoris",
+          "gluteus_maximus"
+        ],
+        "secondary": [
+          "adductor_magnus",
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "soleus"
+        ],
+        "stabilizer": [
+          "gluteus_medius",
+          "gluteus_minimus",
+          "gastrocnemius_medial_head",
+          "gastrocnemius_lateral_head",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "rectus_abdominis",
+          "external_oblique",
+          "transversus_abdominis",
+          "tibialis_anterior"
+        ]
+      },
+      "variations": [
+        {
+          "id": "lunge_lateral",
+          "name": "Lateral (side) lunge",
+          "note": "Stepping sideways moves the work into the frontal plane: the adductors of both legs control and reverse the descent and the hip abductors act as movers rather than stabilisers.",
+          "promote": {
+            "primary": [
+              "adductor_magnus"
+            ],
+            "secondary": [
+              "gluteus_medius",
+              "gluteus_minimus",
+              "adductor_longus",
+              "gracilis"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        },
+        {
+          "id": "lunge_walking",
+          "name": "Walking lunge",
+          "note": "Each repetition ends by pushing off the rear foot to travel forward, adding ankle plantarflexion to the knee and hip extension.",
+          "promote": {
+            "secondary": [
+              "gastrocnemius_medial_head",
+              "gastrocnemius_lateral_head"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "The animation shows the left leg forward. The front leg does most of the work; the rear leg assists through knee extension while its hip flexors are lengthened. Muscles are mapped on both sides because the exercise is repeated with each leg leading. A longer step raises hip-extensor demand; a shorter step raises knee-extensor demand.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Lunge",
+        "Delavier, Strength Training Anatomy, 3rd ed., Legs section"
+      ]
+    },
+    {
+      "id": "dumbbell_row",
+      "name": "Dumbbell Row",
+      "category": "pull",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "back",
+      "librarySlugs": [],
+      "summary": "With the trunk inclined and one hand supported, shoulder extension and scapular retraction pull the dumbbell toward the hip while the elbow flexes and the trunk resists rotation.",
+      "muscles": {
+        "primary": [
+          "latissimus_dorsi",
+          "teres_major",
+          "trapezius_middle",
+          "rhomboid_major",
+          "rhomboid_minor"
+        ],
+        "secondary": [
+          "deltoid_posterior",
+          "trapezius_lower",
+          "brachialis",
+          "brachioradialis",
+          "biceps_brachii_long_head",
+          "biceps_brachii_short_head",
+          "infraspinatus",
+          "teres_minor"
+        ],
+        "stabilizer": [
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "multifidus",
+          "external_oblique",
+          "internal_oblique",
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "dumbbell_row_elbow_out",
+          "name": "Elbow-out row (to the chest)",
+          "note": "Pulling with the elbow flared away from the ribs replaces shoulder extension with horizontal abduction, moving work from the latissimus to the rear deltoid and scapular retractors.",
+          "promote": {
+            "primary": [
+              "deltoid_posterior"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "latissimus_dorsi",
+              "teres_major"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "dumbbell_row_chest_supported",
+          "name": "Chest-supported row",
+          "note": "Lying face down on an incline bench removes the need for the trunk muscles to hold position against the load.",
+          "promote": {},
+          "demote": {},
+          "remove": [
+            "iliocostalis_lumborum",
+            "longissimus_thoracis",
+            "multifidus",
+            "external_oblique",
+            "internal_oblique"
+          ]
+        }
+      ],
+      "notes": "Performed one arm at a time; muscles are mapped on both sides. Pulling the elbow close to the ribs and toward the hip favours the latissimus; pulling high and wide favours the rear deltoid and middle trapezius.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Dumbbell Bent-over Row",
+        "Delavier, Strength Training Anatomy, 3rd ed., Back section"
+      ]
+    },
+    {
+      "id": "barbell_row",
+      "name": "Barbell Row",
+      "category": "pull",
+      "equipment": "barbell",
+      "clip": null,
+      "camera": "three_quarter_back",
+      "librarySlugs": [],
+      "summary": "From a held hip hinge, shoulder extension and scapular retraction pull the bar to the lower ribs while the elbows flex; the hip and spinal extensors hold the trunk angle isometrically.",
+      "muscles": {
+        "primary": [
+          "latissimus_dorsi",
+          "teres_major",
+          "trapezius_middle",
+          "rhomboid_major",
+          "rhomboid_minor"
+        ],
+        "secondary": [
+          "deltoid_posterior",
+          "trapezius_lower",
+          "brachialis",
+          "brachioradialis",
+          "biceps_brachii_long_head",
+          "biceps_brachii_short_head"
+        ],
+        "stabilizer": [
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "multifidus",
+          "gluteus_maximus",
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "transversus_abdominis",
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "barbell_row_wide_grip",
+          "name": "Wide-grip row (to the chest)",
+          "note": "A wide grip with flared elbows replaces shoulder extension with horizontal abduction, moving work from the latissimus to the rear deltoid and scapular retractors.",
+          "promote": {
+            "primary": [
+              "deltoid_posterior"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "latissimus_dorsi",
+              "teres_major"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "barbell_row_chest_supported",
+          "name": "Chest-supported (T-bar) row",
+          "note": "A chest pad holds the trunk, so the hip and spinal extensors no longer have to hold the hinge.",
+          "promote": {},
+          "demote": {},
+          "remove": [
+            "iliocostalis_lumborum",
+            "longissimus_thoracis",
+            "multifidus",
+            "gluteus_maximus",
+            "biceps_femoris_long_head",
+            "semitendinosus",
+            "semimembranosus",
+            "transversus_abdominis"
+          ]
+        }
+      ],
+      "notes": "The more horizontal the trunk, the larger the isometric demand on the spinal erectors and hamstrings. Using the hips to start the bar moving turns part of the lift into a hip extension that is not mapped here.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Barbell Bent-over Row",
+        "Delavier, Strength Training Anatomy, 3rd ed., Back section"
+      ]
+    },
+    {
+      "id": "lat_pulldown",
+      "name": "Lat Pulldown",
+      "category": "pull",
+      "equipment": "cable",
+      "clip": null,
+      "camera": "back",
+      "librarySlugs": [],
+      "summary": "Seated with the thighs anchored, shoulder adduction and extension with scapular depression and downward rotation pull the bar to the upper chest while the elbows flex.",
+      "muscles": {
+        "primary": [
+          "latissimus_dorsi",
+          "teres_major"
+        ],
+        "secondary": [
+          "brachialis",
+          "brachioradialis",
+          "biceps_brachii_long_head",
+          "biceps_brachii_short_head",
+          "trapezius_lower",
+          "trapezius_middle",
+          "rhomboid_major",
+          "rhomboid_minor",
+          "deltoid_posterior"
+        ],
+        "stabilizer": [
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus",
+          "infraspinatus",
+          "teres_minor",
+          "rectus_abdominis",
+          "triceps_brachii_long_head"
+        ]
+      },
+      "variations": [
+        {
+          "id": "lat_pulldown_underhand",
+          "name": "Underhand close-grip pulldown",
+          "note": "A supinated, shoulder-width grip gives the biceps full leverage at the elbow and moves the shoulder action into the sagittal plane, where the lower sternal fibres of pectoralis major assist.",
+          "promote": {
+            "primary": [
+              "biceps_brachii_long_head",
+              "biceps_brachii_short_head"
+            ],
+            "secondary": [
+              "pectoralis_major_sternocostal"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        },
+        {
+          "id": "lat_pulldown_straight_arm",
+          "name": "Straight-arm pulldown",
+          "note": "Standing with the elbows held nearly straight removes elbow flexion, leaving shoulder extension alone; the long head of triceps assists because it crosses the shoulder.",
+          "promote": {
+            "secondary": [
+              "triceps_brachii_long_head"
+            ]
+          },
+          "demote": {},
+          "remove": [
+            "brachialis",
+            "brachioradialis",
+            "biceps_brachii_long_head",
+            "biceps_brachii_short_head"
+          ]
+        }
+      ],
+      "notes": "Leaning far back turns the pulldown into a row and brings in more middle trapezius and rhomboid work. The mapping matches the pull-up because the joint actions are the same.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Cable Pulldown",
+        "Delavier, Strength Training Anatomy, 3rd ed., Back section"
+      ]
+    },
+    {
+      "id": "face_pull",
+      "name": "Face Pull",
+      "category": "pull",
+      "equipment": "cable",
+      "clip": null,
+      "camera": "three_quarter_back",
+      "librarySlugs": [],
+      "summary": "A rope is pulled toward the face by shoulder horizontal abduction and external rotation with scapular retraction, the elbows staying high as they flex.",
+      "muscles": {
+        "primary": [
+          "deltoid_posterior",
+          "infraspinatus",
+          "teres_minor",
+          "trapezius_middle",
+          "rhomboid_major",
+          "rhomboid_minor"
+        ],
+        "secondary": [
+          "trapezius_lower",
+          "deltoid_lateral",
+          "brachialis",
+          "brachioradialis",
+          "biceps_brachii_long_head",
+          "biceps_brachii_short_head"
+        ],
+        "stabilizer": [
+          "supraspinatus",
+          "longissimus_thoracis",
+          "rectus_abdominis",
+          "transversus_abdominis",
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "face_pull_band_pull_apart",
+          "name": "Band pull-apart",
+          "note": "A band is stretched across the chest with straight arms: there is no elbow flexion and little external rotation, so the rear deltoids and scapular retractors do the work.",
+          "promote": {},
+          "demote": {
+            "secondary": [
+              "infraspinatus",
+              "teres_minor"
+            ]
+          },
+          "remove": [
+            "brachialis",
+            "brachioradialis",
+            "biceps_brachii_long_head",
+            "biceps_brachii_short_head"
+          ]
+        }
+      ],
+      "notes": "Finishing with the hands beside the ears (external rotation) is what loads infraspinatus and teres minor as movers; pulling to the chest with low elbows turns the exercise into a row.",
+      "sources": [
+        "ExRx.net Exercise Directory: Cable Rear Delt Row and Face Pull",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "lateral_raise",
+      "name": "Lateral Raise",
+      "category": "push",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Shoulder abduction raises the arms out to the sides to about shoulder height while the scapulae rotate upward.",
+      "muscles": {
+        "primary": [
+          "deltoid_lateral",
+          "supraspinatus"
+        ],
+        "secondary": [
+          "deltoid_anterior",
+          "serratus_anterior",
+          "trapezius_upper",
+          "trapezius_lower"
+        ],
+        "stabilizer": [
+          "infraspinatus",
+          "teres_minor",
+          "subscapularis",
+          "levator_scapulae",
+          "extensor_carpi_radialis_longus",
+          "extensor_carpi_radialis_brevis",
+          "flexor_digitorum_superficialis"
+        ]
+      },
+      "variations": [
+        {
+          "id": "lateral_raise_scapular_plane",
+          "name": "Scapular-plane raise (scaption)",
+          "note": "Raising the arms about a third of the way forward of the frontal plane, thumbs up, lines the lift up with the shoulder blade so the anterior deltoid shares the work with the lateral part.",
+          "promote": {
+            "primary": [
+              "deltoid_anterior"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "Above shoulder height the upper trapezius and serratus anterior contribute more through scapular upward rotation. Shrugging the shoulders during the lift moves work to the upper trapezius.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Dumbbell Lateral Raise",
+        "Delavier, Strength Training Anatomy, 3rd ed., Shoulders section"
+      ]
+    },
+    {
+      "id": "front_raise",
+      "name": "Front Raise",
+      "category": "push",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "front",
+      "librarySlugs": [],
+      "summary": "Shoulder flexion raises the straight arms forward to about shoulder height while the scapulae rotate upward and the trunk resists being pulled forward.",
+      "muscles": {
+        "primary": [
+          "deltoid_anterior",
+          "pectoralis_major_clavicular"
+        ],
+        "secondary": [
+          "deltoid_lateral",
+          "coracobrachialis",
+          "serratus_anterior",
+          "trapezius_upper",
+          "trapezius_lower"
+        ],
+        "stabilizer": [
+          "supraspinatus",
+          "infraspinatus",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "rectus_abdominis",
+          "extensor_carpi_radialis_longus",
+          "extensor_carpi_radialis_brevis",
+          "flexor_digitorum_superficialis"
+        ]
+      },
+      "variations": [
+        {
+          "id": "front_raise_underhand",
+          "name": "Underhand front raise",
+          "note": "With the palms facing up the arm is externally rotated, which lines the biceps up to assist shoulder flexion.",
+          "promote": {
+            "secondary": [
+              "biceps_brachii_long_head",
+              "biceps_brachii_short_head"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "The clavicular head of pectoralis major assists most in the first part of the lift; above shoulder height the scapular upward rotators take a larger share.",
+      "sources": [
+        "ExRx.net Exercise Directory: Dumbbell Front Raise",
+        "Delavier, Strength Training Anatomy, 3rd ed., Shoulders section",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "reverse_fly",
+      "name": "Reverse Fly",
+      "category": "pull",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "three_quarter_back",
+      "librarySlugs": [],
+      "summary": "From a hip hinge, shoulder horizontal abduction and scapular retraction raise the arms out to the sides with the elbows held nearly straight.",
+      "muscles": {
+        "primary": [
+          "deltoid_posterior",
+          "trapezius_middle",
+          "rhomboid_major",
+          "rhomboid_minor"
+        ],
+        "secondary": [
+          "infraspinatus",
+          "teres_minor",
+          "deltoid_lateral",
+          "trapezius_lower"
+        ],
+        "stabilizer": [
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "multifidus",
+          "gluteus_maximus",
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "flexor_digitorum_superficialis"
+        ]
+      },
+      "variations": [
+        {
+          "id": "reverse_fly_machine",
+          "name": "Machine reverse fly (rear-delt deck)",
+          "note": "Sitting against a chest pad removes the need for the hip and spinal extensors to hold a hinged position.",
+          "promote": {},
+          "demote": {},
+          "remove": [
+            "iliocostalis_lumborum",
+            "longissimus_thoracis",
+            "multifidus",
+            "gluteus_maximus",
+            "biceps_femoris_long_head",
+            "semitendinosus",
+            "semimembranosus"
+          ]
+        }
+      ],
+      "notes": "Keeping the shoulder blades still isolates the rear deltoid; letting them squeeze together adds middle trapezius and rhomboid work. Both are mapped as primary because most people retract.",
+      "sources": [
+        "ExRx.net Exercise Directory: Dumbbell Rear Lateral Raise",
+        "Delavier, Strength Training Anatomy, 3rd ed., Shoulders section"
+      ]
+    },
+    {
+      "id": "triceps_pushdown",
+      "name": "Triceps Pushdown",
+      "category": "push",
+      "equipment": "cable",
+      "clip": null,
+      "camera": "three_quarter_back",
+      "librarySlugs": [],
+      "summary": "Elbow extension presses the cable attachment down while the upper arms stay fixed at the sides.",
+      "muscles": {
+        "primary": [
+          "triceps_brachii_lateral_head",
+          "triceps_brachii_medial_head",
+          "triceps_brachii_long_head"
+        ],
+        "secondary": [
+          "anconeus"
+        ],
+        "stabilizer": [
+          "latissimus_dorsi",
+          "teres_major",
+          "deltoid_posterior",
+          "trapezius_lower",
+          "rectus_abdominis",
+          "external_oblique",
+          "flexor_carpi_radialis",
+          "flexor_carpi_ulnaris"
+        ]
+      },
+      "variations": [
+        {
+          "id": "triceps_pushdown_reverse_grip",
+          "name": "Reverse-grip (underhand) pushdown",
+          "note": "With the palms up the cable pulls the wrist toward flexion, so the wrist extensors and finger flexors replace the wrist flexors as the forearm stabilisers.",
+          "promote": {
+            "stabilizer": [
+              "extensor_carpi_radialis_longus",
+              "extensor_carpi_radialis_brevis",
+              "extensor_carpi_ulnaris",
+              "flexor_digitorum_superficialis",
+              "flexor_digitorum_profundus"
+            ]
+          },
+          "demote": {},
+          "remove": [
+            "flexor_carpi_radialis",
+            "flexor_carpi_ulnaris"
+          ]
+        }
+      ],
+      "notes": "The shoulder extensors hold the upper arm still against the cable; letting the elbows drift forward and back turns them into movers and takes work off the triceps.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Cable Pushdown",
+        "Delavier, Strength Training Anatomy, 3rd ed., Arms section"
+      ]
+    },
+    {
+      "id": "skull_crusher",
+      "name": "Skull Crusher",
+      "category": "push",
+      "equipment": "barbell",
+      "clip": null,
+      "camera": "back",
+      "librarySlugs": [],
+      "summary": "Lying on a bench, elbow extension raises the bar from the forehead with the upper arms held near vertical.",
+      "muscles": {
+        "primary": [
+          "triceps_brachii_long_head",
+          "triceps_brachii_lateral_head",
+          "triceps_brachii_medial_head"
+        ],
+        "secondary": [
+          "anconeus"
+        ],
+        "stabilizer": [
+          "deltoid_anterior",
+          "pectoralis_major_clavicular",
+          "latissimus_dorsi",
+          "teres_major",
+          "flexor_carpi_radialis",
+          "flexor_carpi_ulnaris",
+          "flexor_digitorum_superficialis"
+        ]
+      },
+      "variations": [
+        {
+          "id": "skull_crusher_overhead",
+          "name": "Overhead triceps extension",
+          "note": "Seated or standing with the arms overhead, the long head works from a lengthened position and the shoulder girdle and trunk hold the arms up instead of the chest and latissimus.",
+          "promote": {
+            "stabilizer": [
+              "serratus_anterior",
+              "trapezius_upper",
+              "deltoid_lateral",
+              "rectus_abdominis"
+            ]
+          },
+          "demote": {},
+          "remove": [
+            "pectoralis_major_clavicular",
+            "latissimus_dorsi",
+            "teres_major"
+          ]
+        }
+      ],
+      "notes": "The shoulder muscles hold the upper arm still; if the upper arms swing, latissimus dorsi and teres major become movers as in a pullover.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Barbell Lying Triceps Extension",
+        "Delavier, Strength Training Anatomy, 3rd ed., Arms section"
+      ]
+    },
+    {
+      "id": "dips",
+      "name": "Dips",
+      "category": "push",
+      "equipment": "bodyweight",
+      "clip": null,
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Supported on parallel bars, elbow extension and shoulder flexion from an extended position raise the body while the shoulder girdle is held depressed.",
+      "muscles": {
+        "primary": [
+          "triceps_brachii_lateral_head",
+          "triceps_brachii_medial_head",
+          "pectoralis_major_sternocostal",
+          "pectoralis_major_abdominal",
+          "deltoid_anterior"
+        ],
+        "secondary": [
+          "triceps_brachii_long_head",
+          "pectoralis_major_clavicular",
+          "pectoralis_minor",
+          "latissimus_dorsi",
+          "anconeus"
+        ],
+        "stabilizer": [
+          "trapezius_lower",
+          "rhomboid_major",
+          "subscapularis",
+          "infraspinatus",
+          "rectus_abdominis",
+          "external_oblique"
+        ]
+      },
+      "variations": [
+        {
+          "id": "dips_upright",
+          "name": "Upright (triceps) dip",
+          "note": "Keeping the trunk vertical and the elbows pointing back increases the elbow-extension share and reduces the pectoral contribution.",
+          "promote": {
+            "primary": [
+              "triceps_brachii_long_head"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "pectoralis_major_sternocostal",
+              "pectoralis_major_abdominal"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "dips_bench",
+          "name": "Bench dip",
+          "note": "Hands on a bench behind the body with the feet on the floor: the legs carry part of the load, the trunk stays upright and the triceps do most of the work.",
+          "promote": {
+            "primary": [
+              "triceps_brachii_long_head"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "pectoralis_major_sternocostal"
+            ]
+          },
+          "remove": [
+            "pectoralis_major_abdominal",
+            "rectus_abdominis",
+            "external_oblique"
+          ]
+        }
+      ],
+      "notes": "The base mapping assumes a moderate forward lean. More lean and wider bars increase the lower-chest share; depth past a right angle at the elbow loads the front of the shoulder in extension.",
+      "sources": [
+        "ExRx.net Exercise Directory: Chest Dip and Triceps Dip",
+        "Delavier, Strength Training Anatomy, 3rd ed., Chest section"
+      ]
+    },
+    {
+      "id": "hammer_curl",
+      "name": "Hammer Curl",
+      "category": "pull",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Elbow flexion with the forearm in neutral rotation (thumbs up) raises the dumbbells.",
+      "muscles": {
+        "primary": [
+          "brachioradialis",
+          "brachialis"
+        ],
+        "secondary": [
+          "biceps_brachii_long_head",
+          "biceps_brachii_short_head"
+        ],
+        "stabilizer": [
+          "extensor_carpi_radialis_longus",
+          "extensor_carpi_radialis_brevis",
+          "flexor_carpi_radialis",
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus",
+          "deltoid_anterior",
+          "trapezius_upper",
+          "trapezius_middle",
+          "levator_scapulae"
+        ]
+      },
+      "variations": [],
+      "notes": "The neutral forearm gives brachioradialis its best leverage and removes the supination component of the biceps, which still assists elbow flexion. The radial-side wrist muscles keep the wrist from dropping toward the little finger.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Dumbbell Hammer Curl",
+        "Delavier, Strength Training Anatomy, 3rd ed., Arms section"
+      ]
+    },
+    {
+      "id": "chest_fly",
+      "name": "Chest Fly",
+      "category": "push",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "front",
+      "librarySlugs": [],
+      "summary": "Lying on a flat bench, shoulder horizontal adduction brings the arms together above the chest with the elbows held slightly bent.",
+      "muscles": {
+        "primary": [
+          "pectoralis_major_sternocostal",
+          "pectoralis_major_clavicular"
+        ],
+        "secondary": [
+          "deltoid_anterior",
+          "pectoralis_major_abdominal",
+          "coracobrachialis",
+          "biceps_brachii_short_head"
+        ],
+        "stabilizer": [
+          "brachialis",
+          "biceps_brachii_long_head",
+          "subscapularis",
+          "trapezius_middle",
+          "rhomboid_major",
+          "flexor_carpi_radialis",
+          "flexor_digitorum_superficialis"
+        ]
+      },
+      "variations": [
+        {
+          "id": "chest_fly_incline",
+          "name": "Incline fly",
+          "note": "An inclined bench adds a shoulder-flexion component, so the clavicular head and anterior deltoid lead and the lower fibres contribute little.",
+          "promote": {
+            "primary": [
+              "deltoid_anterior"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "pectoralis_major_sternocostal"
+            ]
+          },
+          "remove": [
+            "pectoralis_major_abdominal"
+          ]
+        },
+        {
+          "id": "chest_fly_cable_high_to_low",
+          "name": "High-to-low cable fly",
+          "note": "Standing and pulling the handles down and together follows the line of the lower pectoral fibres; the abdominals keep the trunk from being pulled back.",
+          "promote": {
+            "primary": [
+              "pectoralis_major_abdominal"
+            ],
+            "stabilizer": [
+              "rectus_abdominis",
+              "external_oblique"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "pectoralis_major_clavicular"
+            ]
+          },
+          "remove": []
+        }
+      ],
+      "notes": "With no elbow extension the triceps are not involved; the elbow flexors only hold the elbow angle. Bending and straightening the elbows turns the fly into a press.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Dumbbell Fly",
+        "Delavier, Strength Training Anatomy, 3rd ed., Chest section"
+      ]
+    },
+    {
+      "id": "hip_thrust",
+      "name": "Hip Thrust",
+      "category": "hinge",
+      "equipment": "barbell",
+      "clip": null,
+      "camera": "three_quarter_back",
+      "librarySlugs": [],
+      "summary": "With the upper back on a bench and the bar across the hips, hip extension raises the pelvis until the trunk and thighs are in line, the knees staying bent at about a right angle.",
+      "muscles": {
+        "primary": [
+          "gluteus_maximus"
+        ],
+        "secondary": [
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "adductor_magnus"
+        ],
+        "stabilizer": [
+          "gluteus_medius",
+          "gluteus_minimus",
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "multifidus",
+          "rectus_abdominis",
+          "external_oblique",
+          "transversus_abdominis"
+        ]
+      },
+      "variations": [
+        {
+          "id": "hip_thrust_single_leg",
+          "name": "Single-leg hip thrust",
+          "note": "With one foot off the floor the pelvis tends to drop and rotate, so the hip abductors and the trunk's lateral and rotational stabilisers work much harder.",
+          "promote": {
+            "secondary": [
+              "gluteus_medius",
+              "gluteus_minimus"
+            ],
+            "stabilizer": [
+              "internal_oblique",
+              "quadratus_lumborum"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        },
+        {
+          "id": "hip_thrust_feet_forward",
+          "name": "Feet-forward hip thrust",
+          "note": "Placing the feet further from the hips opens the knee angle, which lengthens the hamstrings and lets them share hip extension with the gluteus maximus.",
+          "promote": {
+            "primary": [
+              "biceps_femoris_long_head",
+              "semitendinosus",
+              "semimembranosus"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "The bent knee keeps the hamstrings short, which is why gluteus maximus is the only primary mover. The floor glute bridge uses the same joint action through a smaller range and has the same mapping.",
+      "sources": [
+        "ExRx.net Exercise Directory: Barbell Hip Thrust",
+        "Delavier, Strength Training Anatomy, 3rd ed., Buttocks section",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "romanian_deadlift",
+      "name": "Romanian Deadlift",
+      "category": "hinge",
+      "equipment": "barbell",
+      "clip": null,
+      "camera": "back",
+      "librarySlugs": [],
+      "summary": "A hip hinge from standing: the hips flex and extend with the knees slightly bent and nearly fixed while the spine is held neutral against the bar's flexion moment.",
+      "muscles": {
+        "primary": [
+          "gluteus_maximus",
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus"
+        ],
+        "secondary": [
+          "adductor_magnus",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis"
+        ],
+        "stabilizer": [
+          "multifidus",
+          "latissimus_dorsi",
+          "trapezius_upper",
+          "trapezius_middle",
+          "rhomboid_major",
+          "transversus_abdominis",
+          "rectus_abdominis",
+          "external_oblique",
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "romanian_deadlift_single_leg",
+          "name": "Single-leg Romanian deadlift",
+          "note": "Standing on one leg, the hip abductors and the trunk's lateral and rotational stabilisers must keep the pelvis level and square.",
+          "promote": {
+            "secondary": [
+              "gluteus_medius",
+              "gluteus_minimus"
+            ],
+            "stabilizer": [
+              "internal_oblique",
+              "quadratus_lumborum"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        },
+        {
+          "id": "romanian_deadlift_good_morning",
+          "name": "Good morning",
+          "note": "The bar sits on the upper back instead of in the hands, which lengthens the load's lever arm on the spine and removes the grip and latissimus demand.",
+          "promote": {
+            "primary": [
+              "iliocostalis_lumborum",
+              "longissimus_thoracis"
+            ]
+          },
+          "demote": {},
+          "remove": [
+            "flexor_digitorum_superficialis",
+            "flexor_digitorum_profundus",
+            "latissimus_dorsi"
+          ]
+        }
+      ],
+      "notes": "Mapping matches the Romanian variation of the deadlift. The spinal erectors work isometrically; if the back is allowed to round and straighten they become movers.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Barbell Romanian Deadlift",
+        "Delavier, Strength Training Anatomy, 3rd ed., Back section"
+      ]
+    },
+    {
+      "id": "leg_press",
+      "name": "Leg Press",
+      "category": "legs",
+      "equipment": "machine",
+      "clip": null,
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Seated with the back supported, knee and hip extension push the sled away.",
+      "muscles": {
+        "primary": [
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius",
+          "rectus_femoris",
+          "gluteus_maximus"
+        ],
+        "secondary": [
+          "adductor_magnus",
+          "soleus"
+        ],
+        "stabilizer": [
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "gastrocnemius_medial_head",
+          "gastrocnemius_lateral_head"
+        ]
+      },
+      "variations": [
+        {
+          "id": "leg_press_high_feet",
+          "name": "High foot placement",
+          "note": "Feet high on the platform increase hip flexion and reduce knee travel, raising hip-extensor demand and lowering the rectus femoris contribution.",
+          "promote": {
+            "secondary": [
+              "biceps_femoris_long_head",
+              "semitendinosus",
+              "semimembranosus"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "rectus_femoris"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "leg_press_low_feet",
+          "name": "Low foot placement",
+          "note": "Feet low on the platform increase knee flexion and forward knee travel, so the knee extensors take a larger share and the hip extensors a smaller one.",
+          "promote": {},
+          "demote": {
+            "secondary": [
+              "gluteus_maximus"
+            ]
+          },
+          "remove": []
+        }
+      ],
+      "notes": "The backrest removes most trunk-stabiliser demand compared with a squat. A wider stance with the toes turned out increases the adductor contribution.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Sled 45-degree Leg Press",
+        "Delavier, Strength Training Anatomy, 3rd ed., Legs section"
+      ]
+    },
+    {
+      "id": "leg_extension",
+      "name": "Leg Extension",
+      "category": "legs",
+      "equipment": "machine",
+      "clip": null,
+      "camera": "front",
+      "librarySlugs": [],
+      "summary": "Seated knee extension raises the shin pad; the hips stay fixed in flexion.",
+      "muscles": {
+        "primary": [
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius",
+          "rectus_femoris"
+        ],
+        "secondary": [],
+        "stabilizer": [
+          "tibialis_anterior",
+          "extensor_digitorum_longus",
+          "rectus_abdominis",
+          "external_oblique",
+          "flexor_digitorum_superficialis"
+        ]
+      },
+      "variations": [],
+      "notes": "A single-joint movement with no synergist outside the quadriceps group. Rectus femoris is shortened at the flexed hip, so the vasti carry relatively more of the load than in a reclined position.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Lever Leg Extension",
+        "Delavier, Strength Training Anatomy, 3rd ed., Legs section"
+      ]
+    },
+    {
+      "id": "leg_curl",
+      "name": "Leg Curl",
+      "category": "legs",
+      "equipment": "machine",
+      "clip": null,
+      "camera": "back",
+      "librarySlugs": [],
+      "summary": "Lying face down, knee flexion pulls the ankle pad toward the hips while the hips are held against the bench.",
+      "muscles": {
+        "primary": [
+          "biceps_femoris_long_head",
+          "biceps_femoris_short_head",
+          "semitendinosus",
+          "semimembranosus"
+        ],
+        "secondary": [
+          "gastrocnemius_medial_head",
+          "gastrocnemius_lateral_head",
+          "gracilis",
+          "sartorius",
+          "popliteus"
+        ],
+        "stabilizer": [
+          "tibialis_anterior",
+          "gluteus_maximus",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis"
+        ]
+      },
+      "variations": [
+        {
+          "id": "leg_curl_seated",
+          "name": "Seated leg curl",
+          "note": "With the hips flexed the two-joint hamstrings work from a longer length; the seat and thigh pad replace the hip and back muscles that hold the pelvis down in the lying version.",
+          "promote": {},
+          "demote": {},
+          "remove": [
+            "gluteus_maximus",
+            "iliocostalis_lumborum",
+            "longissimus_thoracis"
+          ]
+        }
+      ],
+      "notes": "The short head of biceps femoris crosses only the knee, so it is unaffected by hip position. Pointing the toes shortens the gastrocnemius and reduces its help with knee flexion.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Lever Lying Leg Curl",
+        "Delavier, Strength Training Anatomy, 3rd ed., Legs section"
+      ]
+    },
+    {
+      "id": "calf_raise",
+      "name": "Calf Raise",
+      "category": "legs",
+      "equipment": "bodyweight",
+      "clip": null,
+      "camera": "back",
+      "librarySlugs": [],
+      "summary": "Standing with straight knees, ankle plantarflexion raises the heels.",
+      "muscles": {
+        "primary": [
+          "gastrocnemius_medial_head",
+          "gastrocnemius_lateral_head",
+          "soleus"
+        ],
+        "secondary": [
+          "tibialis_posterior",
+          "fibularis_longus",
+          "fibularis_brevis",
+          "flexor_hallucis_longus",
+          "flexor_digitorum_longus",
+          "plantaris"
+        ],
+        "stabilizer": [
+          "vastus_lateralis",
+          "vastus_medialis",
+          "gluteus_medius",
+          "abductor_hallucis",
+          "flexor_digitorum_brevis"
+        ]
+      },
+      "variations": [
+        {
+          "id": "calf_raise_seated",
+          "name": "Seated calf raise",
+          "note": "With the knees bent the gastrocnemius is slack because it crosses the knee, so soleus does most of the plantarflexion and standing balance is not needed.",
+          "promote": {},
+          "demote": {
+            "secondary": [
+              "gastrocnemius_medial_head",
+              "gastrocnemius_lateral_head"
+            ]
+          },
+          "remove": [
+            "vastus_lateralis",
+            "vastus_medialis",
+            "gluteus_medius"
+          ]
+        }
+      ],
+      "notes": "Load can be added with a machine, dumbbells or a barbell without changing the mapping. The deep plantarflexors and fibularis muscles also keep the ankle from rolling in or out.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Standing Calf Raise",
+        "Delavier, Strength Training Anatomy, 3rd ed., Legs section"
+      ]
+    },
+    {
+      "id": "bulgarian_split_squat",
+      "name": "Bulgarian Split Squat",
+      "category": "legs",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "A single-leg squat with the rear foot elevated: knee and hip extension of the front leg raise the body while the pelvis is kept level.",
+      "muscles": {
+        "primary": [
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius",
+          "rectus_femoris",
+          "gluteus_maximus"
+        ],
+        "secondary": [
+          "adductor_magnus",
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "soleus"
+        ],
+        "stabilizer": [
+          "gluteus_medius",
+          "gluteus_minimus",
+          "gastrocnemius_medial_head",
+          "gastrocnemius_lateral_head",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "external_oblique",
+          "transversus_abdominis",
+          "flexor_digitorum_superficialis",
+          "trapezius_upper"
+        ]
+      },
+      "variations": [
+        {
+          "id": "bulgarian_split_squat_forward_lean",
+          "name": "Forward-lean (hip-dominant) split squat",
+          "note": "A longer stance with the trunk inclined increases hip flexion at the bottom, raising hip-extensor demand; rectus femoris helps less because it also flexes the hip.",
+          "promote": {
+            "primary": [
+              "adductor_magnus"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "rectus_femoris"
+            ]
+          },
+          "remove": []
+        }
+      ],
+      "notes": "The front leg does nearly all of the work; the rear leg's hip flexors and rectus femoris are lengthened. Muscles are mapped on both sides because the exercise is repeated on each leg.",
+      "sources": [
+        "ExRx.net Exercise Directory: Dumbbell Single Leg Split Squat",
+        "Delavier, Strength Training Anatomy, 3rd ed., Legs section",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "crunch",
+      "name": "Crunch",
+      "category": "core",
+      "equipment": "bodyweight",
+      "clip": null,
+      "camera": "front",
+      "librarySlugs": [],
+      "summary": "Spinal flexion curls the ribcage toward the pelvis while the lower back and hips stay on the floor.",
+      "muscles": {
+        "primary": [
+          "rectus_abdominis"
+        ],
+        "secondary": [
+          "external_oblique",
+          "internal_oblique"
+        ],
+        "stabilizer": [
+          "transversus_abdominis",
+          "sternocleidomastoid",
+          "longus_colli",
+          "longus_capitis",
+          "scalenus_anterior"
+        ]
+      },
+      "variations": [
+        {
+          "id": "crunch_sit_up",
+          "name": "Sit-up",
+          "note": "Continuing until the trunk is upright adds hip flexion, so the hip flexors become prime movers for the second half of the movement.",
+          "promote": {
+            "primary": [
+              "iliacus",
+              "psoas_major"
+            ],
+            "secondary": [
+              "rectus_femoris",
+              "tensor_fasciae_latae",
+              "sartorius"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        },
+        {
+          "id": "crunch_bicycle",
+          "name": "Bicycle (twisting) crunch",
+          "note": "Adding trunk rotation toward the opposite knee makes the obliques prime movers, and the alternating leg action adds hip-flexor work.",
+          "promote": {
+            "primary": [
+              "external_oblique",
+              "internal_oblique"
+            ],
+            "secondary": [
+              "iliacus",
+              "psoas_major",
+              "rectus_femoris"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "The hips do not move in a crunch, so the hip flexors are not mapped. The neck flexors only hold the head in line with the trunk.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 15 (Exercise Technique for Free Weight and Machine Training)",
+        "ExRx.net Exercise Directory: Crunch",
+        "Delavier, Strength Training Anatomy, 3rd ed., Abdomen section"
+      ]
+    },
+    {
+      "id": "hanging_leg_raise",
+      "name": "Hanging Leg Raise",
+      "category": "core",
+      "equipment": "pull_up_bar",
+      "clip": null,
+      "camera": "front",
+      "librarySlugs": [],
+      "summary": "Hanging from a bar, hip flexion raises the straight legs and, near the top, posterior pelvic tilt with lumbar flexion curls the pelvis upward.",
+      "muscles": {
+        "primary": [
+          "iliacus",
+          "psoas_major",
+          "rectus_femoris",
+          "rectus_abdominis"
+        ],
+        "secondary": [
+          "external_oblique",
+          "internal_oblique",
+          "tensor_fasciae_latae",
+          "sartorius",
+          "pectineus",
+          "adductor_longus"
+        ],
+        "stabilizer": [
+          "transversus_abdominis",
+          "latissimus_dorsi",
+          "trapezius_lower",
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus",
+          "vastus_lateralis",
+          "vastus_medialis",
+          "vastus_intermedius"
+        ]
+      },
+      "variations": [
+        {
+          "id": "hanging_leg_raise_knee",
+          "name": "Hanging knee raise",
+          "note": "Bending the knees shortens the lever and removes the need to hold the knees straight, lowering the load on the hip flexors and abdominals.",
+          "promote": {},
+          "demote": {},
+          "remove": [
+            "vastus_lateralis",
+            "vastus_medialis",
+            "vastus_intermedius"
+          ]
+        },
+        {
+          "id": "hanging_leg_raise_toes_to_bar",
+          "name": "Toes-to-bar",
+          "note": "Bringing the feet all the way to the bar needs full lumbar flexion and a shoulder-extension pull to tilt the trunk back.",
+          "promote": {
+            "secondary": [
+              "latissimus_dorsi",
+              "teres_major"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "The hip flexors move the legs. Rectus abdominis is mapped as primary on the assumption that the pelvis curls up at the top; if the pelvis stays still the abdominals only work isometrically to stop the lower back arching.",
+      "sources": [
+        "ExRx.net Exercise Directory: Hanging Leg Raise",
+        "Delavier, Strength Training Anatomy, 3rd ed., Abdomen section",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "russian_twist",
+      "name": "Russian Twist",
+      "category": "core",
+      "equipment": "bodyweight",
+      "clip": null,
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Seated with the trunk reclined, the trunk rotates from side to side while the abdominals and hip flexors hold the reclined position.",
+      "muscles": {
+        "primary": [
+          "external_oblique",
+          "internal_oblique"
+        ],
+        "secondary": [
+          "rectus_abdominis",
+          "multifidus"
+        ],
+        "stabilizer": [
+          "transversus_abdominis",
+          "iliacus",
+          "psoas_major",
+          "rectus_femoris",
+          "quadratus_lumborum",
+          "longissimus_thoracis",
+          "deltoid_anterior"
+        ]
+      },
+      "variations": [
+        {
+          "id": "russian_twist_feet_elevated",
+          "name": "Feet-elevated twist",
+          "note": "Lifting the feet off the floor makes the hip flexors hold the weight of the legs as well as the trunk.",
+          "promote": {
+            "secondary": [
+              "iliacus",
+              "psoas_major",
+              "rectus_femoris"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "Rotation to one side uses the external oblique of the opposite side with the internal oblique of the same side. If only the arms swing and the ribcage does not turn, the obliques work isometrically.",
+      "sources": [
+        "ExRx.net Exercise Directory: Russian Twist",
+        "Delavier, Strength Training Anatomy, 3rd ed., Abdomen section",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "side_plank",
+      "name": "Side Plank",
+      "category": "core",
+      "equipment": "bodyweight",
+      "clip": null,
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Isometric hold on one forearm and the side of the feet: the trunk resists side-bending toward the floor and the lower hip resists dropping so the body stays in a straight line.",
+      "muscles": {
+        "primary": [
+          "external_oblique",
+          "internal_oblique",
+          "quadratus_lumborum"
+        ],
+        "secondary": [
+          "gluteus_medius",
+          "gluteus_minimus",
+          "tensor_fasciae_latae",
+          "rectus_abdominis",
+          "transversus_abdominis"
+        ],
+        "stabilizer": [
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "multifidus",
+          "gluteus_maximus",
+          "deltoid_lateral",
+          "supraspinatus",
+          "infraspinatus",
+          "serratus_anterior"
+        ]
+      },
+      "variations": [
+        {
+          "id": "side_plank_star",
+          "name": "Star side plank (top leg raised)",
+          "note": "Raising the top leg adds active hip abduction on the upper side and increases the load on the abductors of the supporting hip.",
+          "promote": {
+            "primary": [
+              "gluteus_medius",
+              "gluteus_minimus"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        },
+        {
+          "id": "side_plank_copenhagen",
+          "name": "Copenhagen plank",
+          "note": "The top leg rests on a bench and supports the body, so its hip adductors hold the pelvis up instead of the abductors of the lower leg.",
+          "promote": {
+            "primary": [
+              "adductor_longus",
+              "adductor_magnus",
+              "gracilis"
+            ],
+            "secondary": [
+              "adductor_brevis",
+              "pectineus"
+            ]
+          },
+          "demote": {
+            "stabilizer": [
+              "gluteus_medius",
+              "gluteus_minimus",
+              "tensor_fasciae_latae"
+            ]
+          },
+          "remove": []
+        }
+      ],
+      "notes": "Only the side facing the floor carries the load; muscles are mapped on both sides because the hold is repeated on each side. No muscle changes length, so roles show share of load.",
+      "sources": [
+        "McGill, Low Back Disorders, 3rd ed. (trunk stabilisation exercises)",
+        "ExRx.net Exercise Directory: Side Bridge",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    },
+    {
+      "id": "back_extension",
+      "name": "Back Extension",
+      "category": "hinge",
+      "equipment": "bodyweight",
+      "clip": null,
+      "camera": "back",
+      "librarySlugs": [],
+      "summary": "On a hyperextension bench with the ankles anchored, spinal and hip extension raise the trunk from a flexed position against gravity.",
+      "muscles": {
+        "primary": [
+          "iliocostalis_lumborum",
+          "iliocostalis_thoracis",
+          "longissimus_thoracis",
+          "spinalis_thoracis"
+        ],
+        "secondary": [
+          "gluteus_maximus",
+          "biceps_femoris_long_head",
+          "semitendinosus",
+          "semimembranosus",
+          "adductor_magnus",
+          "multifidus",
+          "quadratus_lumborum"
+        ],
+        "stabilizer": [
+          "transversus_abdominis",
+          "trapezius_middle",
+          "rhomboid_major",
+          "gastrocnemius_medial_head",
+          "gastrocnemius_lateral_head"
+        ]
+      },
+      "variations": [
+        {
+          "id": "back_extension_hip_dominant",
+          "name": "Hip-dominant (glute) back extension",
+          "note": "With the pad below the hip crease and the spine held still, all of the movement comes from hip extension and the spinal erectors only hold position.",
+          "promote": {
+            "primary": [
+              "gluteus_maximus",
+              "biceps_femoris_long_head",
+              "semitendinosus",
+              "semimembranosus"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "iliocostalis_lumborum",
+              "iliocostalis_thoracis",
+              "longissimus_thoracis",
+              "spinalis_thoracis"
+            ]
+          },
+          "remove": []
+        },
+        {
+          "id": "back_extension_superman",
+          "name": "Superman (prone on the floor)",
+          "note": "Lying on the floor and lifting the chest, arms and legs adds shoulder-blade and rear-shoulder work to hold the arms up; there is no ankle anchor.",
+          "promote": {
+            "secondary": [
+              "trapezius_middle",
+              "trapezius_lower",
+              "deltoid_posterior"
+            ]
+          },
+          "demote": {},
+          "remove": [
+            "gastrocnemius_medial_head",
+            "gastrocnemius_lateral_head"
+          ]
+        }
+      ],
+      "notes": "The base mapping assumes the spine flexes and extends. Pad height decides the split: a pad over the pelvis blocks the hips and isolates the spine; a pad on the thighs frees the hips.",
+      "sources": [
+        "ExRx.net Exercise Directory: Hyperextension",
+        "Delavier, Strength Training Anatomy, 3rd ed., Back section",
+        "McGill, Low Back Disorders, 3rd ed. (trunk stabilisation exercises)"
+      ]
+    },
+    {
+      "id": "farmers_carry",
+      "name": "Farmer's Carry",
+      "category": "carry",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "three_quarter",
+      "librarySlugs": [],
+      "summary": "Walking with a heavy load in each hand: the grip, shoulder girdle and trunk hold position isometrically while the hips keep the pelvis level on each step.",
+      "muscles": {
+        "primary": [
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus",
+          "flexor_pollicis_longus",
+          "trapezius_upper"
+        ],
+        "secondary": [
+          "levator_scapulae",
+          "trapezius_middle",
+          "gluteus_medius",
+          "gluteus_minimus",
+          "quadratus_lumborum",
+          "external_oblique",
+          "internal_oblique"
+        ],
+        "stabilizer": [
+          "transversus_abdominis",
+          "rectus_abdominis",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "multifidus",
+          "supraspinatus",
+          "deltoid_lateral"
+        ]
+      },
+      "variations": [
+        {
+          "id": "farmers_carry_suitcase",
+          "name": "Suitcase carry (one side)",
+          "note": "Carrying a load in one hand only creates a side-bending moment, so the lateral trunk muscles on the opposite side become the main limit alongside grip.",
+          "promote": {
+            "primary": [
+              "quadratus_lumborum",
+              "external_oblique",
+              "internal_oblique"
+            ]
+          },
+          "demote": {},
+          "remove": []
+        }
+      ],
+      "notes": "The legs work through a normal walking cycle and are not highlighted. The upper-body muscles shown all work isometrically, so roles show share of load.",
+      "sources": [
+        "NSCA Essentials of Strength Training and Conditioning, 4th ed., ch. 16 (Exercise Technique for Alternative Modes and Nontraditional Implement Training)",
+        "ExRx.net Exercise Directory: Farmer's Walk",
+        "McGill, Low Back Disorders, 3rd ed. (trunk stabilisation exercises)"
+      ]
+    },
+    {
+      "id": "shrug",
+      "name": "Shrug",
+      "category": "pull",
+      "equipment": "dumbbell",
+      "clip": null,
+      "camera": "back",
+      "librarySlugs": [],
+      "summary": "Scapular elevation raises the shoulders toward the ears against loads hanging from straight arms.",
+      "muscles": {
+        "primary": [
+          "trapezius_upper",
+          "levator_scapulae"
+        ],
+        "secondary": [
+          "trapezius_middle",
+          "rhomboid_major",
+          "rhomboid_minor"
+        ],
+        "stabilizer": [
+          "flexor_digitorum_superficialis",
+          "flexor_digitorum_profundus",
+          "flexor_pollicis_longus",
+          "iliocostalis_lumborum",
+          "longissimus_thoracis",
+          "supraspinatus"
+        ]
+      },
+      "variations": [
+        {
+          "id": "shrug_prone_incline",
+          "name": "Prone incline shrug",
+          "note": "Lying face down on an incline bench turns the line of pull toward scapular retraction, so the middle trapezius and rhomboids become movers and the trunk is supported.",
+          "promote": {
+            "primary": [
+              "trapezius_middle",
+              "rhomboid_major",
+              "rhomboid_minor"
+            ],
+            "secondary": [
+              "trapezius_lower"
+            ]
+          },
+          "demote": {
+            "secondary": [
+              "levator_scapulae"
+            ]
+          },
+          "remove": [
+            "iliocostalis_lumborum",
+            "longissimus_thoracis"
+          ]
+        }
+      ],
+      "notes": "The arms stay straight; bending the elbows turns the lift into an upright row and brings in the deltoids and elbow flexors. Rolling the shoulders adds nothing because the load only pulls downward.",
+      "sources": [
+        "ExRx.net Exercise Directory: Dumbbell Shrug",
+        "Delavier, Strength Training Anatomy, 3rd ed., Back section",
+        "Neumann, Kinesiology of the Musculoskeletal System, 3rd ed. (joint actions of the listed muscles)"
+      ]
+    }
+  ]
+}
