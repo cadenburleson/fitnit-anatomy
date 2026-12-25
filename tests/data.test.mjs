@@ -131,9 +131,10 @@ test('muscles link back to the exercises that train them', () => {
 });
 
 test('the CC BY 4.0 attribution ships with the data', () => {
-  const [a] = musclesJson.attribution;
+  const [a, b] = musclesJson.attribution;
   assert.equal(a.license, 'CC BY 4.0');
   assert.match(a.text, /Caden Burleson/);
+  assert.equal(b.text, 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International');
 });
 
 test('muscles without a mesh say where they are drawn', () => {
@@ -151,10 +152,9 @@ test('muscles without a mesh say where they are drawn', () => {
     }
     assert.ok(db.label(m.id).length > m.name.length, `${m.id}: label has no placement note`);
   }
-  assert.equal(db.label('rhomboid_major_left'), 'Rhomboid major · left (deep, under Trapezius, transverse / middle fibres)');
-  assert.equal(db.label('rhomboid_major_left', { placement: false }), 'Rhomboid major · left');
-  assert.equal(db.placement('latissimus_dorsi').drawn, 'mesh');
-  assert.equal(db.label('latissimus_dorsi'), 'Latissimus dorsi');
-  // psoas and iliacus lie inside the trunk: no surface is lit for them (sartorius would mislead)
-  for (const id of ['psoas_major', 'iliacus']) assert.equal(db.placement(id).drawn, 'none', id);
+  assert.deepEqual(missing.map((m) => m.id).sort(), ['spinalis_capitis', 'spinalis_cervicis'], 'every other muscle is modelled');
+  assert.match(db.label('spinalis_cervicis_left'), /^Spinalis cervicis · left \(next to Semispinalis.*not modelled separately\)$/);
+  assert.equal(db.label('spinalis_cervicis_left', { placement: false }), 'Spinalis cervicis · left');
+  assert.equal(db.placement('rhomboid_major').drawn, 'mesh');
+  assert.equal(db.label('rhomboid_major_left'), 'Rhomboid major · left');
 });

@@ -20,11 +20,15 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MuscleDatabase, ExerciseDatabase, ROLES } from './data.js';
 import { OrbitRig, CAMERA_PRESETS } from './orbit.js';
+import { createFibreTexture } from './fibre.js';
 import { DEFAULT_THEME, ROLE_STYLE, createMuscleMaterial, createBoneMaterial, createPickMaterial, applyMuscleState } from './materials.js';
 
+const THROUGH = { primary: 0.5, secondary: 0.36, stabilizer: 0.26 };   // opacity of deep muscles seen through the surface
 const LAYERS = ['superficial', 'deep', 'all'];
 const PHASE_PULSE = { concentric: 1.0, hold: 0.6, eccentric: 0.4, isometric: 0.7, inhale: 0.5, exhale: 0.3 };
 const _v = new THREE.Vector3();
+const _p = new THREE.Vector3();
+const _q = new THREE.Vector3();
 
 export class MuscleExplorer {
   /**
@@ -40,6 +44,9 @@ export class MuscleExplorer {
    * @param {object} [o.assets.meshoptDecoder]           required for meshopt-compressed (web) assets
    * @param {object} [o.theme]                           overrides for DEFAULT_THEME
    * @param {boolean} [o.environment=true]               image-based lighting (disable on weak GPUs)
+   * @param {boolean} [o.fibres=true]                   muscle-fibre detail texture
+   * @param {number} [o.fibreSize=1024]                 its width in pixels (height is half); smaller starts faster
+   * @param {number} [o.bulge=1]                        how much bellies swell as they shorten: 1 keeps their volume, 0 = off
    * @param {number} [o.maxPixelRatio=2]
    * @param {boolean} [o.antialias=true]
    * @param {string} [o.initialPreset='three_quarter']
@@ -57,6 +64,7 @@ export class MuscleExplorer {
       layers: asset.layers || ['superficial', 'deep'],
       skeleton: asset.skeleton !== false,
       surface: !!asset.surface,
+      fibres: !!asset.fibres,
     };
     this.capabilities.deep = this.capabilities.layers.includes('deep');
     this.exerciseDb = new ExerciseDatabase(o.data.exercises, this.muscleDb, o.data.clips || []);
@@ -91,8 +99,8 @@ export class MuscleExplorer {
       canvas: o.canvas, context: o.context, antialias: o.antialias !== false, alpha: true, powerPreference: 'high-performance',
     }));
     r.outputColorSpace = THREE.SRGBColorSpace;
-    r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 0.92;
+    r.toneMapping = THREE.NeutralToneMapping;      // keeps the role colours as designed
+    r.toneMappingExposure = 0.95;
     r.setClearColor(0x000000, 0);
 
     this.scene = new THREE.Scene();
@@ -105,13 +113,13 @@ export class MuscleExplorer {
     // ---- light rig: follows the camera's azimuth so the model is always key-lit from the viewer's side
     // and rim-lit from behind, whichever way it is turned.
     const L = (this.lightRig = new THREE.Group());
-    const key = new THREE.DirectionalLight(0xfff1e0, 2.35);
+    const key = new THREE.DirectionalLight(0xfff1e0, 2.2);
     key.position.set(-1.6, 2.4, 3.0);
     const fill = new THREE.DirectionalLight(0xbcd2ff, 0.42);
     fill.position.set(2.6, 0.6, 2.0);
-    const rimA = new THREE.DirectionalLight(new THREE.Color(this.theme.rim), 2.8);
+    const rimA = new THREE.DirectionalLight(new THREE.Color(this.theme.rim), 1.6);
     rimA.position.set(-2.4, 2.2, -3.0);
-    const rimB = new THREE.DirectionalLight(0xffffff, 1.7);
+    const rimB = new THREE.DirectionalLight(0xffffff, 1.3);
     rimB.position.set(2.6, 1.2, -2.6);
     L.add(key, fill, rimA, rimB);
     this.scene.add(L, new THREE.HemisphereLight(0xcfe0ff, 0x1c1410, 0.26));
@@ -140,7 +148,13 @@ export class MuscleExplorer {
     this.shadow.renderOrder = -1;
     this.scene.add(this.shadow);
 
-    this._shared = { pulse: { value: 0 }, curvature: { value: 0.9 }, hatchFreq: { value: 1 / 9 }, rim: new THREE.Color(this.theme.rim) };
+    this._shared = { pulse: { value: 0 }, curvature: { value: 0.55 }, hatchFreq: { value: 1 / 9 }, rim: new THREE.Color(this.theme.rim) };
+    if (this.capabilities.fibres && o.fibres !== false) {
+      const size = o.fibreSize || 1024;
+      this._shared.fibre = { value: createFibreTexture(size, size / 2, Math.min(4, r.capabilities?.getMaxAnisotropy?.() || 1)) };
+      this._shared.fibreAmount = { value: 1 };
+    }
+    this._bulging = [];              // meshes with a centre line, see _bulge()
     this._colors = {};
     for (const k of ['primary', 'secondary', 'stabilizer', 'selected', 'hover', 'deep']) this._colors[k] = new THREE.Color(this.theme[k]);
 
@@ -214,6 +228,8 @@ export class MuscleExplorer {
       this._adopt(this.model);
       this.scene.add(this.model);
       this.mixer = new THREE.AnimationMixer(this.model);
+      this._restPose = new Map([...this._bones].map(([n, b]) => [n, { q: b.quaternion.clone(), p: b.position.clone() }]));
+      this._measureRest(this._bulging);
       this._frameModel();
       this.state.ready = true;
       this._restyle();
@@ -242,7 +258,8 @@ export class MuscleExplorer {
       this._surfaces.push(n);
     } else if (kind === 'muscle' || kind === 'connective') {
       const id = n.userData.fitnit_id || n.name;
-      n.material = createMuscleMaterial(this._shared);
+      n.material = createMuscleMaterial(this._shared, { fibre: !!n.geometry.attributes.uv });
+      if (n.userData.fitnit_line && this.o.bulge !== 0) this._addBulge(n);
       n.userData.pickIndex = this._pickIds.length;
       n.userData.pickMaterial = createPickMaterial(n.userData.pickIndex);
       this._pickIds.push(id);
@@ -252,6 +269,57 @@ export class MuscleExplorer {
       n.userData.pickMaterial = createPickMaterial(0);   // occludes, but is not selectable
       this.skeletonMesh = n;
     }
+  }
+
+  /** Remember how long a muscle's centre line is at rest. Called while the skeleton is in the neutral stance. */
+  _addBulge(mesh) {
+    // quantised meshes: the inverse bind matrices carry the scale back to metres
+    const scale = mesh.skeleton.boneInverses[0].getMaxScaleOnAxis() || 1;
+    mesh.userData.bulge = { line: mesh.userData.fitnit_line, half: Math.min(mesh.userData.fitnit_thickness || 0.01, 0.04) / 2, scale, rest: 0 };
+    this._bulging.push(mesh);
+  }
+
+  _lineLength(mesh) {
+    const bones = mesh.skeleton.bones;
+    let len = 0;
+    const line = mesh.userData.bulge.line;
+    for (let i = 0; i < line.length; i++) {
+      const q = line[i];
+      _p.set(0, 0, 0);
+      for (let k = 0; k < q.length; k += 5) _p.addScaledVector(_v.set(q[k + 2], q[k + 3], q[k + 4]).applyMatrix4(bones[q[k]].matrixWorld), q[k + 1]);
+      if (i) len += _p.distanceTo(_q);
+      _q.copy(_p);
+    }
+    return len;
+  }
+
+  /**
+   * Muscle bulge: a belly that has shortened swells so that its volume stays the same (radius ~ 1 / sqrt(length)).
+   * Runs only on frames where the pose changed; about 1,600 point transforms.
+   */
+  _bulge() {
+    const amount = this.o.bulge ?? 1;
+    for (const mesh of this._bulging) {
+      if (!mesh.visible) continue;
+      const b = mesh.userData.bulge;
+      const k = Math.sqrt(b.rest / this._lineLength(mesh)) - 1;
+      mesh.material.userData.u.uBulge.value = (Math.max(-0.12, Math.min(0.28, k)) * b.half * amount) / b.scale;
+    }
+  }
+
+  /** Rest lengths for the bulge, from the pose the files are stored in (the neutral stance). */
+  _measureRest(meshes) {
+    if (!meshes.length) return;
+    const saved = [];
+    for (const [name, bone] of this._bones) {
+      const r = this._restPose.get(name);
+      saved.push([bone, bone.quaternion.clone(), bone.position.clone()]);
+      if (r) { bone.quaternion.copy(r.q); bone.position.copy(r.p); }
+    }
+    this.model.updateMatrixWorld(true);
+    for (const m of meshes) m.userData.bulge.rest = this._lineLength(m);
+    for (const [bone, q, p] of saved) { bone.quaternion.copy(q); bone.position.copy(p); }
+    this.model.updateMatrixWorld(true);
   }
 
   /**
@@ -349,6 +417,7 @@ export class MuscleExplorer {
           mesh.bind(skel, mesh.bindMatrix);
           this._adoptMesh(mesh);
         }
+        this._measureRest(meshes.filter((m) => m.userData.bulge));
         this.state.deepLoaded = true;
       })();
     }
@@ -394,7 +463,8 @@ export class MuscleExplorer {
     else if (ids && typeof ids === 'object') Object.entries(ids).forEach(([id, role]) => put(id, role));
     this.state.highlights = map;
     if (this.capabilities.deep && [...map.keys()].some((n) => this.muscleDb.get(n)?.layer === 'deep') && this.state.layer === 'superficial') {
-      this._ensureDeep().catch((error) => this._emit('error', { error }));
+      this._ensureDeep().then(() => { if (!this._disposed) { this._restyle(); this._emit('highlights', { map: this.state.highlights, items: this.describeHighlights() }); } })
+        .catch((error) => this._emit('error', { error }));
     }
     this._restyle();
     this._emit('highlights', { map, items: this.state.ready ? this.describeHighlights() : [] });
@@ -470,7 +540,9 @@ export class MuscleExplorer {
     action.clampWhenFinished = true;
     action.timeScale = speed ?? this.state.playback?.speed ?? 1;
     action.paused = false;
-    if (this._action && this._action !== action) this._action.fadeOut(fade);
+    if (this._previous && this._previous !== action) this._previous.stop();   // at most two clips blend
+    this._previous = this._action && this._action !== action ? this._action : null;
+    if (this._previous) this._previous.fadeOut(fade);
     action.fadeIn(fade).play();
     this._action = action;
     this._clipMeta = (this.o.data.clips || []).find((c) => c.id === clipId) || null;
@@ -504,6 +576,8 @@ export class MuscleExplorer {
   seek(fraction) {
     if (!this._action) return;
     const d = this._action.getClip().duration;
+    if (this._previous) { this._previous.stop(); this._previous = null; }
+    this._action.stopFading().setEffectiveWeight(1);      // scrubbing shows the clip's own pose, not a cross-fade into it
     this._action.time = THREE.MathUtils.clamp(fraction, 0, 1) * d * 0.9999;
     this.mixer.update(0);
     this._syncPlayback();
@@ -523,7 +597,7 @@ export class MuscleExplorer {
   /** Stop any animation and return to the neutral anatomical pose. */
   resetPose() {
     if (this.mixer) this.mixer.stopAllAction();
-    this._action = null;
+    this._action = this._previous = null;
     this._clipMeta = null;
     this.state.playback = null;
     this._emit('playback', null);
@@ -781,7 +855,9 @@ export class MuscleExplorer {
       // an exercise's own primary muscle keeps its primary look even if a deep muscle is drawn on it
       const deepRole = role === 'primary' ? null : deepRoles.get(id);
       const outside = isolated && !isolated.has(id);
-      let visible = layerOk || isSel;
+      // a deep muscle at work shows through the muscles above it while only the surface is displayed
+      const through = !layerOk && !isSel && !!(role || deepRole) && s.layer === 'superficial' && !outside;
+      let visible = layerOk || isSel || through;
       if (outside && s.isolation.mode === 'hide' && !isSel) visible = false;
       mesh.visible = visible;
       if (!visible) continue;
@@ -797,7 +873,8 @@ export class MuscleExplorer {
         if (!st.color && !st.hatch) Object.assign(st, { color: this._colors.hover, tint: 0.16, glow: 0.05, pulse: 0 });
       }
       if (outside && !isSel) Object.assign(st, { opacity: role || deepRole ? 0.35 : 0.07, dim: 1 });
-      mesh.renderOrder = st.opacity < 1 ? 2 : 0;
+      if (through) { Object.assign(st, { through: true, opacity: THROUGH[role || deepRole], rim: 0.35 }); mesh.userData.through = THROUGH[role || deepRole]; } else mesh.userData.through = 0;
+      mesh.renderOrder = through ? 3 : st.opacity < 1 ? 2 : 0;
       applyMuscleState(mesh.material, st);
     }
     for (const mesh of this._surfaces) {   // hands, groin, unlabelled skin: dim and fade with everything else
@@ -813,10 +890,36 @@ export class MuscleExplorer {
       this.skeletonMesh.visible = !(s.isolation && s.isolation.mode === 'hide');
       mat.transparent = !!ghost;
       mat.opacity = ghost ? 0.18 : 1;
+      mat.color.setScalar(anyHighlight ? 0.62 : 1);
       mat.depthWrite = !ghost;
       mat.needsUpdate = true;
     }
     this._needsRender = true;
+  }
+
+  /**
+   * Deep muscles that glow through the surface fade out when they are on the far side of the body, so that the back's
+   * do not shine through the belly.
+   */
+  _fadeThrough() {
+    for (const mesh of this._meshes.values()) {
+      if (!mesh.userData.through || !mesh.visible) continue;
+      const line = mesh.userData.fitnit_line;
+      const hips = this._bones.get('Hips');
+      if (!line || !hips) continue;
+      const q = line[line.length >> 1];
+      const bone = mesh.skeleton.bones[q[0]];
+      _p.set(q[2], q[3], q[4]).applyMatrix4(bone.matrixWorld);
+      // outwards from the axis of the body part the muscle sits on
+      _q.setFromMatrixPosition(bone.matrixWorld);
+      _v.set(0, 1, 0).transformDirection(bone.matrixWorld);
+      const along = _p.clone().sub(_q).dot(_v);
+      _p.sub(_q).addScaledVector(_v, -along);
+      const depth = _p.length();
+      _v.copy(this.camera.position).sub(_q).normalize();
+      const facing = depth < 0.012 ? 1 : _p.normalize().dot(_v);
+      mesh.material.opacity = mesh.userData.through * THREE.MathUtils.smoothstep(facing, -0.35, 0.3);
+    }
   }
 
   _syncPlayback() {
@@ -874,6 +977,9 @@ export class MuscleExplorer {
     if (this.rig.update(dt)) render = true;
     if (!render) return false;
     this.lightRig.rotation.y = this.rig.azimuth;
+    this.model?.updateMatrixWorld();
+    if (this._bulging.length) this._bulge();
+    this._fadeThrough();
     const hips = this._bones.get('Hips');
     if (hips) {
       hips.getWorldPosition(_v);
@@ -942,6 +1048,7 @@ export class MuscleExplorer {
     });
     for (const m of this._meshes.values()) m.skeleton?.dispose();
     this._envTarget?.dispose();
+    this._shared.fibre?.value.dispose();
     this._pickTarget.dispose();
     this.renderer.dispose();
     this._listeners.clear();

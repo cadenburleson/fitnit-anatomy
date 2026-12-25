@@ -5,10 +5,9 @@
 muscles.json joins the hand-edited sources (data/src/muscle-ids.tsv via muscles.py, data/src/muscle-info.json,
 back-links from data/exercises.json) with what the build measured (per-node geometry from export.py, which
 muscles have a mesh). Fields the viewer reads beyond names and text:
-  asset            {"layers": ["superficial"], "skeleton": false, "surface": true}: one surface layer and no
-                   skeleton mesh, so the viewer hides the layer switch
-  muscle.mesh      false when this body has no mesh for that muscle (deep muscles, parts the split could not
-                   separate)
+  asset            what the shipped body contains: its layers, whether there is a skeleton mesh, and whether the
+                   muscles carry fibre coordinates for the detail texture
+  muscle.mesh      false when this body has no mesh for that muscle
   muscle.standIn   for such a muscle, the visible muscle it is drawn on (null = no surface highlight; the muscle
                    is named in lists and labels only), and muscle.standInRelation, "under" (the visible muscle
                    covers it) or "beside" (the nearest visible surface; the muscle itself is not shown)
@@ -29,64 +28,12 @@ sys.path.insert(0, HERE)
 import common as C
 import muscles as T
 
-# Muscles this surface cannot show -> (visible muscle to draw them on, relation). General anatomy, not measured.
-# "under": the stand-in covers the muscle, so lighting the stand-in in the viewer's deep style points at the
-# right place. "beside": the muscle lies next to the stand-in in the same layer and simply is not separate on
-# this mesh. None: no visible surface is a fair proxy; the muscle is named in lists and labels only.
+# Muscles without a mesh -> (muscle to draw them on, relation). General anatomy, not measured. "under": the stand-in
+# covers the muscle. "beside": it lies next to the stand-in and is not modelled separately. None: text only.
+# Both entries are inconstant muscles that mostly blend with semispinalis; the source has no shape for them.
 COVER = {
-    # thigh and hip
-    "vastus_intermedius": ("rectus_femoris", "under"),
-    "adductor_brevis": ("adductor_longus", "under"),
-    "pectineus": ("adductor_longus", "beside"),
-    "biceps_femoris_short_head": ("biceps_femoris_long_head", "under"),
-    "gluteus_minimus": ("gluteus_medius", "under"),
-    # Psoas major and iliacus lie inside the abdomen and pelvis, behind the viscera, and reach the surface only
-    # for a few centimetres in the femoral triangle, which this mesh does not label. Sartorius (the old stand-in)
-    # crosses over that spot but is a different muscle with a different action, so no surface is lit.
-    "psoas_major": (None, None),
-    "iliacus": (None, None),
-    # lower leg
-    "plantaris": ("gastrocnemius_lateral_head", "under"),
-    "popliteus": ("gastrocnemius_medial_head", "under"),
-    "tibialis_posterior": ("soleus", "under"),
-    "flexor_digitorum_longus": ("soleus", "under"),
-    "flexor_hallucis_longus": ("soleus", "under"),
-    # sole of the foot: not visible from any normal camera angle and not split on this mesh
-    "abductor_hallucis": (None, None),
-    "flexor_digitorum_brevis": (None, None),
-    # trunk
-    "internal_oblique": ("external_oblique", "under"),
-    "transversus_abdominis": ("external_oblique", "under"),
-    # the erector spinae shows on this mesh as one column, labelled longissimus thoracis
-    "iliocostalis_lumborum": ("longissimus_thoracis", "beside"),
-    "iliocostalis_thoracis": ("longissimus_thoracis", "beside"),
-    "spinalis_thoracis": ("longissimus_thoracis", "beside"),
-    "multifidus": ("longissimus_thoracis", "under"),
-    "quadratus_lumborum": ("longissimus_thoracis", "under"),
-    # shoulder girdle and back
-    "rhomboid_major": ("trapezius_middle", "under"),
-    "rhomboid_minor": ("trapezius_middle", "under"),
-    "supraspinatus": ("trapezius_upper", "under"),
-    "levator_scapulae": ("trapezius_upper", "under"),
-    "subscapularis": ("teres_major", "under"),
-    "teres_minor": ("infraspinatus", "beside"),
-    "pectoralis_minor": ("pectoralis_major_sternocostal", "under"),
-    "subclavius": ("pectoralis_major_clavicular", "under"),
-    "longissimus_thoracis": ("latissimus_dorsi", "under"),
-    # neck: the prevertebral muscles lie behind the larynx and trachea, under the front strap muscles
-    "longus_colli": ("sternohyoid", "under"),
-    "longus_capitis": ("sternohyoid", "under"),
-    "scalenus_anterior": ("scalenus_medius", "beside"),
-    "scalenus_posterior": ("scalenus_medius", "beside"),
-    # arm and forearm
-    "triceps_brachii_medial_head": ("triceps_brachii_long_head", "under"),
-    "anconeus": ("triceps_brachii_lateral_head", "beside"),
-    "coracobrachialis": ("biceps_brachii_short_head", "under"),
-    "brachialis": ("biceps_brachii_short_head", "under"),
-    "flexor_digitorum_superficialis": ("flexor_carpi_radialis", "under"),
-    "flexor_pollicis_longus": ("flexor_carpi_radialis", "under"),
-    "flexor_digitorum_profundus": ("flexor_carpi_ulnaris", "under"),
-    "extensor_carpi_radialis_longus": ("extensor_carpi_radialis_brevis", "beside"),
+    "spinalis_cervicis": ("semispinalis", "beside"),
+    "spinalis_capitis": ("semispinalis", "beside"),
 }
 
 ATTRIBUTION = [
@@ -94,6 +41,9 @@ ATTRIBUTION = [
      "license": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/",
      "source": "https://github.com/cadenburleson/fitnit-anatomy",
      "text": "Fitnit Anatomy by Caden Burleson (https://github.com/cadenburleson/fitnit-anatomy), licensed under CC BY 4.0"},
+    {"work": "BodyParts3D (bones and most muscle shapes, remodelled for this body)", "author": "The Database Center for Life Science",
+     "license": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/", "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+     "text": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"},
 ]
 
 
@@ -192,7 +142,7 @@ def main():
 
     out_json = {
         "version": 1, "units": "metres", "axes": "glTF: +Y up, +Z front, +X = the model's left",
-        "asset": {"body": "fitnit-v2", "layers": ["superficial"], "skeleton": False, "surface": True},
+        "asset": {"body": "fitnit-v3", "layers": ["superficial", "deep"], "skeleton": True, "surface": False, "fibres": True},
         "groups": [{"id": g, "name": n} for g, n in T.GROUPS],
         "layers": ["superficial", "deep"],
         "regions": sorted({r["region"] for r in rows if r["region"]}),

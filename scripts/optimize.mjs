@@ -1,8 +1,8 @@
-// Turns the Blender export (build/body/export/*.glb) into the runtime assets in dist/.
+// Turns the packed models (build/body/export/*.glb, scripts/pack.mjs) into the runtime assets in dist/.
 //
-//   dist/site/anatomy/   body.high.glb, body.mobile.glb: meshopt-compressed (EXT_meshopt_compression +
+//   dist/site/anatomy/   {body,deep}.{high,mobile}.glb: meshopt-compressed (EXT_meshopt_compression +
 //                        KHR_mesh_quantization) for browsers
-//   dist/app/anatomy/    body.mobile.glb: quantized only (KHR_mesh_quantization). Hermes has no WebAssembly, so
+//   dist/app/anatomy/    {body,deep}.mobile.glb: quantized only (KHR_mesh_quantization). Hermes has no WebAssembly, so
 //                        no meshopt/draco in the React Native bundle
 //   */clips/             one small GLB per animation clip, shared by both targets
 //
@@ -35,7 +35,7 @@ const io = new NodeIO().setLogger(new Logger(Logger.Verbosity.WARN)).registerExt
 // quantizationVolume 'scene': every mesh shares one position grid. With the default per-mesh grid each skinned
 // mesh needs its own inverse bind matrices, i.e. its own skin - 188 skeletons and bone textures at runtime
 // instead of one.
-const QUANT = { quantizePosition: 14, quantizeNormal: 8, quantizeColor: 8, quantizeWeight: 8, quantizeGeneric: 12, quantizationVolume: 'scene' };
+const QUANT = { quantizePosition: 14, quantizeNormal: 8, quantizeColor: 8, quantizeTexcoord: 16, quantizeWeight: 8, quantizeGeneric: 12, quantizationVolume: 'scene' };
 const sizes = {};
 
 function record(file) {
@@ -61,7 +61,7 @@ if (REST_POSE) {
 
 async function mesh(name) {
   for (const [target, t] of Object.entries(TARGETS)) {
-    if (!t.lods.some((l) => name === `body.${l}.glb`)) continue;
+    if (!t.lods.some((l) => name.endsWith(`.${l}.glb`))) continue;
     const doc = await io.read(path.join(SRC, name));
     if (restPose) {
       let n = 0;
@@ -74,7 +74,7 @@ async function mesh(name) {
       }
       if (n < 50) throw new Error(`${name}: rest pose matched only ${n} nodes`);
     }
-    await doc.transform(dedup(), weld(), prune({ keepAttributes: false, keepLeaves: true, keepExtras: true }));
+    await doc.transform(dedup(), weld(), prune({ keepAttributes: true, keepLeaves: true, keepExtras: true }));
     if (target === 'web') {
       await doc.transform(reorder({ encoder: MeshoptEncoder, target: 'size' }), meshopt({ encoder: MeshoptEncoder, level: 'medium', ...QUANT }));
     } else {
@@ -117,7 +117,7 @@ async function clip(name) {
 }
 
 for (const t of Object.values(TARGETS)) fs.rmSync(path.join(DIST, t.dir), { recursive: true, force: true });
-for (const f of fs.readdirSync(SRC).filter((f) => f.endsWith('.glb'))) await mesh(f);
+for (const f of fs.readdirSync(SRC).filter((f) => /^(body|deep)\..*\.glb$/.test(f))) await mesh(f);
 for (const f of fs.readdirSync(path.join(SRC, 'clips')).filter((f) => f.endsWith('.glb') && !f.startsWith('_'))) await clip(f);
 
 fs.writeFileSync(path.join(DIST, 'sizes.json'), JSON.stringify(sizes, null, 1));

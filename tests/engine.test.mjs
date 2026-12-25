@@ -71,44 +71,82 @@ test('switching exercise after a close-up, then picking a preset mid-transition,
   ex.dispose();
 });
 
-test('a deep muscle lights its cover in the deep style; the cover\'s own primary role wins', async () => {
+test('deep muscles at work load on demand and show through the surface', async () => {
   const ex = await explorer();
+  assert.equal(ex.state.deepLoaded, false, 'the deep file is not fetched up front');
+  assert.ok(!ex._meshes.has('rhomboid_major_left'));
   await ex.setExercise('pull_up', { play: false });
-  // rhomboids (secondary, no mesh) under the middle trapezius (secondary itself): secondary tint plus hatching
-  assert.ok(hatch(ex, 'trapezius_middle_left') > 0, 'middle trapezius hatched for the rhomboids');
-  assert.ok(tint(ex, 'trapezius_middle_left').w > 0, 'and still tinted for its own role');
-  assert.equal(hatch(ex, 'latissimus_dorsi_left'), 0, 'a primary muscle with its own mesh is not hatched');
-  const rh = ex.describeHighlights().find((h) => h.id === 'rhomboid_major_left');
-  assert.equal(rh.drawn, 'cover');
-  assert.equal(rh.cover, 'trapezius_middle');
-  assert.equal(rh.relation, 'under');
-  assert.deepEqual(rh.on, ['trapezius_middle_left']);
-  assert.match(rh.label, /\(deep, under Trapezius/);
+  await ex._deepPromise;
+  await new Promise((r) => setTimeout(r));
+  assert.equal(ex.state.layer, 'superficial', 'the surface stays on display');
+  const rh = ex._meshes.get('rhomboid_major_left');
+  assert.ok(rh.visible && rh.material.transparent, 'rhomboids glow through the trapezius');
+  assert.equal(rh.material.depthFunc, THREE.GreaterDepth, 'drawn only where something covers them');
+  assert.ok(rh.renderOrder > ex._meshes.get('trapezius_middle_left').renderOrder, 'and after it');
+  assert.ok(tint(ex, 'rhomboid_major_left').w > 0);
+  assert.equal(ex._meshes.get('multifidus_left')?.visible, [...ex.state.highlights.keys()].includes('multifidus_left'), 'idle deep muscles stay hidden');
+  assert.equal(ex.describeHighlights().find((h) => h.id === 'rhomboid_major_left').drawn, 'mesh');
 
-  ex.highlightMuscles({ rhomboid_major: 'secondary', trapezius_middle: 'primary' });
-  assert.equal(hatch(ex, 'trapezius_middle_left'), 0, 'primary styling wins over the deep style');
-
-  ex.highlightMuscles({ rhomboid_major: 'primary' });
-  assert.ok(hatch(ex, 'trapezius_middle_right') > 0);
-  assert.equal(tint(ex, 'trapezius_middle_right').w, 0, 'cover without a role of its own: hatching only');
-  assert.ok(ex._meshes.get('trapezius_middle_right').material.userData.u.uDim.value < 0.9, 'dimmed less than bystanders');
-
-  ex.highlightMuscles({ psoas_major: 'primary' });
-  assert.equal(ex.describeHighlights()[0].drawn, 'none');
-  for (const [id] of ex._meshes) assert.equal(hatch(ex, id) + tint(ex, id).w, 0, `${id} lit for psoas`);
+  await ex.setBodyLayer('deep');
+  assert.equal(rh.material.depthFunc, THREE.LessEqualDepth, 'drawn normally on the deep layer');
+  assert.equal(ex._meshes.get('trapezius_middle_left').visible, false);
+  assert.ok(ex.skeletonMesh.visible);
   ex.dispose();
 });
 
-test('selecting a deep muscle marks its cover with selection hatching', async () => {
+test('selecting a deep muscle opens the deep layer', async () => {
   const ex = await explorer();
-  ex.selectMuscle('rhomboid_major_left');
-  assert.ok(hatch(ex, 'trapezius_middle_left') > 0);
-  assert.equal(hatch(ex, 'trapezius_middle_right'), 0, 'one side only');
-  assert.equal(tint(ex, 'trapezius_middle_left').w, 0, 'the cover itself is not shown as selected');
-  ex.selectMuscle('trapezius_middle_left');
-  assert.equal(hatch(ex, 'trapezius_middle_left'), 0);
-  assert.ok(tint(ex, 'trapezius_middle_left').w > 0);
+  ex.selectMuscle('psoas_major_left');
+  assert.equal(ex.state.layer, 'all');
+  await ex._deepPromise;
+  await new Promise((r) => setTimeout(r));
+  ex._restyle();
+  assert.ok(ex._meshes.get('psoas_major_left').visible);
+  assert.ok(tint(ex, 'psoas_major_left').w > 0);
+  assert.equal(tint(ex, 'psoas_major_right').w, 0, 'one side only');
   ex.dispose();
+});
+
+test('a muscle without a mesh is hatched on its stand-in; the stand-in\'s own primary role wins', async () => {
+  const ex = await explorer();
+  ex.highlightMuscles({ spinalis_cervicis: 'primary' });
+  await ex._deepPromise;
+  await new Promise((r) => setTimeout(r));
+  assert.ok(hatch(ex, 'semispinalis_left') > 0);
+  assert.equal(tint(ex, 'semispinalis_left').w, 0, 'hatching only');
+  assert.equal(ex.describeHighlights()[0].drawn, 'cover');
+  ex.highlightMuscles({ spinalis_cervicis: 'secondary', semispinalis: 'primary' });
+  assert.equal(hatch(ex, 'semispinalis_left'), 0);
+  ex.dispose();
+});
+
+test('bellies swell as they shorten and thin out as they lengthen', async () => {
+  const ex = await explorer();
+  const bulge = (n) => { ex.model.updateMatrixWorld(true); ex._bulge(); const m = ex._meshes.get(n); return m.material.userData.u.uBulge.value * m.userData.bulge.scale * 1000; };   // mm
+  assert.ok(Math.abs(bulge('biceps_brachii_long_head_left')) < 0.05, 'no bulge at rest');
+  await ex.playAnimation('biceps_curl', { fade: 0 });
+  ex.pause();
+  ex.seek(0.4);
+  assert.ok(bulge('biceps_brachii_long_head_left') > 1, `biceps bulge ${bulge('biceps_brachii_long_head_left').toFixed(2)} mm at the top of a curl`);
+  assert.ok(bulge('triceps_brachii_lateral_head_left') < 0, 'triceps lengthens');
+  ex.dispose();
+});
+
+test('scrubbing right after a clip change shows that clip, not a blend', async () => {
+  const pose = (ex) => ex._bones.get('LeftUpLeg').quaternion.clone();
+  const a = await explorer();
+  await a.playAnimation('squat', { fade: 0 });
+  a.pause();
+  a.seek(0.45);
+  const b = await explorer();
+  await b.playAnimation('pull_up');
+  b.update(0.1);
+  await b.playAnimation('squat');
+  b.pause();
+  b.seek(0.45);
+  assert.ok(pose(a).angleTo(pose(b)) < 1e-3, `off by ${pose(a).angleTo(pose(b)).toFixed(3)} rad`);
+  a.dispose();
+  b.dispose();
 });
 
 test('focusOn frames the muscle where the current pose has put it', async () => {

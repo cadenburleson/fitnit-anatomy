@@ -1,165 +1,165 @@
-id	display_name	common_name	group	layer	kind	paired	region
-frontalis	Frontalis	Forehead muscle	head	superficial	muscle	True	
-occipitalis	Occipitalis	Back-of-skull muscle	head	superficial	muscle	True	
-epicranial_aponeurosis	Epicranial aponeurosis	Scalp tendon sheet	head	superficial	connective	True	
-temporalis	Temporalis	Temple muscle	head	superficial	muscle	True	
-masseter	Masseter	Jaw muscle	head	superficial	muscle	True	
-orbicularis_oculi	Orbicularis oculi	Eye-closing muscle	head	superficial	muscle	True	
-orbicularis_oris	Orbicularis oris	Lip muscle	head	superficial	muscle	True	
-zygomaticus_major	Zygomaticus major	Smiling muscle	head	superficial	muscle	True	
-zygomaticus_minor	Zygomaticus minor	Upper-lip elevator	head	superficial	muscle	True	
-levator_labii_superioris	Levator labii superioris	Upper-lip lifter	head	superficial	muscle	True	
-nasalis	Nasalis	Nose muscle	head	superficial	muscle	True	
-procerus	Procerus	Brow-lowering muscle	head	superficial	muscle	True	
-buccinator	Buccinator	Cheek muscle	head	deep	muscle	True	
-risorius	Risorius	Grin muscle	head	superficial	muscle	True	
-depressor_anguli_oris	Depressor anguli oris	Frown muscle	head	superficial	muscle	True	
-depressor_labii_inferioris	Depressor labii inferioris	Lower-lip depressor	head	superficial	muscle	True	
-mentalis	Mentalis	Chin muscle	head	superficial	muscle	True	
-sternocleidomastoid	Sternocleidomastoid	Neck rotator (SCM)	neck	superficial	muscle	True	neck
-sternohyoid	Sternohyoid	Front-of-throat strap	neck	superficial	muscle	True	neck
-omohyoid	Omohyoid	Shoulder-to-hyoid strap	neck	superficial	muscle	True	neck
-sternothyroid	Sternothyroid	Deep throat strap	neck	deep	muscle	True	neck
-digastric	Digastric	Under-jaw muscle	neck	superficial	muscle	True	neck
-mylohyoid	Mylohyoid	Floor-of-mouth muscle	neck	superficial	muscle	True	neck
-scalenus_anterior	Scalenus anterior	Front scalene	neck	deep	muscle	True	neck
-scalenus_medius	Scalenus medius	Middle scalene	neck	deep	muscle	True	neck
-scalenus_posterior	Scalenus posterior	Rear scalene	neck	deep	muscle	True	neck
-levator_scapulae	Levator scapulae	Shoulder-blade lifter	neck	deep	muscle	True	neck
-splenius_capitis	Splenius capitis	Back-of-neck strap (head)	neck	deep	muscle	True	neck
-splenius_cervicis	Splenius cervicis	Back-of-neck strap (neck)	neck	deep	muscle	True	neck
-longus_colli	Longus colli	Deep neck flexor	neck	deep	muscle	True	neck
-longus_capitis	Longus capitis	Deep head flexor	neck	deep	muscle	True	neck
-pectoralis_major_clavicular	Pectoralis major (clavicular head)	Upper chest	chest	superficial	muscle	True	chest
-pectoralis_major_sternocostal	Pectoralis major (sternocostal head)	Mid chest	chest	superficial	muscle	True	chest
-pectoralis_major_abdominal	Pectoralis major (abdominal part)	Lower chest	chest	superficial	muscle	True	chest
-pectoralis_minor	Pectoralis minor	Deep chest	chest	deep	muscle	True	chest
-serratus_anterior	Serratus anterior	Boxer's muscle	chest	superficial	muscle	True	
-subclavius	Subclavius	Under-collarbone muscle	chest	deep	muscle	True	
-external_intercostals	External intercostals	Outer rib muscles	chest	deep	muscle	True	
-internal_intercostals	Internal intercostals	Inner rib muscles	chest	deep	muscle	True	
-trapezius_upper	Trapezius (descending / upper fibres)	Upper traps	back	superficial	muscle	True	trapezius
-trapezius_middle	Trapezius (transverse / middle fibres)	Middle traps	back	superficial	muscle	True	trapezius
-trapezius_lower	Trapezius (ascending / lower fibres)	Lower traps	back	superficial	muscle	True	trapezius
-latissimus_dorsi	Latissimus dorsi	Lats	back	superficial	muscle	True	upper-back
-rhomboid_major	Rhomboid major	Rhomboids	back	deep	muscle	True	upper-back
-rhomboid_minor	Rhomboid minor	Rhomboids (upper)	back	deep	muscle	True	upper-back
-teres_major	Teres major	Lat's little helper	back	superficial	muscle	True	upper-back
-teres_minor	Teres minor	Rotator cuff (rear, lower)	back	superficial	muscle	True	upper-back
-infraspinatus	Infraspinatus	Rotator cuff (rear)	back	superficial	muscle	True	upper-back
-supraspinatus	Supraspinatus	Rotator cuff (top)	back	deep	muscle	True	upper-back
-subscapularis	Subscapularis	Rotator cuff (front)	back	deep	muscle	True	upper-back
-iliocostalis_lumborum	Iliocostalis lumborum	Spinal erector (outer, low back)	back	deep	muscle	True	lower-back
-iliocostalis_thoracis	Iliocostalis thoracis	Spinal erector (outer, mid back)	back	deep	muscle	True	lower-back
-longissimus_thoracis	Longissimus thoracis	Spinal erector (middle column)	back	deep	muscle	True	lower-back
-longissimus_cervicis	Longissimus cervicis	Spinal erector (neck)	back	deep	muscle	True	neck
-longissimus_capitis	Longissimus capitis	Spinal erector (head)	back	deep	muscle	True	neck
-spinalis_thoracis	Spinalis thoracis	Spinal erector (inner column)	back	deep	muscle	True	lower-back
-spinalis_cervicis	Spinalis cervicis	Spinal erector (inner, neck)	back	deep	muscle	True	neck
-spinalis_capitis	Spinalis capitis	Spinal erector (inner, head)	back	deep	muscle	True	neck
-semispinalis	Semispinalis	Deep spinal rotator/extensor	back	deep	muscle	True	lower-back
-multifidus	Multifidus	Deep spine stabiliser	back	deep	muscle	True	lower-back
-serratus_posterior_superior	Serratus posterior superior	Upper rib elevator	back	deep	muscle	True	
-serratus_posterior_inferior	Serratus posterior inferior	Lower rib depressor	back	deep	muscle	True	
-deltoid_anterior	Deltoid (anterior / clavicular part)	Front delt	shoulders	superficial	muscle	True	deltoids
-deltoid_lateral	Deltoid (lateral / acromial part)	Side delt	shoulders	superficial	muscle	True	deltoids
-deltoid_posterior	Deltoid (posterior / spinal part)	Rear delt	shoulders	superficial	muscle	True	deltoids
-biceps_brachii_long_head	Biceps brachii (long head)	Biceps (outer)	arms	superficial	muscle	True	biceps
-biceps_brachii_short_head	Biceps brachii (short head)	Biceps (inner)	arms	superficial	muscle	True	biceps
-brachialis	Brachialis	Under-biceps elbow flexor	arms	deep	muscle	True	biceps
-coracobrachialis	Coracobrachialis	Inner upper-arm muscle	arms	deep	muscle	True	biceps
-triceps_brachii_long_head	Triceps brachii (long head)	Triceps (inner/rear)	arms	superficial	muscle	True	triceps
-triceps_brachii_lateral_head	Triceps brachii (lateral head)	Triceps (outer)	arms	superficial	muscle	True	triceps
-triceps_brachii_medial_head	Triceps brachii (medial head)	Triceps (deep)	arms	deep	muscle	True	triceps
-anconeus	Anconeus	Elbow extensor helper	arms	superficial	muscle	True	triceps
-brachioradialis	Brachioradialis	Top-of-forearm muscle	forearms	superficial	muscle	True	forearm
-extensor_carpi_radialis_longus	Extensor carpi radialis longus	Wrist extensor (thumb side, long)	forearms	superficial	muscle	True	forearm
-extensor_carpi_radialis_brevis	Extensor carpi radialis brevis	Wrist extensor (thumb side, short)	forearms	superficial	muscle	True	forearm
-extensor_digitorum	Extensor digitorum	Finger extensor	forearms	superficial	muscle	True	forearm
-extensor_digiti_minimi	Extensor digiti minimi	Little-finger extensor	forearms	superficial	muscle	True	forearm
-extensor_carpi_ulnaris	Extensor carpi ulnaris	Wrist extensor (pinky side)	forearms	superficial	muscle	True	forearm
-flexor_carpi_radialis	Flexor carpi radialis	Wrist flexor (thumb side)	forearms	superficial	muscle	True	forearm
-flexor_carpi_ulnaris	Flexor carpi ulnaris	Wrist flexor (pinky side)	forearms	superficial	muscle	True	forearm
-palmaris_longus	Palmaris longus	Palm tensor	forearms	superficial	muscle	True	forearm
-pronator_teres	Pronator teres	Forearm pronator	forearms	superficial	muscle	True	forearm
-flexor_digitorum_superficialis	Flexor digitorum superficialis	Finger flexor (grip)	forearms	superficial	muscle	True	forearm
-flexor_digitorum_profundus	Flexor digitorum profundus	Deep finger flexor (grip)	forearms	deep	muscle	True	forearm
-flexor_pollicis_longus	Flexor pollicis longus	Thumb flexor	forearms	deep	muscle	True	forearm
-pronator_quadratus	Pronator quadratus	Deep wrist pronator	forearms	deep	muscle	True	forearm
-supinator	Supinator	Forearm supinator	forearms	deep	muscle	True	forearm
-abductor_pollicis_longus	Abductor pollicis longus	Thumb abductor (long)	forearms	superficial	muscle	True	forearm
-extensor_pollicis_brevis	Extensor pollicis brevis	Thumb extensor (short)	forearms	superficial	muscle	True	forearm
-extensor_pollicis_longus	Extensor pollicis longus	Thumb extensor (long)	forearms	deep	muscle	True	forearm
-extensor_indicis	Extensor indicis	Index-finger extensor	forearms	deep	muscle	True	forearm
-abductor_pollicis_brevis	Abductor pollicis brevis	Thumb pad (abductor)	hands	superficial	muscle	True	
-flexor_pollicis_brevis	Flexor pollicis brevis	Thumb pad (flexor)	hands	superficial	muscle	True	
-opponens_pollicis	Opponens pollicis	Thumb opposer	hands	deep	muscle	True	
-adductor_pollicis	Adductor pollicis	Thumb pincher	hands	deep	muscle	True	
-abductor_digiti_minimi_hand	Abductor digiti minimi (hand)	Pinky pad (abductor)	hands	superficial	muscle	True	
-flexor_digiti_minimi_hand	Flexor digiti minimi brevis (hand)	Pinky pad (flexor)	hands	superficial	muscle	True	
-opponens_digiti_minimi_hand	Opponens digiti minimi (hand)	Pinky opposer	hands	deep	muscle	True	
-lumbricals_hand	Lumbricals (hand)	Finger knuckle flexors	hands	superficial	muscle	True	
-dorsal_interossei_hand	Dorsal interossei (hand)	Finger spreaders	hands	superficial	muscle	True	
-palmar_interossei	Palmar interossei	Finger closers	hands	deep	muscle	True	
-rectus_abdominis	Rectus abdominis	Abs (six-pack)	core	superficial	muscle	True	abs
-pyramidalis	Pyramidalis	Lower-abdomen tensor	core	superficial	muscle	True	abs
-external_oblique	External oblique	Obliques (outer)	core	superficial	muscle	True	obliques
-internal_oblique	Internal oblique	Obliques (inner)	core	deep	muscle	True	obliques
-transversus_abdominis	Transversus abdominis	Deep core corset (TVA)	core	deep	muscle	True	abs
-quadratus_lumborum	Quadratus lumborum	QL (deep low back)	core	deep	muscle	True	lower-back
-psoas_major	Psoas major	Deep hip flexor	hips	deep	muscle	True	
-iliacus	Iliacus	Hip flexor (pelvic)	hips	deep	muscle	True	
-tensor_fasciae_latae	Tensor fasciae latae	TFL (front-side hip)	hips	superficial	muscle	True	gluteal
-iliotibial_tract	Iliotibial tract	IT band	hips	superficial	connective	True	
-pectineus	Pectineus	Upper inner-thigh muscle	hips	superficial	muscle	True	adductors
-piriformis	Piriformis	Deep hip rotator	hips	deep	muscle	True	gluteal
-gemellus_superior	Gemellus superior	Deep hip rotator (upper twin)	hips	deep	muscle	True	gluteal
-gemellus_inferior	Gemellus inferior	Deep hip rotator (lower twin)	hips	deep	muscle	True	gluteal
-obturator_internus	Obturator internus	Deep hip rotator (inner)	hips	deep	muscle	True	gluteal
-obturator_externus	Obturator externus	Deep hip rotator (outer)	hips	deep	muscle	True	adductors
-quadratus_femoris	Quadratus femoris	Deep hip rotator (square)	hips	deep	muscle	True	gluteal
-gluteus_maximus	Gluteus maximus	Glutes	glutes	superficial	muscle	True	gluteal
-gluteus_medius	Gluteus medius	Side glute	glutes	superficial	muscle	True	gluteal
-gluteus_minimus	Gluteus minimus	Deep side glute	glutes	deep	muscle	True	gluteal
-rectus_femoris	Rectus femoris	Quads (centre)	thighs	superficial	muscle	True	quadriceps
-vastus_lateralis	Vastus lateralis	Quads (outer sweep)	thighs	superficial	muscle	True	quadriceps
-vastus_medialis	Vastus medialis	Quads (teardrop)	thighs	superficial	muscle	True	quadriceps
-vastus_intermedius	Vastus intermedius	Quads (deep)	thighs	deep	muscle	True	quadriceps
-sartorius	Sartorius	Tailor's muscle	thighs	superficial	muscle	True	
-gracilis	Gracilis	Inner-thigh strap	thighs	superficial	muscle	True	adductors
-adductor_longus	Adductor longus	Inner thigh (long)	thighs	superficial	muscle	True	adductors
-adductor_brevis	Adductor brevis	Inner thigh (short)	thighs	deep	muscle	True	adductors
-adductor_magnus	Adductor magnus	Inner thigh (large)	thighs	superficial	muscle	True	adductors
-biceps_femoris_long_head	Biceps femoris (long head)	Hamstrings (outer)	thighs	superficial	muscle	True	hamstring
-biceps_femoris_short_head	Biceps femoris (short head)	Hamstrings (outer, deep)	thighs	deep	muscle	True	hamstring
-semitendinosus	Semitendinosus	Hamstrings (inner)	thighs	superficial	muscle	True	hamstring
-semimembranosus	Semimembranosus	Hamstrings (inner, deep)	thighs	superficial	muscle	True	hamstring
-gastrocnemius_medial_head	Gastrocnemius (medial head)	Calf (inner)	lower_legs	superficial	muscle	True	calves
-gastrocnemius_lateral_head	Gastrocnemius (lateral head)	Calf (outer)	lower_legs	superficial	muscle	True	calves
-soleus	Soleus	Deep calf	lower_legs	superficial	muscle	True	calves
-plantaris	Plantaris	Thin calf strap	lower_legs	deep	muscle	True	calves
-calcaneal_tendon	Calcaneal (Achilles) tendon	Achilles tendon	lower_legs	superficial	connective	True	
-tibialis_anterior	Tibialis anterior	Shin muscle	lower_legs	superficial	muscle	True	tibialis
-extensor_digitorum_longus	Extensor digitorum longus	Toe extensor	lower_legs	superficial	muscle	True	tibialis
-extensor_hallucis_longus	Extensor hallucis longus	Big-toe extensor	lower_legs	superficial	muscle	True	tibialis
-fibularis_longus	Fibularis (peroneus) longus	Outer shin (long)	lower_legs	superficial	muscle	True	calves
-fibularis_brevis	Fibularis (peroneus) brevis	Outer shin (short)	lower_legs	superficial	muscle	True	calves
-fibularis_tertius	Fibularis (peroneus) tertius	Outer shin (third)	lower_legs	superficial	muscle	True	tibialis
-tibialis_posterior	Tibialis posterior	Deep arch supporter	lower_legs	deep	muscle	True	calves
-flexor_digitorum_longus	Flexor digitorum longus	Deep toe flexor	lower_legs	deep	muscle	True	calves
-flexor_hallucis_longus	Flexor hallucis longus	Deep big-toe flexor	lower_legs	deep	muscle	True	calves
-popliteus	Popliteus	Knee unlocker	lower_legs	deep	muscle	True	
-abductor_hallucis	Abductor hallucis	Arch muscle (big toe)	feet	superficial	muscle	True	
-flexor_digitorum_brevis	Flexor digitorum brevis	Sole toe flexor	feet	superficial	muscle	True	
-abductor_digiti_minimi_foot	Abductor digiti minimi (foot)	Outer-foot muscle	feet	superficial	muscle	True	
-extensor_digitorum_brevis	Extensor digitorum brevis	Top-of-foot toe extensor	feet	superficial	muscle	True	
-extensor_hallucis_brevis	Extensor hallucis brevis	Top-of-foot big-toe extensor	feet	superficial	muscle	True	
-quadratus_plantae	Quadratus plantae	Sole stabiliser	feet	deep	muscle	True	
-flexor_hallucis_brevis	Flexor hallucis brevis	Big-toe flexor (short)	feet	deep	muscle	True	
-adductor_hallucis	Adductor hallucis	Big-toe adductor	feet	deep	muscle	True	
-flexor_digiti_minimi_foot	Flexor digiti minimi brevis (foot)	Little-toe flexor	feet	deep	muscle	True	
-dorsal_interossei_foot	Dorsal interossei (foot)	Toe spreaders	feet	superficial	muscle	True	
-plantar_interossei	Plantar interossei	Toe closers	feet	deep	muscle	True	
-lumbricals_foot	Lumbricals (foot)	Toe knuckle flexors	feet	deep	muscle	True	
-diaphragm	Diaphragm	Breathing muscle	core	deep	muscle	False	
-linea_alba	Linea alba	Midline abdominal seam	core	superficial	connective	False	
+id	display_name	common_name	group	layer	kind	paired	region	bones
+frontalis	Frontalis	Forehead muscle	head	superficial	muscle	True		HD
+occipitalis	Occipitalis	Back-of-skull muscle	head	superficial	muscle	True		HD
+epicranial_aponeurosis	Epicranial aponeurosis	Scalp tendon sheet	head	superficial	connective	True		HD
+temporalis	Temporalis	Temple muscle	head	superficial	muscle	True		HD
+masseter	Masseter	Jaw muscle	head	superficial	muscle	True		HD
+orbicularis_oculi	Orbicularis oculi	Eye-closing muscle	head	superficial	muscle	True		HD
+orbicularis_oris	Orbicularis oris	Lip muscle	head	superficial	muscle	True		HD
+zygomaticus_major	Zygomaticus major	Smiling muscle	head	superficial	muscle	True		HD
+zygomaticus_minor	Zygomaticus minor	Upper-lip elevator	head	superficial	muscle	True		HD
+levator_labii_superioris	Levator labii superioris	Upper-lip lifter	head	superficial	muscle	True		HD
+nasalis	Nasalis	Nose muscle	head	superficial	muscle	True		HD
+procerus	Procerus	Brow-lowering muscle	head	superficial	muscle	True		HD
+buccinator	Buccinator	Cheek muscle	head	deep	muscle	True		HD
+risorius	Risorius	Grin muscle	head	superficial	muscle	True		HD
+depressor_anguli_oris	Depressor anguli oris	Frown muscle	head	superficial	muscle	True		HD
+depressor_labii_inferioris	Depressor labii inferioris	Lower-lip depressor	head	superficial	muscle	True		HD
+mentalis	Mentalis	Chin muscle	head	superficial	muscle	True		HD
+sternocleidomastoid	Sternocleidomastoid	Neck rotator (SCM)	neck	superficial	muscle	True	neck	HD N S2 SH
+sternohyoid	Sternohyoid	Front-of-throat strap	neck	superficial	muscle	True	neck	HD N S2
+omohyoid	Omohyoid	Shoulder-to-hyoid strap	neck	superficial	muscle	True	neck	HD N S2 SH
+sternothyroid	Sternothyroid	Deep throat strap	neck	deep	muscle	True	neck	HD N S2
+digastric	Digastric	Under-jaw muscle	neck	superficial	muscle	True	neck	HD N
+mylohyoid	Mylohyoid	Floor-of-mouth muscle	neck	superficial	muscle	True	neck	HD N
+scalenus_anterior	Scalenus anterior	Front scalene	neck	deep	muscle	True	neck	N S2
+scalenus_medius	Scalenus medius	Middle scalene	neck	deep	muscle	True	neck	N S2
+scalenus_posterior	Scalenus posterior	Rear scalene	neck	deep	muscle	True	neck	N S2
+levator_scapulae	Levator scapulae	Shoulder-blade lifter	neck	deep	muscle	True	neck	N S2 SH
+splenius_capitis	Splenius capitis	Back-of-neck strap (head)	neck	deep	muscle	True	neck	HD N S2
+splenius_cervicis	Splenius cervicis	Back-of-neck strap (neck)	neck	deep	muscle	True	neck	N S2
+longus_colli	Longus colli	Deep neck flexor	neck	deep	muscle	True	neck	N S2
+longus_capitis	Longus capitis	Deep head flexor	neck	deep	muscle	True	neck	HD N
+pectoralis_major_clavicular	Pectoralis major (clavicular head)	Upper chest	chest	superficial	muscle	True	chest	S2 SH A
+pectoralis_major_sternocostal	Pectoralis major (sternocostal head)	Mid chest	chest	superficial	muscle	True	chest	S2 SH A
+pectoralis_major_abdominal	Pectoralis major (abdominal part)	Lower chest	chest	superficial	muscle	True	chest	S1 S2 A
+pectoralis_minor	Pectoralis minor	Deep chest	chest	deep	muscle	True	chest	S2 SH
+serratus_anterior	Serratus anterior	Boxer's muscle	chest	superficial	muscle	True		S1 S2 SH
+subclavius	Subclavius	Under-collarbone muscle	chest	deep	muscle	True		S2 SH
+external_intercostals	External intercostals	Outer rib muscles	chest	deep	muscle	True		S1 S2
+internal_intercostals	Internal intercostals	Inner rib muscles	chest	deep	muscle	True		S1 S2
+trapezius_upper	Trapezius (descending / upper fibres)	Upper traps	back	superficial	muscle	True	trapezius	HD N S2 SH
+trapezius_middle	Trapezius (transverse / middle fibres)	Middle traps	back	superficial	muscle	True	trapezius	N S2 SH
+trapezius_lower	Trapezius (ascending / lower fibres)	Lower traps	back	superficial	muscle	True	trapezius	S1 S2 SH
+latissimus_dorsi	Latissimus dorsi	Lats	back	superficial	muscle	True	upper-back	H S0 S1 S2 SH A
+rhomboid_major	Rhomboid major	Rhomboids	back	deep	muscle	True	upper-back	S2 SH
+rhomboid_minor	Rhomboid minor	Rhomboids (upper)	back	deep	muscle	True	upper-back	N S2 SH
+teres_major	Teres major	Lat's little helper	back	superficial	muscle	True	upper-back	SH A
+teres_minor	Teres minor	Rotator cuff (rear, lower)	back	superficial	muscle	True	upper-back	SH A
+infraspinatus	Infraspinatus	Rotator cuff (rear)	back	superficial	muscle	True	upper-back	SH A
+supraspinatus	Supraspinatus	Rotator cuff (top)	back	deep	muscle	True	upper-back	SH A
+subscapularis	Subscapularis	Rotator cuff (front)	back	deep	muscle	True	upper-back	SH A
+iliocostalis_lumborum	Iliocostalis lumborum	Spinal erector (outer, low back)	back	deep	muscle	True	lower-back	H S0 S1 S2
+iliocostalis_thoracis	Iliocostalis thoracis	Spinal erector (outer, mid back)	back	deep	muscle	True	lower-back	S1 S2
+longissimus_thoracis	Longissimus thoracis	Spinal erector (middle column)	back	deep	muscle	True	lower-back	H S0 S1 S2
+longissimus_cervicis	Longissimus cervicis	Spinal erector (neck)	back	deep	muscle	True	neck	N S2
+longissimus_capitis	Longissimus capitis	Spinal erector (head)	back	deep	muscle	True	neck	HD N S2
+spinalis_thoracis	Spinalis thoracis	Spinal erector (inner column)	back	deep	muscle	True	lower-back	S1 S2
+spinalis_cervicis	Spinalis cervicis	Spinal erector (inner, neck)	back	deep	muscle	True	neck	N S2
+spinalis_capitis	Spinalis capitis	Spinal erector (inner, head)	back	deep	muscle	True	neck	HD N S2
+semispinalis	Semispinalis	Deep spinal rotator/extensor	back	deep	muscle	True	lower-back	N S1 S2
+multifidus	Multifidus	Deep spine stabiliser	back	deep	muscle	True	lower-back	H S0 S1 S2 N
+serratus_posterior_superior	Serratus posterior superior	Upper rib elevator	back	deep	muscle	True		N S2
+serratus_posterior_inferior	Serratus posterior inferior	Lower rib depressor	back	deep	muscle	True		S0 S1 S2
+deltoid_anterior	Deltoid (anterior / clavicular part)	Front delt	shoulders	superficial	muscle	True	deltoids	SH A
+deltoid_lateral	Deltoid (lateral / acromial part)	Side delt	shoulders	superficial	muscle	True	deltoids	SH A
+deltoid_posterior	Deltoid (posterior / spinal part)	Rear delt	shoulders	superficial	muscle	True	deltoids	SH A
+biceps_brachii_long_head	Biceps brachii (long head)	Biceps (outer)	arms	superficial	muscle	True	biceps	SH A F
+biceps_brachii_short_head	Biceps brachii (short head)	Biceps (inner)	arms	superficial	muscle	True	biceps	SH A F
+brachialis	Brachialis	Under-biceps elbow flexor	arms	deep	muscle	True	biceps	A F
+coracobrachialis	Coracobrachialis	Inner upper-arm muscle	arms	deep	muscle	True	biceps	SH A
+triceps_brachii_long_head	Triceps brachii (long head)	Triceps (inner/rear)	arms	superficial	muscle	True	triceps	SH A F
+triceps_brachii_lateral_head	Triceps brachii (lateral head)	Triceps (outer)	arms	superficial	muscle	True	triceps	A F
+triceps_brachii_medial_head	Triceps brachii (medial head)	Triceps (deep)	arms	deep	muscle	True	triceps	A F
+anconeus	Anconeus	Elbow extensor helper	arms	superficial	muscle	True	triceps	A F
+brachioradialis	Brachioradialis	Top-of-forearm muscle	forearms	superficial	muscle	True	forearm	A F R
+extensor_carpi_radialis_longus	Extensor carpi radialis longus	Wrist extensor (thumb side, long)	forearms	superficial	muscle	True	forearm	A F R HA
+extensor_carpi_radialis_brevis	Extensor carpi radialis brevis	Wrist extensor (thumb side, short)	forearms	superficial	muscle	True	forearm	A F R HA
+extensor_digitorum	Extensor digitorum	Finger extensor	forearms	superficial	muscle	True	forearm	A F R HA
+extensor_digiti_minimi	Extensor digiti minimi	Little-finger extensor	forearms	superficial	muscle	True	forearm	A F R HA
+extensor_carpi_ulnaris	Extensor carpi ulnaris	Wrist extensor (pinky side)	forearms	superficial	muscle	True	forearm	A F R HA
+flexor_carpi_radialis	Flexor carpi radialis	Wrist flexor (thumb side)	forearms	superficial	muscle	True	forearm	A F R HA
+flexor_carpi_ulnaris	Flexor carpi ulnaris	Wrist flexor (pinky side)	forearms	superficial	muscle	True	forearm	A F R HA
+palmaris_longus	Palmaris longus	Palm tensor	forearms	superficial	muscle	True	forearm	A F R HA
+pronator_teres	Pronator teres	Forearm pronator	forearms	superficial	muscle	True	forearm	A F R
+flexor_digitorum_superficialis	Flexor digitorum superficialis	Finger flexor (grip)	forearms	superficial	muscle	True	forearm	A F R HA
+flexor_digitorum_profundus	Flexor digitorum profundus	Deep finger flexor (grip)	forearms	deep	muscle	True	forearm	F R HA
+flexor_pollicis_longus	Flexor pollicis longus	Thumb flexor	forearms	deep	muscle	True	forearm	F R HA
+pronator_quadratus	Pronator quadratus	Deep wrist pronator	forearms	deep	muscle	True	forearm	R
+supinator	Supinator	Forearm supinator	forearms	deep	muscle	True	forearm	A F R
+abductor_pollicis_longus	Abductor pollicis longus	Thumb abductor (long)	forearms	superficial	muscle	True	forearm	F R HA
+extensor_pollicis_brevis	Extensor pollicis brevis	Thumb extensor (short)	forearms	superficial	muscle	True	forearm	F R HA
+extensor_pollicis_longus	Extensor pollicis longus	Thumb extensor (long)	forearms	deep	muscle	True	forearm	F R HA
+extensor_indicis	Extensor indicis	Index-finger extensor	forearms	deep	muscle	True	forearm	F R HA
+abductor_pollicis_brevis	Abductor pollicis brevis	Thumb pad (abductor)	hands	superficial	muscle	True		HA
+flexor_pollicis_brevis	Flexor pollicis brevis	Thumb pad (flexor)	hands	superficial	muscle	True		HA
+opponens_pollicis	Opponens pollicis	Thumb opposer	hands	deep	muscle	True		HA
+adductor_pollicis	Adductor pollicis	Thumb pincher	hands	deep	muscle	True		HA
+abductor_digiti_minimi_hand	Abductor digiti minimi (hand)	Pinky pad (abductor)	hands	superficial	muscle	True		HA
+flexor_digiti_minimi_hand	Flexor digiti minimi brevis (hand)	Pinky pad (flexor)	hands	superficial	muscle	True		HA
+opponens_digiti_minimi_hand	Opponens digiti minimi (hand)	Pinky opposer	hands	deep	muscle	True		HA
+lumbricals_hand	Lumbricals (hand)	Finger knuckle flexors	hands	superficial	muscle	True		HA
+dorsal_interossei_hand	Dorsal interossei (hand)	Finger spreaders	hands	superficial	muscle	True		HA
+palmar_interossei	Palmar interossei	Finger closers	hands	deep	muscle	True		HA
+rectus_abdominis	Rectus abdominis	Abs (six-pack)	core	superficial	muscle	True	abs	H S0 S1 S2
+pyramidalis	Pyramidalis	Lower-abdomen tensor	core	superficial	muscle	True	abs	H S0
+external_oblique	External oblique	Obliques (outer)	core	superficial	muscle	True	obliques	H S0 S1 S2
+internal_oblique	Internal oblique	Obliques (inner)	core	deep	muscle	True	obliques	H S0 S1 S2
+transversus_abdominis	Transversus abdominis	Deep core corset (TVA)	core	deep	muscle	True	abs	H S0 S1 S2
+quadratus_lumborum	Quadratus lumborum	QL (deep low back)	core	deep	muscle	True	lower-back	H S0 S1 S2
+psoas_major	Psoas major	Deep hip flexor	hips	deep	muscle	True		S0 S1 S2 H UL
+iliacus	Iliacus	Hip flexor (pelvic)	hips	deep	muscle	True		H UL
+tensor_fasciae_latae	Tensor fasciae latae	TFL (front-side hip)	hips	superficial	muscle	True	gluteal	H UL
+iliotibial_tract	Iliotibial tract	IT band	hips	superficial	connective	True		H UL L
+pectineus	Pectineus	Upper inner-thigh muscle	hips	superficial	muscle	True	adductors	H UL
+piriformis	Piriformis	Deep hip rotator	hips	deep	muscle	True	gluteal	H UL
+gemellus_superior	Gemellus superior	Deep hip rotator (upper twin)	hips	deep	muscle	True	gluteal	H UL
+gemellus_inferior	Gemellus inferior	Deep hip rotator (lower twin)	hips	deep	muscle	True	gluteal	H UL
+obturator_internus	Obturator internus	Deep hip rotator (inner)	hips	deep	muscle	True	gluteal	H UL
+obturator_externus	Obturator externus	Deep hip rotator (outer)	hips	deep	muscle	True	adductors	H UL
+quadratus_femoris	Quadratus femoris	Deep hip rotator (square)	hips	deep	muscle	True	gluteal	H UL
+gluteus_maximus	Gluteus maximus	Glutes	glutes	superficial	muscle	True	gluteal	H UL
+gluteus_medius	Gluteus medius	Side glute	glutes	superficial	muscle	True	gluteal	H UL
+gluteus_minimus	Gluteus minimus	Deep side glute	glutes	deep	muscle	True	gluteal	H UL
+rectus_femoris	Rectus femoris	Quads (centre)	thighs	superficial	muscle	True	quadriceps	H UL L
+vastus_lateralis	Vastus lateralis	Quads (outer sweep)	thighs	superficial	muscle	True	quadriceps	UL L
+vastus_medialis	Vastus medialis	Quads (teardrop)	thighs	superficial	muscle	True	quadriceps	UL L
+vastus_intermedius	Vastus intermedius	Quads (deep)	thighs	deep	muscle	True	quadriceps	UL L
+sartorius	Sartorius	Tailor's muscle	thighs	superficial	muscle	True		H UL L
+gracilis	Gracilis	Inner-thigh strap	thighs	superficial	muscle	True	adductors	H UL L
+adductor_longus	Adductor longus	Inner thigh (long)	thighs	superficial	muscle	True	adductors	H UL
+adductor_brevis	Adductor brevis	Inner thigh (short)	thighs	deep	muscle	True	adductors	H UL
+adductor_magnus	Adductor magnus	Inner thigh (large)	thighs	superficial	muscle	True	adductors	H UL
+biceps_femoris_long_head	Biceps femoris (long head)	Hamstrings (outer)	thighs	superficial	muscle	True	hamstring	H UL L
+biceps_femoris_short_head	Biceps femoris (short head)	Hamstrings (outer, deep)	thighs	deep	muscle	True	hamstring	UL L
+semitendinosus	Semitendinosus	Hamstrings (inner)	thighs	superficial	muscle	True	hamstring	H UL L
+semimembranosus	Semimembranosus	Hamstrings (inner, deep)	thighs	superficial	muscle	True	hamstring	H UL L
+gastrocnemius_medial_head	Gastrocnemius (medial head)	Calf (inner)	lower_legs	superficial	muscle	True	calves	UL L FT
+gastrocnemius_lateral_head	Gastrocnemius (lateral head)	Calf (outer)	lower_legs	superficial	muscle	True	calves	UL L FT
+soleus	Soleus	Deep calf	lower_legs	superficial	muscle	True	calves	L FT
+plantaris	Plantaris	Thin calf strap	lower_legs	deep	muscle	True	calves	UL L FT
+calcaneal_tendon	Calcaneal (Achilles) tendon	Achilles tendon	lower_legs	superficial	connective	True		L FT
+tibialis_anterior	Tibialis anterior	Shin muscle	lower_legs	superficial	muscle	True	tibialis	L FT
+extensor_digitorum_longus	Extensor digitorum longus	Toe extensor	lower_legs	superficial	muscle	True	tibialis	L FT T
+extensor_hallucis_longus	Extensor hallucis longus	Big-toe extensor	lower_legs	superficial	muscle	True	tibialis	L FT T
+fibularis_longus	Fibularis (peroneus) longus	Outer shin (long)	lower_legs	superficial	muscle	True	calves	L FT
+fibularis_brevis	Fibularis (peroneus) brevis	Outer shin (short)	lower_legs	superficial	muscle	True	calves	L FT
+fibularis_tertius	Fibularis (peroneus) tertius	Outer shin (third)	lower_legs	superficial	muscle	True	tibialis	L FT
+tibialis_posterior	Tibialis posterior	Deep arch supporter	lower_legs	deep	muscle	True	calves	L FT
+flexor_digitorum_longus	Flexor digitorum longus	Deep toe flexor	lower_legs	deep	muscle	True	calves	L FT T
+flexor_hallucis_longus	Flexor hallucis longus	Deep big-toe flexor	lower_legs	deep	muscle	True	calves	L FT T
+popliteus	Popliteus	Knee unlocker	lower_legs	deep	muscle	True		UL L
+abductor_hallucis	Abductor hallucis	Arch muscle (big toe)	feet	superficial	muscle	True		FT T
+flexor_digitorum_brevis	Flexor digitorum brevis	Sole toe flexor	feet	superficial	muscle	True		FT T
+abductor_digiti_minimi_foot	Abductor digiti minimi (foot)	Outer-foot muscle	feet	superficial	muscle	True		FT T
+extensor_digitorum_brevis	Extensor digitorum brevis	Top-of-foot toe extensor	feet	superficial	muscle	True		FT T
+extensor_hallucis_brevis	Extensor hallucis brevis	Top-of-foot big-toe extensor	feet	superficial	muscle	True		FT T
+quadratus_plantae	Quadratus plantae	Sole stabiliser	feet	deep	muscle	True		FT
+flexor_hallucis_brevis	Flexor hallucis brevis	Big-toe flexor (short)	feet	deep	muscle	True		FT T
+adductor_hallucis	Adductor hallucis	Big-toe adductor	feet	deep	muscle	True		FT T
+flexor_digiti_minimi_foot	Flexor digiti minimi brevis (foot)	Little-toe flexor	feet	deep	muscle	True		FT T
+dorsal_interossei_foot	Dorsal interossei (foot)	Toe spreaders	feet	superficial	muscle	True		FT T
+plantar_interossei	Plantar interossei	Toe closers	feet	deep	muscle	True		FT T
+lumbricals_foot	Lumbricals (foot)	Toe knuckle flexors	feet	deep	muscle	True		FT T
+diaphragm	Diaphragm	Breathing muscle	core	deep	muscle	False		S0 S1 S2
+linea_alba	Linea alba	Midline abdominal seam	core	superficial	connective	False		H S0 S1 S2

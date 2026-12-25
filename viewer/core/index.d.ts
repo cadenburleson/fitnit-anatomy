@@ -63,7 +63,7 @@ export interface HighlightInfo {
 }
 
 /** What the loaded asset contains (muscles.json "asset"; absent = layered model with a skeleton mesh). */
-export interface AssetInfo { body?: string; layers: ('superficial' | 'deep')[]; skeleton: boolean; surface?: boolean }
+export interface AssetInfo { body?: string; layers: ('superficial' | 'deep')[]; skeleton: boolean; surface?: boolean; fibres?: boolean }
 
 export interface MusclesJson {
   version: number;
@@ -196,6 +196,12 @@ export interface ExplorerOptions {
   /** deep = stripe colour of the deep style (a deep muscle drawn on the muscle covering it). */
   theme?: Partial<Record<'primary' | 'secondary' | 'stabilizer' | 'deep' | 'selected' | 'hover' | 'rim' | 'background', string>>;
   environment?: boolean;
+  /** Muscle-fibre detail texture, computed at start-up (default true). */
+  fibres?: boolean;
+  /** Its width in pixels (default 1024). */
+  fibreSize?: number;
+  /** Belly swelling as a muscle shortens: 1 keeps its volume (default), 0 = off, above 1 exaggerates. */
+  bulge?: number;
   maxPixelRatio?: number;
   antialias?: boolean;
   initialPreset?: CameraPreset;
@@ -240,7 +246,7 @@ export class MuscleExplorer {
   readonly exerciseDb: ExerciseDatabase;
   readonly rig: OrbitRig;
   /** layers present (the layer switch only makes sense when deep is true), skeleton mesh present */
-  readonly capabilities: { layers: ('superficial' | 'deep')[]; deep: boolean; skeleton: boolean; surface: boolean };
+  readonly capabilities: { layers: ('superficial' | 'deep')[]; deep: boolean; skeleton: boolean; surface: boolean; fibres: boolean };
   on<K extends keyof ExplorerEvents>(name: K, cb: (payload: ExplorerEvents[K]) => void): () => void;
   getState(): ExplorerState;
   load(): Promise<void>;

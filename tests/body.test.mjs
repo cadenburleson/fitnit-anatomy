@@ -7,30 +7,38 @@ import { json, file, size, loadGLB, SITE, APP, BONES, REQUIRED_CLIPS, REQUIRED_P
 import { summarize } from '../scripts/inspect.mjs';
 import { MuscleDatabase, ExerciseDatabase } from '../viewer/core/data.js';
 
-const BUDGET = { [`${APP}/body.mobile.glb`]: 6.5e6, [`${SITE}/body.mobile.glb`]: 3.5e6, [`${SITE}/body.high.glb`]: 7e6 };
-const TRIS = { high: [350_000, 620_000], mobile: [120_000, 240_000] };
-const FILES = [[`${SITE}/body.high.glb`, 'high', true], [`${SITE}/body.mobile.glb`, 'mobile', true], [`${APP}/body.mobile.glb`, 'mobile', false]];
+// file, meshopt-compressed, triangle range, size budget in bytes
+const FILES = [
+  [`${SITE}/body.high.glb`, true, [450_000, 620_000], 5.5e6],
+  [`${SITE}/body.mobile.glb`, true, [160_000, 240_000], 3e6],
+  [`${APP}/body.mobile.glb`, false, [160_000, 240_000], 5.5e6],
+  [`${SITE}/deep.high.glb`, true, [180_000, 280_000], 3e6],
+  [`${SITE}/deep.mobile.glb`, true, [60_000, 110_000], 1.8e6],
+  [`${APP}/deep.mobile.glb`, false, [60_000, 110_000], 2.8e6],
+];
 const data = { muscles: json('data/muscles.json'), exercises: json('data/exercises.json'), clips: json('data/clips.json') };
 const db = new MuscleDatabase(data.muscles);
 const bonesOf = (root) => { const m = new Map(); root.traverse((n) => { if (n.isBone) m.set(n.name, n); }); return m; };
 const world = (b) => b.getWorldPosition(new THREE.Vector3());
 
-for (const [rel, lod, meshopt] of FILES) {
+for (const [rel, meshopt, [lo, hi], budget] of FILES) {
+  const deep = rel.includes('/deep.');
   test(`${rel}: muscle nodes, hierarchy, one skin, budgets`, async () => {
     const s = await summarize(file(rel));
     const ids = Object.keys(s.perMesh);
-    assert.ok(ids.includes('body_surface'), 'non-muscle surface node');
-    assert.ok(!ids.includes('skeleton'), 'no skeleton mesh in this body');
+    assert.equal(ids.includes('skeleton'), !deep, 'the skeleton ships with the base model only');
     assert.ok(ids.length > 60, `only ${ids.length} meshes`);
     for (const [id, m] of Object.entries(s.perMesh)) {
       assert.ok(m.skinned, `${id} is not skinned`);
       assert.equal(m.prims, 1, `${id}: one primitive = one draw call`);
       assert.equal(m.extras.fitnit_id, id);
-      if (id === 'body_surface') { assert.equal(m.extras.fitnit_kind, 'surface'); continue; }
+      if (id === 'skeleton') { assert.equal(m.extras.fitnit_kind, 'skeleton'); continue; }
       assert.ok(db.has(id) && db.nodeIds(db.baseOf(id)).includes(id), `${id} is not a muscle node id`);
       const meta = db.get(id);
       assert.equal(m.extras.fitnit_group, meta.group);
       assert.equal(m.extras.fitnit_kind, meta.kind);
+      assert.equal(meta.layer, deep ? 'deep' : 'superficial', `${id}: in the wrong file`);
+      assert.equal(m.extras.fitnit_line?.length, 5, `${id}: centre line for the bulge`);
       assert.equal(s.parents[id], `group_${meta.group}`, `${id}: parent group`);
       assert.equal(s.parents[`group_${meta.group}`], 'Muscles');
     }
@@ -38,13 +46,12 @@ for (const [rel, lod, meshopt] of FILES) {
     assert.equal(s.parents.Armature, 'Human');
     assert.equal(s.skins.length, 1, 'one shared skin');
     assert.deepEqual([...s.skins[0].joints].sort(), [...BONES].sort(), 'humanoid joint set');
-    for (const a of ['POSITION', 'NORMAL', 'COLOR_0', 'JOINTS_0', 'WEIGHTS_0']) assert.ok(s.attrs.includes(a), `missing ${a}`);
+    for (const a of ['POSITION', 'NORMAL', 'COLOR_0', 'TEXCOORD_0', 'JOINTS_0', 'WEIGHTS_0']) assert.ok(s.attrs.includes(a), `missing ${a}`);
     assert.ok(!s.attrs.includes('JOINTS_1'), 'max 4 influences');
     assert.equal(s.anims.length, 0, 'clips ship separately');
-    const [lo, hi] = TRIS[lod];
     assert.ok(s.tris >= lo && s.tris <= hi, `${s.tris} triangles outside [${lo}, ${hi}]`);
     assert.equal(s.extensions.includes('EXT_meshopt_compression'), meshopt, 'web is meshopt-compressed; native must not need WebAssembly');
-    assert.ok(size(rel) <= BUDGET[rel], `${rel} is ${size(rel)} bytes, budget ${BUDGET[rel]}`);
+    assert.ok(size(rel) <= budget, `${rel} is ${size(rel)} bytes, budget ${budget}`);
   });
 }
 
@@ -62,10 +69,10 @@ test('web model loads in three.js: every mesh is skinned on one shared skeleton'
 
 test('metadata matches the meshes: mesh flags, stand-ins visible, every exercise shows a primary muscle', async () => {
   const m = data.muscles;
-  assert.deepEqual(m.asset.layers, ['superficial']);
-  assert.equal(m.asset.skeleton, false);
-  const s = await summarize(file(`${APP}/body.mobile.glb`));
-  const nodes = new Set(Object.keys(s.perMesh));
+  assert.deepEqual(m.asset.layers, ['superficial', 'deep']);
+  assert.equal(m.asset.skeleton, true);
+  const files = await Promise.all(['body', 'deep'].map((f) => summarize(file(`${APP}/${f}.mobile.glb`))));
+  const nodes = new Set(files.flatMap((s) => Object.keys(s.perMesh)));
   for (const x of m.muscles) {
     const have = db.nodeIds(x.id).filter((n) => nodes.has(n));
     assert.equal(x.mesh, have.length > 0, `${x.id}: mesh flag ${x.mesh}, nodes ${have}`);
@@ -97,7 +104,7 @@ test('the body stands in the neutral pose by default (arms down), bound in its A
   assert.ok(sh.y - wr.y > 0.4, `wrist only ${(sh.y - wr.y).toFixed(2)} m below the shoulder`);
   assert.ok(Math.abs(wr.x - sh.x) < 0.12, `wrist ${(wr.x - sh.x).toFixed(2)} m out from the shoulder: not hanging`);
   let surf;
-  body.scene.traverse((n) => { if (n.isSkinnedMesh && n.name === 'body_surface') surf = n; });
+  body.scene.traverse((n) => { if (n.isSkinnedMesh && n.name === 'skeleton') surf = n; });
   const v = new THREE.Vector3();
   let maxX = 0;
   for (let i = 0; i < surf.geometry.attributes.position.count; i += 7) {
@@ -105,7 +112,7 @@ test('the body stands in the neutral pose by default (arms down), bound in its A
     surf.localToWorld(v);
     maxX = Math.max(maxX, v.x);
   }
-  assert.ok(maxX < 0.42, `surface reaches x = ${maxX.toFixed(2)}: hands are still out`);
+  assert.ok(maxX > 0.2 && maxX < 0.42, `the hands reach x = ${maxX.toFixed(2)}: hands are still out`);
 });
 
 test('clip files animate only bones of the skeleton, carry no geometry, and are the same in both bundles', async () => {

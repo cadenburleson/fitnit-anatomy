@@ -1,0 +1,11 @@
+{
+  "name": "Leg day finisher",
+  "clip": "lunge",
+  "view": "front-left",
+  "equipment": "dumbbell",
+  "muscles": {
+    "primary": ["gluteus_maximus", "vastus_lateralis", "vastus_medialis", "vastus_intermedius", "rectus_femoris"],
+    "secondary": ["biceps_femoris_long_head", "semitendinosus", "semimembranosus", "adductor_magnus"],
+    "stabilizer": ["gluteus_medius", "external_oblique", "transversus_abdominis"]
+  }
+}

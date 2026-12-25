@@ -6,9 +6,8 @@
 //   <MuscleExplorerView files={ANATOMY_FILES} data={ANATOMY_DATA} exercise="squat"
 //       onReady={(explorer) => ...} onSelect={(id) => ...} onPlayback={(pb) => ...} />
 //
-// Deep muscles this body has no mesh for are drawn striped on the muscle covering them. onHighlights receives
-// `items` (one HighlightInfo per highlighted muscle) so the app can list them as "Rhomboid major (deep, under
-// Trapezius, ...)"; for a selected id, explorer.muscleDb.label(id) gives the same text.
+// Deep muscles that an exercise works glow through the surface; deep.mobile.glb is read the first time one is needed.
+// onHighlights receives `items` (one HighlightInfo per highlighted muscle) for a list next to the model.
 //
 // One finger orbits, pinch zooms, two fingers pan, tap selects, double tap zooms to the muscle.
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
@@ -22,7 +21,7 @@ import { MuscleExplorer, type ClipMeta, type ExercisesJson, type HighlightInfo, 
 export interface AnatomyData { muscles: MusclesJson; exercises: ExercisesJson; clips: ClipMeta[] }
 
 export interface MuscleExplorerViewProps {
-  /** Metro asset ids keyed by relative path: "body.mobile.glb", "clips/squat.glb", ... */
+  /** Metro asset ids keyed by relative path: "body.mobile.glb", "deep.mobile.glb", "clips/squat.glb", ... */
   files: Record<string, number>;
   data: AnatomyData;
   /** Exercise id from exercises.json: highlights by role and plays its clip. */
@@ -126,6 +125,7 @@ export const MuscleExplorerView = forwardRef<MuscleExplorerHandle, MuscleExplore
         },
         antialias: false,          // GLView does MSAA itself (msaaSamples)
         environment: false,        // direct lights only: PMREM needs float render targets some devices lack
+        fibreSize: 512,            // computed in JS at start-up: keep it quick on a phone
         maxPixelRatio: 3,
         onAfterRender: () => gl.endFrameEXP(),
       });

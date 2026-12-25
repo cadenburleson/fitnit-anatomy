@@ -8,11 +8,9 @@ import os
 
 PIPE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(PIPE)
-SOURCE_GLB = os.path.join(ROOT, "source", "own", "body_v2.glb")   # the generated surface (source/own/README.md)
-LABELS_DIR = os.environ.get("BODY_LABELS", os.path.join(ROOT, "source", "own", "labels"))   # output of pipeline/split
+SOURCE = os.path.join(ROOT, "source", "bodyparts3d", "anatomy.npz")   # bones, muscles and skin (source_bp3d.py)
 OUT = os.environ.get("BODY_BUILD", os.path.join(ROOT, "build", "body"))   # every intermediate file of this pipeline
 EXPORT = os.path.join(OUT, "export")
-HEIGHT = 1.75          # standing height the body is scaled to (top of head, soles on z = 0)
 os.makedirs(OUT, exist_ok=True)
 
 

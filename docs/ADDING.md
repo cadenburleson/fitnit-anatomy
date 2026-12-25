@@ -30,27 +30,17 @@ then `npm run build:data`.
 
 ## Add a muscle
 
-Every muscle id lives in `data/src/muscle-ids.tsv` (tab separated: `id`, `display_name`, `common_name`,
-`group`, `layer`, `kind`, `paired`, `region`) with its texts in `data/src/muscle-info.json`. `region` is one of
-Fitnit's 17 slugs or empty. A muscle does not need a mesh to be listed, searched and used in exercises.
+Every muscle id lives in `data/src/muscle-ids.tsv` (tab separated: `id`, `display_name`, `common_name`, `group`, `layer`,
+`kind`, `paired`, `region`, `bones`) with its texts in `data/src/muscle-info.json`. `region` is one of Fitnit's 17 slugs or
+empty. `bones` lists the rig bones the muscle may follow, as the codes in `CODES` of `pipeline/skin.py` (`H` hips, `UL` thigh,
+`L` shin, `SH` shoulder girdle, `A` upper arm, ...).
 
-**Without a mesh of its own** (most deep muscles):
+**Without a mesh of its own:** add the row and the texts, name a proxy in `COVER` in `pipeline/metadata.py`
+(`"new_id": ("other_muscle_id", "under")`, `"beside"`, or `(None, None)` for text only), then `npm run build:data && npm test`.
 
-1. Add the row to `muscle-ids.tsv` and the entry to `muscle-info.json`.
-2. If a visible muscle is a fair proxy, add it to `COVER` in `pipeline/metadata.py`:
-   `"new_id": ("covering_muscle_id", "under")` (or `"beside"`; `(None, None)` for text only). The viewer then
-   draws it striped on that muscle and labels it "deep, under ...".
-3. `npm run build:data && npm test`.
-
-**With its own mesh** (a surface muscle the split did not separate):
-
-1. Add the id as above.
-2. Add seeds for it in `pipeline/split/seeds_v2.py`: one to five `(view, u, v)` pixels on the model's left side,
-   on the gridded views that `python3 pipeline/split/split_v2.py views` writes to `build/split/scratch/views/`.
-   The right side is mirrored.
-3. `python3 pipeline/split/split_v2.py all` (about 5 minutes; P3-SAM is optional, see `docs/PIPELINE.md`), then
-   check `build/split/renders/` and `split_v2.py qa`. The new labels land in `source/own/labels/`.
-4. `./build.sh 7 && npm test`, and look at it with `npm run demo` or `npm run check:browser`.
+**With its own mesh:** if BodyParts3D has the part, map it in `pipeline/bp3d_map.py` and re-run `pipeline/source_bp3d.py` on the
+download; otherwise model it in `pipeline/model_missing.py` (a grid of fibre curves from origin to insertion; the existing
+muscles there are good templates). Then `./build.sh && npm test`, and look at it with `npm run demo`.
 
 ## Add an animation clip
 
@@ -73,7 +63,7 @@ clip("hip_thrust", "Hip thrust", hip_thrust,
    +Z = up, metres, radians. The timing curve is `(seconds, s, phase)` and must return to `s = 0`. Positions
    are relative to the rig's joints (`ANK`, `HANG`, ...) where possible, so they fit this body;
    `animate.py` adapts planted hands to its reach.
-2. `./build.sh 6` (clips, labels and export; about 1.5 minutes).
+2. `./build.sh 7` (clips and export; under a minute).
 3. Set `"clip": "hip_thrust"` on the exercise in `data/exercises.json`, then `npm run build:data`.
 4. Add the id to the `fixed` table in `tests/body.test.mjs` if it has planted feet or hands. `npm test` checks
    that the clip loops, that no limb stretches and that nothing goes through the floor.

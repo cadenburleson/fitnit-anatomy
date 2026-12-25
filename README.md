@@ -4,17 +4,19 @@ A rigged, animated 3D model of the human muscular system for fitness apps, with 
 it: which muscles an exercise works, by role, shown on a body that performs the exercise. It runs in the browser
 (three.js) and in React Native (expo-gl), from the same engine.
 
-- **Model.** An écorché (skinless) body, 1.75 m, generated with an image-to-3D model and then split into 68
-  named surface muscles per side (136 selectable meshes), rigged with 54 bones and skinned. 480k triangles
-  (web, high) or 185k (mobile).
+- **Model.** Bones and muscles of a real adult body, 1.71 m: 162 muscles as separate meshes (322 with left and right) in a
+  surface and a deep layer, over a full skeleton. Built on BodyParts3D, rebuilt as clean surfaces with fibre direction,
+  tendons and an athletic build. Rigged with 54 bones, joints measured on the skeleton. Two sizes: 550k and 198k triangles,
+  plus the deep layer on demand.
 - **Animation.** 12 clips: idle, T-pose, A-pose, squat, push-up, plank, biceps curl, pull-up, bench press,
-  deadlift, shoulder press, lunge. Planted feet and hands hold still within 3 mm.
+  deadlift, shoulder press, lunge. Planted feet and hands hold still within 3 mm, and muscles swell as they shorten.
 - **Data.** 164 muscles (names, plain-language names, descriptions, origin, insertion, actions, groups, Fitnit
   region slugs) and 35 exercises with 55 variations, each muscle tagged primary, secondary or stabilizer.
-- **Viewer.** Highlights by role, selection, search, isolation, camera presets, playback with phase-aware pulse,
+- **Images and videos.** One command renders any exercise or custom workout, with bar, dumbbells or bench, as a still or an MP4.
+- **Viewer.** Highlights by role, deep muscles glowing through the surface, selection, search, isolation, camera presets, playback with phase-aware pulse,
   GPU picking. Web components for pages; a React Native view for apps.
 
-![Squat, deadlift and pull-up in the viewer](docs/img/viewer.png)
+![Squat, pull-up and deadlift: primary muscles green, secondary amber, stabilizers blue](docs/img/renders.jpg)
 
 The anatomy and the exercise mappings have **not been reviewed by an anatomist or a coach**. Read the
 [known issues](#known-issues) before you rely on them.
@@ -25,21 +27,21 @@ Needs Node 22 or newer.
 
 ```sh
 npm install
-npm test          # 39 tests: data, the built GLBs, every clip, the engine (about 3 s)
+npm test          # 45 tests: data, the built GLBs, every clip, the engine (about 3 s)
 npm run demo      # http://127.0.0.1:5183/  (embed.html: compact viewer, check.html: bare engine)
 ```
 
 The built model is committed in `dist/`, so none of this needs Blender.
 
 ```
-source/own/            the generated mesh (body_v2.glb) and its muscle labels
-pipeline/              Blender + Python stages that build the model from source/own (build.sh runs them)
-pipeline/split/        how the labels were made (needs a GPU for one optional step)
+source/bodyparts3d/    the bone and muscle shapes the model is built on (BodyParts3D, CC BY 4.0)
+pipeline/              Blender + Python stages that build the model (build.sh runs them); render.py makes images and videos
+examples/              a custom workout for render.py
 data/exercises.json    exercise -> muscles by role                         (hand-edited)
 data/src/              muscle table and texts                              (hand-edited)
 data/muscles.json, data/clips.json                                         (generated)
 dist/site/anatomy/     what a website serves at /anatomy/   (meshopt GLBs, clips, data)
-dist/app/anatomy/      what a React Native app bundles      (quantized GLB, clips, data)
+dist/app/anatomy/      what a React Native app bundles      (quantized GLBs, clips, data)
 viewer/core/           the engine: three.js, no DOM, runs in browsers and React Native
 viewer/web/            <fn-muscle-explorer> and <fn-muscle-viewer> (Lit)
 viewer/native/         MuscleExplorerView (expo-gl)
@@ -48,13 +50,13 @@ tests/, demo/, scripts/
 
 ## Building the model
 
-Needs Blender 5.2 (found on the PATH, in /Applications, or set `BLENDER=`), Python 3 with numpy and scipy
-(Pillow for the optional debug renders), and Node 22.
+Needs Blender 5.2 (found on the PATH, in /Applications, or set `BLENDER=`), Python 3.11+ and Node 22.
+`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` installs the Python packages; `build.sh` finds them there.
 
 | Command | What it does |
 |---|---|
-| `./build.sh` | Everything from `source/own/` to `dist/` and `data/` (about 3 minutes) |
-| `./build.sh 7` | From the muscle labels on (after re-running the split) |
+| `./build.sh` | Everything from `source/bodyparts3d/` to `dist/` and `data/` (one to three minutes) |
+| `./build.sh 7` | From the animation clips on |
 | `npm run build:data` | Only `data/muscles.json`, `data/clips.json` and their copies in `dist/` (seconds; no Blender) |
 | `npm test` | Checks data, `dist/` and the engine |
 | `npm run check:browser` | Headless Chrome: loads `dist/` in the real engine, plays clips, saves screenshots to `build/shots/` |
@@ -97,6 +99,7 @@ await explorer.setExercise('squat', { variation: 'squat_front' });  // highlight
 explorer.selectMuscle('biceps_brachii_long_head_left', { focus: true });  // node id = one side, base id = both
 explorer.setCameraPreset('three_quarter');   // front, back, left, right, three_quarter, three_quarter_back
 explorer.pause(); explorer.seek(0.4); explorer.setSpeed(0.25); explorer.resume(); explorer.resetPose();
+explorer.setBodyLayer('deep');               // 'superficial' | 'deep' | 'all'
 explorer.isolate(['latissimus_dorsi'], { mode: 'fade' }); explorer.clearIsolation();
 const id = explorer.pick(x, y);              // GPU pick at CSS pixels
 explorer.on('select', ({ id }) => {});       // also: ready, progress, error, hover, exercise, highlights, playback, frame
@@ -114,7 +117,7 @@ zoom, two-finger pan, tap to select and double tap to zoom. It needs `three`, `e
 `assetExts`) and pass the files by their relative path:
 
 ```tsx
-const FILES = { 'body.mobile.glb': require('./anatomy/body.mobile.glb'), 'clips/squat.glb': require('./anatomy/clips/squat.glb') /* ... */ };
+const FILES = { 'body.mobile.glb': require('./anatomy/body.mobile.glb'), 'deep.mobile.glb': require('./anatomy/deep.mobile.glb'), 'clips/squat.glb': require('./anatomy/clips/squat.glb') /* ... */ };
 const DATA = { muscles: require('./anatomy/data/muscles.json'), exercises: require('./anatomy/data/exercises.json'), clips: require('./anatomy/data/clips.json') };
 
 <MuscleExplorerView files={FILES} data={DATA} exercise="squat" insets={{ bottom: 240 }}
@@ -124,7 +127,27 @@ const DATA = { muscles: require('./anatomy/data/muscles.json'), exercises: requi
 The native files are quantized but not meshopt-compressed, because Hermes has no WebAssembly.
 `scripts/sync.mjs` shows how the Fitnit app generates the `require` table.
 
-## Highlighting muscles for your own workouts, images and videos
+## Images and videos of workouts
+
+`pipeline/render.py` needs Blender and one `./build.sh`:
+
+```sh
+blender -b -P pipeline/render.py -- squat                                      # still -> build/renders/squat.png
+blender -b -P pipeline/render.py -- deadlift --out deadlift.mp4 --turn 60       # one rep, camera swinging round
+blender -b -P pipeline/render.py -- examples/leg-day.json --out leg-day.mp4     # your own workout
+```
+
+A custom workout is a small JSON file: a clip for the movement, the muscles by role, and optionally a view and equipment.
+
+```json
+{ "name": "Leg day finisher", "clip": "lunge", "view": "front-left", "equipment": "dumbbell",
+  "muscles": { "primary": ["gluteus_maximus"], "secondary": ["adductor_magnus"], "stabilizer": ["gluteus_medius"] } }
+```
+
+The options (view, size, moment, transparent background, layers, engine) are listed at the top of the script. The 540 px test
+video of 84 frames took 40 seconds on a Mac laptop.
+
+## Highlighting muscles in the viewer
 
 Any set of muscles can be shown, not only the 35 mapped exercises. Ids are in `data/muscles.json` (base id =
 both sides, `_left` / `_right` = one side).
@@ -136,11 +159,9 @@ explorer.highlightMuscles(explorer.exerciseDb.highlightsFromRegions(['chest'], [
 await explorer.playAnimation('deadlift');    // any clip in clips/, or none for the standing pose
 ```
 
-Some muscles have no mesh of their own on this body (deep ones like the rhomboids, psoas or vastus
-intermedius). The viewer draws them as violet stripes on the muscle that covers them and labels them "deep,
-under ...". `explorer.describeHighlights()` (also the `items` of the `highlights` event) says for each muscle
-whether it has its own mesh, is drawn on a cover, or is not drawn at all, with a ready-made label. Show that
-list next to the model so a striped trapezius is not read as "trapezius".
+Deep muscles at work (rhomboids, psoas, vastus intermedius ...) glow through the muscles above them; the deep file loads the
+first time one is needed. `explorer.describeHighlights()` (also the `items` of the `highlights` event) lists every
+highlighted muscle with a ready-made label.
 
 For a still image, pose and frame the model, render, and read the canvas in the same task:
 
@@ -157,35 +178,26 @@ plays; `explorer.setSpeed()` and `explorer.setAutoRotate()` help. Credit the mod
 ## Licence
 
 - Code (pipeline, viewer, scripts, tests, demo): MIT, see `LICENSE`.
-- The model, labels, clips and data: CC BY 4.0, see `LICENSE-ASSETS.md`. Credit it as
-  "Fitnit Anatomy by Caden Burleson (https://github.com/cadenburleson/fitnit-anatomy), licensed under CC BY 4.0". The same line is in `data/muscles.json`
-  (`attribution`).
+- The model, clips and data: CC BY 4.0, see `LICENSE-ASSETS.md`. The model is built on BodyParts3D, so credit both:
+  "Fitnit Anatomy by Caden Burleson (https://github.com/cadenburleson/fitnit-anatomy), licensed under CC BY 4.0" and
+  "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Both lines are in
+  `data/muscles.json` (`attribution`).
 
 ## Known issues
 
 - **Nobody has reviewed the anatomy or the exercise mappings.** Muscle borders, names, descriptions and the
   primary/secondary/stabilizer roles were written from general knowledge and textbooks without expert review.
   Do not present them as medical or coaching advice. `docs/STATUS.md` lists what most needs a specialist.
-- **Armpit tears at about 90° of abduction**: the surface between chest, arm and back stretches and splits when the
-  arm is raised to the side.
-- **Shoulder lump at about 170°** (arm overhead): the deltoid bunches into a bump instead of wrapping the joint.
-- **Biceps long head is too narrow**, and **teres major sits too far toward the spine**: both are borders of the
-  automatic split.
-- **Hands are a placeholder.** They are rigid on the hand bone, the fingers do not move and grips do not close.
-- **Groin** is a plain cover region, not muscle.
-- **33 exercise muscles have no mesh.** 29 are drawn striped on a covering or neighbouring muscle; psoas major,
-  iliacus, abductor hallucis and flexor digitorum brevis are named but not drawn. The choices are listed in
-  `docs/STATUS.md`.
-- **Some borders are guesses**: the heads of pectoralis major, deltoid, trapezius and biceps have no visible groove
-  on this mesh; the forearm muscles are approximate; the lower back labelled longissimus is mostly fascia.
-  See `source/own/labels/report.md`.
-- **No equipment.** There are no bars, benches or dumbbells, and on the bench press and deadlift the arms
-  straighten where the original clip expected a longer reach.
-- **Muscles do not bulge** when they contract, and the clips are hand-built, not motion capture.
+- **27 muscles were modelled here, not measured**, because the source has no usable shape for them: among them the
+  latissimus dorsi, rectus abdominis, the inner abdominal wall and the face. `docs/STATUS.md` lists them.
+- **Extreme poses crease**: behind the shoulder with the arm straight overhead, and the lower back in a strong twist.
+- **9 of the 35 exercises are animated**; the others show their muscles on the standing body.
+- **Equipment** appears in rendered images and videos, not in the interactive viewer.
+- **The clips are hand-built**, not motion capture.
 - **Not run on a phone yet.** The React Native view is type-checked and bundled but has never been run on a
   device, and frame rate and memory on phones are unmeasured.
 
 ## History
 
-Earlier versions of this repo used the Z-Anatomy model (CC BY-SA 4.0). It has been replaced by the generated
-body described above, and nothing derived from it remains in the files.
+Earlier versions used the Z-Anatomy model (CC BY-SA 4.0), then a single AI-generated surface split into muscles. Both have
+been replaced; nothing derived from either remains in the current files.

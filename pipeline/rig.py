@@ -1,16 +1,17 @@
-"""Stage 5: build the armature on the measured joint centres and bind the LOD surfaces to it.
+"""Build the armature on the measured joint centres.
 
     blender -b -P pipeline/rig.py
 
-Reads landmarks.json, lod_<name>.npz and weights_<name>.npz from build/body/; writes rigged.blend
-(Human > Armature, body_high, body_mobile; A-pose bind) and rig.json (bone heads/tails/matrices).
+Reads build/body/landmarks.json; writes rigged.blend (Human > Armature, bound as the body was scanned: arms a little
+away from the sides, palms forward) and rig.json (bone heads/tails/matrices). The meshes are joined to it by
+body_scene.py (renders) and scripts/pack.mjs (GLBs), from the weights that skin.py computes.
 
 Bone names, hierarchy, roll conventions and twist chains are the ones the clip solver in pipeline/clips.py
 expects (a humanoid rig with Mixamo-style bone names):
   spine bones roll their local Z to the front; arm, forearm and upper-arm twist bones roll Z to the back
   (the side the elbow points to); ForeArmRoll and Hand roll Z to the back of the hand, measured on this mesh;
   legs Z front, feet and toes Z up; finger rows hinge about the knuckle line.
-The bind pose is the mesh's own A-pose. Which pose counts as "rest" for the clips is decided in animate.
+Which pose counts as "rest" for the clips is decided in animate.
 """
 import os
 import sys
@@ -105,36 +106,6 @@ def build_armature(L):
     return arm
 
 
-def build_mesh(name, V, F):
-    me = bpy.data.meshes.new(name)
-    me.vertices.add(len(V))
-    me.vertices.foreach_set("co", V.astype(np.float32).ravel())
-    me.loops.add(F.size)
-    me.loops.foreach_set("vertex_index", F.astype(np.int32).ravel())
-    me.polygons.add(len(F))
-    me.polygons.foreach_set("loop_start", np.arange(0, F.size, 3, dtype=np.int32))
-    me.polygons.foreach_set("loop_total", np.full(len(F), 3, dtype=np.int32))
-    me.update(calc_edges=True)
-    me.shade_smooth()
-    ob = bpy.data.objects.new(name, me)
-    bpy.context.scene.collection.objects.link(ob)
-    return ob
-
-
-def write_weights(ob, bones, idx, w):
-    """Vertex groups from top-4 (index, weight) arrays, batched by quantised weight (fast)."""
-    q = np.round(w * 1000).astype(np.int32)
-    for j, name in enumerate(bones):
-        m = (idx == j) & (q > 0)
-        if not m.any():
-            continue
-        vg = ob.vertex_groups.new(name=name)
-        rows, cols = np.nonzero(m)
-        vals = q[rows, cols]
-        for v in np.unique(vals):
-            vg.add(rows[vals == v].tolist(), float(v) / 1000.0, "REPLACE")
-
-
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     L = load_landmarks()
@@ -142,22 +113,6 @@ def main():
     human = bpy.data.objects.new("Human", None)
     bpy.context.scene.collection.objects.link(human)
     arm.parent = human
-    objs = [human, arm]
-    for lod in ("mobile", "high"):
-        d = np.load(C.p(f"lod_{lod}.npz"))
-        wd = np.load(C.p(f"weights_{lod}.npz"))
-        ob = build_mesh("body_" + lod, d["V"], d["F"])
-        bones = [str(b) for b in wd["bones"]]
-        write_weights(ob, bones, wd["idx"], wd["w"])
-        attr = ob.data.color_attributes.new("ao", "FLOAT_COLOR", "POINT")
-        ao = d["ao"]
-        attr.data.foreach_set("color", np.stack([ao, ao, ao, np.ones_like(ao)], 1).astype(np.float32).ravel())
-        mod = ob.modifiers.new("Armature", "ARMATURE")
-        mod.object = arm
-        ob.parent = arm
-        ob["fitnit_lod"] = lod
-        objs.append(ob)
-        print(f"[rig] {ob.name}: {len(d['V'])} verts, {len(ob.vertex_groups)} groups")
     names = [b.name for b in arm.data.bones]
     rig = {"bones": [{"name": b.name, "parent": b.parent.name if b.parent else None,
                       "head": [round(x, 5) for x in b.head_local], "tail": [round(x, 5) for x in b.tail_local],

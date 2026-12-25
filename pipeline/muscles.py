@@ -11,6 +11,7 @@ Columns of muscle-ids.tsv (tab separated, hand-edited):
   kind          muscle | connective
   paired        True (left and right) | False (one midline structure)
   region        one of Fitnit's 17 region slugs (abs, chest, deltoids, ...) or empty
+  bones         rig bones the muscle may follow, i.e. what it attaches to or lies on (codes: skin.py CODES)
 A muscle can be in the table without a mesh on the body; metadata.py records which have one.
 """
 import os
@@ -46,7 +47,7 @@ def rows():
                 continue
             r = dict(zip(head, line.rstrip("\n").split("\t")))
             out.append(dict(id=r["id"], name=r["display_name"], common=r["common_name"], group=r["group"],
-                            layer=r["layer"], kind=r["kind"], paired=r["paired"] == "True", region=r.get("region") or None))
+                            layer=r["layer"], kind=r["kind"], paired=r["paired"] == "True", region=r.get("region") or None, bones=r["bones"]))
     return out
 
 

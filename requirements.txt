@@ -1,0 +1,7 @@
+# Python packages for the numeric stages of pipeline/ (see build.sh). Python 3.11 or newer.
+numpy
+scipy
+trimesh
+fast_simplification
+embreex
+pillow

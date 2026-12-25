@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Fitnit Anatomy: a rigged, animated 3D muscle model built from an AI-generated surface, with muscle/exercise data and a three.js viewer for web and React Native.",
+  "description": "Fitnit Anatomy: a rigged, animated 3D muscle model built on BodyParts3D, with muscle/exercise data and a three.js viewer for web and React Native.",
   "scripts": {
     "build": "./build.sh",
     "build:data": "python3 pipeline/metadata.py && node scripts/assemble.mjs",
     "test": "node --test tests/*.test.mjs",
+    "render": "blender -b -P pipeline/render.py --",
     "check:browser": "node scripts/browser_check.mjs",
     "demo": "vite",
     "demo:build": "vite build",

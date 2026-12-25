@@ -15,13 +15,15 @@ from mathutils import Vector as V
 
 import common as C
 import animate as A
+from body_scene import Body
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-pos = [a for i, a in enumerate(argv) if not a.startswith("--") and not (i and argv[i - 1] in ("--lod", "--res"))]
+pos = [a for i, a in enumerate(argv) if not a.startswith("--") and not (i and argv[i - 1] in ("--lod", "--res", "--part"))]
 flt = pos[0] if pos else ""
 lod = argv[argv.index("--lod") + 1] if "--lod" in argv else "mobile"
 RES = int(argv[argv.index("--res") + 1]) if "--res" in argv else 520
-OUT = C.p("rom")
+part, parts = (int(x) for x in argv[argv.index("--part") + 1].split("/")) if "--part" in argv else (0, 1)     # run N at once
+OUT = C.p("rom" if parts == 1 else f"rom/{part}")
 os.makedirs(OUT, exist_ok=True)
 PI = math.pi
 
@@ -85,13 +87,13 @@ POSES = {
     "neck_rot": ({"fk": {"Neck": (0, 0, 0.6), "Head": (0, 0, 0.5)}}, [("front", 0, 0, 1.5, 0.6), ("back", 0, 0, 1.5, 0.6)]),
 }
 
-for o in bpy.data.objects:
-    if o.type == "MESH":
-        o.hide_render = o.get("fitnit_lod") != lod
+body = Body(lod)
+A.pose_armature(rig, arm, rig.solve({}))
+bpy.context.view_layer.update()
+body.neutral(arm)
 scene.render.engine = "BLENDER_WORKBENCH"
 sh = scene.display.shading
-sh.light, sh.color_type, sh.show_cavity, sh.cavity_type = "STUDIO", "SINGLE", True, "BOTH"
-sh.single_color = (0.62, 0.36, 0.33)
+sh.light, sh.color_type, sh.show_cavity, sh.cavity_type = "STUDIO", "VERTEX", True, "BOTH"
 sh.cavity_valley_factor = sh.curvature_valley_factor = 1.5
 scene.display.render_aa = "5"
 w = bpy.data.worlds.new("w")
@@ -107,7 +109,9 @@ DIRS = {"front": (0, -1, 0), "back": (0, 1, 0), "left": (1, 0, 0), "right": (-1,
         "qb": (0.6, 0.8, 0.15), "qt": (0.5, -0.6, 0.6)}
 
 files = []
-for name, (spec, views) in POSES.items():
+for i, (name, (spec, views)) in enumerate(POSES.items()):
+    if i % parts != part:
+        continue
     if flt and flt not in name:
         continue
     if spec is None:
@@ -116,6 +120,7 @@ for name, (spec, views) in POSES.items():
         arm.data.pose_position = "POSE"
         A.pose_armature(rig, arm, rig.solve(spec))
     bpy.context.view_layer.update()
+    body.pose(arm)
     for view, cx, cy, cz, sc in views:
         d = V(DIRS[view]).normalized()
         cd.ortho_scale = sc

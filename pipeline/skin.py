@@ -1,395 +1,306 @@
-"""Stage 4: skin weights for the single fused surface.
+"""Weights, colours and LODs: turns the shaped muscles and the bones into skinned, per-muscle runtime meshes.
 
-    python3 pipeline/skin.py [--mesh build/body/body.npz] [--out weights_full.npz] [--png]
+    python3 pipeline/skin.py        needs numpy, scipy, trimesh, embreex, fast_simplification
 
-A surface body has no bones to measure distances to, so weights are computed from body *parts*: every vertex is scored by a normalised distance to each part,
+Reads fields.npz (left side), the source bones and landmarks.json. Writes build/body/body_<lod>.npz:
+    V N F     all pieces concatenated (F indexes into V)      piece     piece index per vertex
+    uv        fibre texture coordinates in tiles              rgb belly albedo x occlusion (linear); bulge weight
+    idx w     four rig bones per vertex and their weights     tendon
+    names / kinds / layers / groups / sides                   one entry per piece
+and build/body/lines.json: five points down the middle of every muscle with their weights. The viewer and the renders
+measure these lines in the current pose to tell how far each muscle has shortened.
 
-    d_part(v) = (distance of v from the part's axis) / (the part's own surface radius in that direction)
-
-which is ~1 on that part's skin and grows quickly away from it. The radius comes from the mesh itself: an
-angular profile r(t, theta) measured slice by slice along every limb segment, and r(z, theta) around the
-trunk. Where a limb is still fused to the trunk (armpit, groin) the limb's profile is frozen at the last
-slice where it was separate, so the chest wall, the lats and the pecs are judged against the arm's real
-thickness, not against whatever surface happens to be near the humerus, and they stay on the trunk.
-
-Parts -> groups (trunk, arm L/R, leg L/R) by a steep soft-min of d, then inside each group the weight is
-split along the chain by position, with a smooth band at every joint:
-    trunk  Hips | Spine | Spine1 | Spine2 | Neck | Head by height (neck/head only inside the neck column),
-           plus the Shoulder (clavicle/scapula) share over the shoulder girdle
-    arm    Shoulder share at the root, Arm (+ArmRoll twist chain), ForeArm (+ForeArmRoll chain), Hand
-    leg    UpLeg, Leg, Foot, ToeBase (the foot by height and depth, not by distance to the shin)
-Then Laplacian smoothing over the surface, four influences per vertex. Hands are rigid on Hand (the hand
-mesh will be replaced). Judge the result with pipeline/rom.py, not by these numbers.
+Skinning. A muscle rides the bones it lies on. For every vertex we measure the distance to the real bone geometry of
+each rig bone the muscle may follow (the `bones` column of data/src/muscle-ids.tsv) and weight by inverse distance.
+A muscle that sits mostly on one bone (its home) is carried by it rigidly and gives weight to another bone only next
+to its attachment there, so bellies keep their form and only the stretch by the joint deforms. Twist is spread over
+chains of roll bones, so neither the upper arm nor the forearm pinches when it rotates.
 """
+import json
 import os
 import sys
-import json
 import time
+from concurrent.futures import ProcessPoolExecutor
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import scipy.sparse as sp
+import trimesh
+import fast_simplification
+from scipy.spatial import cKDTree
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
+import muscles as M
 
-ARM_ROLLS, FORE_ROLLS = 4, 6            # must match rig.py / clips.py
+FALLOFF, SOFT, SMOOTH = 4.0, 0.006, 5
+HOME_SHARE, ATTACH, RAMP = 0.55, 0.008, 0.035
+SHEETS = {"iliotibial_tract", "tensor_fasciae_latae", "calcaneal_tendon", "linea_alba", "epicranial_aponeurosis"}
+WIDE = {"gluteus_maximus": 0.052}            # a longer ramp for a thick muscle that folds around a joint
+# triangles: superficial muscles, deep muscles, skeleton
+LODS = {"high": (420_000, 230_000, 130_000), "mobile": (150_000, 80_000, 45_000)}
+MIN_TRIS = 220
+TILE = (0.040, 0.120)                       # metres covered by one fibre texture tile, across x along
+smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
+lin = lambda c: np.array([(x / 12.92) if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c])
+BELLY, TENDON, BONE, CARTILAGE = lin((.66, .20, .17)), lin((.88, .82, .73)), lin((.88, .83, .72)), lin((.80, .84, .84))
+
+ARM_ROLLS, FORE_ROLLS = 4, 6
 CHAINS = {
-    "Arm": [("ArmRoll", 0.14)] + [(f"ArmRoll{k}", 0.14 + 0.72 * k / ARM_ROLLS) for k in range(1, ARM_ROLLS)] + [("Arm", 0.86)],
-    "ForeArm": [("ForeArm", 0.08)] + [(f"ForeArmRoll{k}", 0.08 + 0.82 * k / FORE_ROLLS) for k in range(1, FORE_ROLLS)] + [("ForeArmRoll", 0.90)],
-}
-SIDE_BONES = ["Shoulder", "Arm", "ArmRoll", "ArmRoll1", "ArmRoll2", "ArmRoll3", "ForeArm", "ForeArmRoll1", "ForeArmRoll2",
-              "ForeArmRoll3", "ForeArmRoll4", "ForeArmRoll5", "ForeArmRoll", "Hand", "Fingers1", "Fingers2", "Fingers3",
-              "Thumb1", "Thumb2", "Thumb3", "UpLeg", "Leg", "Foot", "ToeBase"]
-BONES = ["Hips", "Spine", "Spine1", "Spine2", "Neck", "Head"] + [s + b for s in ("Left", "Right") for b in SIDE_BONES]
-
-K_GROUP = 9.0           # steepness of the part soft-min
-SMOOTH_ITERS = 24       # Laplacian passes on the full-resolution surface (~2.5 mm edges)
-GROUP_SMOOTH_ITERS = 80 # extra passes on the limb/trunk membership only
-SHOULDER_ROOT = 0.25    # share of the arm's root (under the acromion) that rides the shoulder girdle
-NB = 32                 # angular bins of the radius profiles
+    "Arm": [("ArmRoll", .14)] + [(f"ArmRoll{k}", .14 + .72 * k / ARM_ROLLS) for k in range(1, ARM_ROLLS)] + [("Arm", .86)],
+    "ForeArm": [("ForeArm", .08)] + [(f"ForeArmRoll{k}", .08 + .82 * k / FORE_ROLLS) for k in range(1, FORE_ROLLS)] + [("ForeArmRoll", .90)]}
+SIDED = ["Shoulder", "Arm", "ArmRoll"] + [f"ArmRoll{k}" for k in range(1, ARM_ROLLS)] + ["ForeArm"] + [f"ForeArmRoll{k}" for k in range(1, FORE_ROLLS)] + \
+        ["ForeArmRoll", "Hand", "Fingers1", "Fingers2", "Fingers3", "Thumb1", "Thumb2", "Thumb3", "UpLeg", "Leg", "Foot", "ToeBase"]
+RIG = ["Hips", "Spine", "Spine1", "Spine2", "Neck", "Head"] + [s + b for s in ("Left", "Right") for b in SIDED]
+IX = {b: i for i, b in enumerate(RIG)}
+MIRROR = np.array([IX[b.replace("Left", "Right") if b.startswith("Left") else b.replace("Right", "Left")] for b in RIG])
+CODES = {"H": ["Hips"], "S0": ["Spine"], "S1": ["Spine1"], "S2": ["Spine2"], "N": ["Neck"], "HD": ["Head"], "SH": ["{S}Shoulder"], "A": ["{S}Arm"],
+         "F": ["{S}ForeArm"], "R": ["{S}ForeArm"], "HA": ["{S}" + b for b in ("Hand", "Fingers1", "Fingers2", "Fingers3", "Thumb1", "Thumb2", "Thumb3")],
+         "UL": ["{S}UpLeg"], "L": ["{S}Leg"], "FT": ["{S}Foot"], "T": ["{S}ToeBase"]}
 
 
-def smoothstep(e0, e1, x):
-    u = np.clip((x - e0) / (e1 - e0), 0, 1)
-    return u * u * (3 - 2 * u)
+def expand(codes, paired):
+    out = []
+    for c in codes.split():
+        for b in CODES[c]:
+            for s in (["Left"] if paired else ["Left", "Right"]) if "{S}" in b else [""]:
+                n = b.replace("{S}", s)
+                if n not in out:
+                    out.append(n)
+    return out
 
 
 def chain_split(t, nodes):
-    pos = np.array([p for _, p in nodes])
-    out = np.zeros((len(t), len(nodes)))
-    tc = np.clip(t, pos[0], pos[-1])
+    """Piecewise-linear weights along a limb for (bone, position) nodes; rows sum to 1."""
+    pos = np.array([p for _, p in nodes]); out = np.zeros((len(t), len(nodes))); tc = np.clip(t, pos[0], pos[-1])
     for k in range(len(nodes) - 1):
-        seg = (tc >= pos[k]) & (tc <= pos[k + 1])
-        u = (tc[seg] - pos[k]) / (pos[k + 1] - pos[k])
+        seg = (tc >= pos[k]) & (tc <= pos[k + 1]); u = (tc[seg] - pos[k]) / (pos[k + 1] - pos[k])
         out[seg, k], out[seg, k + 1] = 1 - u, u
     return out
 
 
-def band_split(x, cuts, widths):
-    """Partition of unity over len(cuts)+1 consecutive bins of a scalar x, smooth over +-width at each cut."""
-    n = len(x)
-    out = np.zeros((n, len(cuts) + 1))
-    # rebuild cleanly: bin k = s_{k} - s_{k+1} where s_k = smoothstep at cut k-1 (s_0 = 1, s_last+1 = 0)
-    S = [np.ones(n)] + [smoothstep(c - w, c + w, x) for c, w in zip(cuts, widths)] + [np.zeros(n)]
-    for k in range(len(cuts) + 1):
-        out[:, k] = np.clip(S[k] - S[k + 1], 0, 1)
+def adjacency(f, n):
+    e = np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+    A = sp.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)).tocsr()
+    A = ((A + A.T) > 0).astype(float)
+    return sp.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+
+
+def along(co, L, side, kind):
+    a, b = (L["shoulder"], L["elbow"]) if kind == "Arm" else (L["elbow"], L["wrist"])
+    if side == "Right":
+        a, b = a * [-1, 1, 1], b * [-1, 1, 1]
+    return ((co - a) @ (b - a)) / ((b - a) @ (b - a))
+
+
+def spread(W, co, L):
+    """Hand each limb bone's weight out over its chain of twist bones."""
+    for side in ("Left", "Right"):
+        for kind, chain in CHAINS.items():
+            tot = W[:, IX[side + kind]].copy()
+            if not tot.any():
+                continue
+            s = chain_split(along(co, L, side, kind), chain)
+            for k, (b, _) in enumerate(chain):
+                W[:, IX[side + b]] = tot * s[:, k]
+    return W
+
+
+def top4(W):
+    o = np.argsort(-W, axis=1)[:, :4]; w = np.take_along_axis(W, o, 1); w[w < .01] = 0
+    return o.astype(np.uint8), (w / w.sum(1, keepdims=True)).astype(np.float32)
+
+
+def weights(v, f, base, allowed, L):
+    n = len(v); D = np.stack([CTX["trees"][b].query(v)[0] for b in allowed], 1) + SOFT
+    F = (D.min(1, keepdims=True) / D) ** FALLOFF; F /= F.sum(1, keepdims=True)
+    share = F.mean(0); home = int(share.argmax()); sheet = base in SHEETS
+    if len(allowed) > 1 and share[home] >= HOME_SHARE and not sheet:
+        A = 1 - smooth(0, 1, (D - SOFT - ATTACH) / WIDE.get(base, RAMP)); A[:, home] = 0
+        t = A.sum(1, keepdims=True); A = np.where(t > 1, A / np.maximum(t, 1e-9), A); A[:, home] = 1 - A.sum(1); F = A
+    W = np.zeros((n, len(RIG)))
+    for j, b in enumerate(allowed):
+        W[:, IX[b]] = F[:, j]
+    W = spread(W, v, L); P = adjacency(f, n)
+    # a set number of millimetres, whatever the mesh density: iterations ~ (reach / edge length)^2
+    edge = np.median(np.linalg.norm(v[f[:, 0]] - v[f[:, 1]], axis=1)); it = int(np.clip(((.030 if sheet or base in WIDE else .009) / edge) ** 2, 4, 220))
+    for _ in range(it):
+        W = .5 * W + .5 * (P @ W)
+    return W
+
+
+CTX = {}
+
+
+def init():
+    A = np.load(C.SOURCE); rng = np.random.default_rng(0); pts = {}
+    for k in A.files:
+        if k.startswith("b/") and k.endswith("#v"):
+            rb = k[:-2].split("/")[2]; m = trimesh.Trimesh(A[k].astype(float), A[k[:-2] + "#f"].astype(np.int64), process=False)
+            p = trimesh.sample.sample_surface(m, max(200, int(m.area / 1.6e-6)), seed=int(rng.integers(1 << 30)))[0]
+            pts.setdefault(rb, []).append(np.vstack([p, m.vertices]))
+    CTX["trees"] = {b: cKDTree(np.vstack(p)) for b, p in pts.items()}
+
+
+def transfer(v, n, V, N, *attrs):
+    """Attributes of a dense surface at nearby points: local linear fit over 8 neighbours that face the same way."""
+    d, i = cKDTree(np.c_[V, N * .004]).query(np.c_[v, n * .004], k=min(8, len(V)))
+    w = 1 / (d ** 2 + (.0007) ** 2); w /= w.sum(1, keepdims=True); X = V[i] - v[:, None]
+    A = np.concatenate([np.ones(X.shape[:2] + (1,)), X], 2); Aw = A * w[..., None]
+    H = np.einsum("nki,nkj->nij", Aw, A) + np.diag([0, 1e-7, 1e-7, 1e-7]); S = np.linalg.solve(H, np.eye(4)[None].repeat(len(v), 0))[:, 0]
+    c = np.einsum("ni,nki->nk", S, Aw); out = []
+    for a in attrs:
+        q = a[i]; val = np.einsum("nk,nkc->nc", c, q)
+        out.append(np.clip(val, q.min(1), q.max(1)))
     return out
 
 
-class Segment:
-    """A limb segment a->b with an angular radius profile measured from the surface points near it."""
-
-    def __init__(self, a, b, pts, cap, freeze_below=None, step=0.006):
-        self.a, self.b = np.asarray(a, float), np.asarray(b, float)
-        ab = self.b - self.a
-        self.len = float(np.linalg.norm(ab))
-        self.u = ab / self.len
-        ref = np.array([0.0, 1.0, 0.0]) if abs(self.u[1]) < 0.9 else np.array([1.0, 0, 0])
-        self.e1 = np.cross(self.u, ref)
-        self.e1 /= np.linalg.norm(self.e1)
-        self.e2 = np.cross(self.u, self.e1)
-        t, rho, th = self.coords(pts)
-        self.step = step
-        self.nt = int(np.ceil(self.len / step)) + 1
-        ok = (t >= 0) & (t <= self.len) & (rho < cap)
-        ti = np.clip(np.round(t[ok] / step).astype(int), 0, self.nt - 1)
-        bi = (th[ok] / (2 * np.pi) * NB).astype(int) % NB
-        flat = np.full(self.nt * NB, -1.0)
-        np.maximum.at(flat, ti * NB + bi, rho[ok])
-        prof = flat.reshape(self.nt, NB)
-        prof[prof <= 0] = np.nan
-        # fill gaps: around the circle, then along the segment
-        for i in range(self.nt):
-            row = prof[i]
-            if np.isfinite(row).sum() >= 3:
-                idx = np.nonzero(np.isfinite(row))[0]
-                prof[i] = np.interp(np.arange(NB), idx, row[idx], period=NB)
-        good = np.nonzero(np.isfinite(prof).all(1))[0]
-        for j in range(NB):
-            prof[:, j] = np.interp(np.arange(self.nt), good, prof[good, j])
-        if freeze_below is not None:     # limb root still fused to the trunk: keep the first separate slice
-            f = int(np.clip(round(freeze_below / step), 0, self.nt - 1))
-            prof[:f] = prof[f]
-        # light smoothing along t
-        k = np.ones(3) / 3
-        prof = np.stack([np.convolve(np.pad(prof[:, j], 1, mode="edge"), k, "valid") for j in range(NB)], 1)
-        self.prof = prof
-
-    def coords(self, p):
-        r = p - self.a
-        t = r @ self.u
-        x, y = r @ self.e1, r @ self.e2
-        return t, np.hypot(x, y), np.arctan2(y, x) % (2 * np.pi)
-
-    def ndist(self, p):
-        t, rho, th = self.coords(p)
-        ti = np.clip(np.round(t / self.step).astype(int), 0, self.nt - 1)
-        f = th / (2 * np.pi) * NB - 0.5
-        j0 = np.floor(f).astype(int) % NB
-        w = f - np.floor(f)
-        r = (1 - w) * self.prof[ti, j0] + w * self.prof[ti, (j0 + 1) % NB]
-        out = np.clip(-t, 0, None) + np.clip(t - self.len, 0, None)
-        return np.sqrt((rho / r) ** 2 + (out / r) ** 2), t
+def normals(v, f):
+    fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); n = np.zeros_like(v)
+    for k in range(3):
+        for c in range(3):
+            n[:, c] += np.bincount(f[:, k], fn[:, c], len(v))
+    l = np.linalg.norm(n, axis=1, keepdims=True)
+    return np.where(l > 1e-14, n / np.maximum(l, 1e-14), [[0., 0., 1.]])
 
 
-class Trunk:
-    """Angular radius profile r(z, theta) of the trunk between the crotch and the armpits, around a per-slice
-    centre. Above the armpits (where the arms join) the slice at the armpit is held; below the crotch the
-    distance grows with the drop."""
-
-    def __init__(self, V, z0, z1, step=0.006):
-        self.z0, self.step = z0, step
-        zs = np.arange(z0, z1 + step, step)
-        cen, prof = [], []
-        self.top_ok = z0
-        for zz in zs:
-            s = V[np.abs(V[:, 2] - zz) < step / 2]
-            xs = np.sort(s[:, 0])
-            g = np.diff(xs)
-            i0 = np.searchsorted(xs, 0.0)
-            lo, hi = i0 - 1, i0
-            while lo > 0 and g[lo - 1] < 0.012:
-                lo -= 1
-            while hi < len(xs) - 1 and g[hi] < 0.012:
-                hi += 1
-            run = s[(s[:, 0] >= xs[max(lo, 0)]) & (s[:, 0] <= xs[min(hi, len(xs) - 1)])]
-            separated = lo > 0 and hi < len(xs) - 1     # something (an arm) lies beyond a gap on both sides
-            c = np.array([0.0, 0.5 * (run[:, 1].min() + run[:, 1].max())])
-            rel = run[:, :2] - c
-            rho = np.hypot(rel[:, 0], rel[:, 1])
-            th = np.arctan2(rel[:, 1], rel[:, 0]) % (2 * np.pi)
-            flat = np.full(NB, -1.0)
-            np.maximum.at(flat, (th / (2 * np.pi) * NB).astype(int) % NB, rho)
-            flat[flat <= 0] = np.nan
-            idx = np.nonzero(np.isfinite(flat))[0]
-            flat = np.interp(np.arange(NB), idx, flat[idx], period=NB)
-            cen.append(c)
-            prof.append(flat)
-            if separated:
-                self.top_ok = zz
-        self.zs = zs
-        self.cen = np.array(cen)
-        self.prof = np.array(prof)
-        top = int(np.searchsorted(zs, self.top_ok))
-        self.prof[top:] = self.prof[top]
-        self.cen[top:] = self.cen[top]
-        self.z1 = zs[-1]
-
-    def ndist(self, p):
-        z = p[:, 2]
-        zi = np.clip(np.round((z - self.z0) / self.step).astype(int), 0, len(self.zs) - 1)
-        c = self.cen[zi]
-        rel = p[:, :2] - c
-        rho = np.hypot(rel[:, 0], rel[:, 1])
-        th = np.arctan2(rel[:, 1], rel[:, 0]) % (2 * np.pi)
-        f = th / (2 * np.pi) * NB - 0.5
-        j0 = np.floor(f).astype(int) % NB
-        w = f - np.floor(f)
-        r = (1 - w) * self.prof[zi, j0] + w * self.prof[zi, (j0 + 1) % NB]
-        below = np.clip(self.z0 - z, 0, None)
-        return np.sqrt((rho / r) ** 2 + (below / 0.04) ** 2)
+def simplify(v, f, want):
+    if want >= len(f):
+        return v, f
+    a, b = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=1 - want / len(f), agg=4)
+    a, b = a.astype(float), b.astype(np.int64)
+    b = b[(b[:, 0] != b[:, 1]) & (b[:, 1] != b[:, 2]) & (b[:, 2] != b[:, 0])]; u, g = np.unique(b, return_inverse=True)
+    return a[u], g.reshape(-1, 3)
 
 
-def laplacian(F, n):
-    e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
-    A = sp.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)).tocsr()
-    A = ((A + A.T) > 0).astype(np.float32)
-    deg = np.asarray(A.sum(1)).ravel()
-    return sp.diags(1.0 / np.maximum(deg, 1)) @ A
+def muscle_job(job):
+    name, v, f, a, info, r, wants = job
+    L = {k: np.array(x) for k, x in json.load(open(C.p("landmarks.json"))).items()}
+    v = v.astype(float); f = f.astype(np.int64); n = normals(v, f); W = weights(v, f, r["id"], expand(r["bones"], r["paired"]), L)
+    length = float(info[0]); u = a[:, 0]; line = []
+    for c in np.linspace(.04, .96, 5):                       # centre line
+        g = np.exp(-((u - c) / .05) ** 2); g /= g.sum(); o, w = top4((g[:, None] * W).sum(0)[None])
+        line.append(dict(p=(g[:, None] * v).sum(0).round(4).tolist(), b=o[0].tolist(), w=w[0].round(3).tolist()))
+    lods = []
+    for want in wants:
+        q, g = simplify(v, f, want); qn = normals(q, g)
+        at, w = transfer(q, qn, v, n, a.astype(float), W); idx, w = top4(np.maximum(w, 0))
+        # a flat border or a crease in the fibre field shows as stretched texture: calm V there
+        uv = np.stack([at[:, 1] / TILE[0], at[:, 0] * length / TILE[1]], 1)
+        lods.append(dict(v=q, n=qn, f=g, uv=uv, tendon=at[:, 2], belly=at[:, 3], idx=idx, w=w))
+    return name, lods, line, length, float(info[1])
 
 
-def load_landmarks():
-    with open(C.p("landmarks.json")) as f:
-        L = json.load(f)
-    return {k: (np.array(v) if isinstance(v, list) else v) for k, v in L.items()}
+def budget(tris, total):
+    ratio = total / sum(tris)
+    for _ in range(6):
+        fixed = sum(min(t, MIN_TRIS) for t in tris if t * ratio < MIN_TRIS); free = sum(t for t in tris if t * ratio >= MIN_TRIS)
+        ratio = (total - fixed) / max(free, 1)
+    return [int(min(t, max(t * ratio, MIN_TRIS))) for t in tris]
 
 
-def mir(p):
-    return np.array([-p[0], p[1], p[2]])
+def occlusion(V, N, scene_v, scene_f, reach, rays=40, seed=1):
+    mesh = trimesh.Trimesh(scene_v, scene_f, process=False); rng = np.random.default_rng(seed); occ = np.zeros(len(V))
+    for i in range(rays):                                    # cosine-weighted directions, stratified in elevation
+        r = np.sqrt((i + rng.random(len(V))) / rays); ph = 2 * np.pi * rng.random(len(V))
+        t = np.where(np.abs(N[:, :1]) < .9, [[1., 0, 0]], [[0, 1., 0]]); t = np.cross(N, t); t /= np.linalg.norm(t, axis=1, keepdims=True); b = np.cross(N, t)
+        d = t * (r * np.cos(ph))[:, None] + b * (r * np.sin(ph))[:, None] + N * np.sqrt(1 - r ** 2)[:, None]
+        o = V + N * .0006; loc, ri, _ = mesh.ray.intersects_location(o, d, multiple_hits=False)
+        h = np.linalg.norm(loc - o[ri], axis=1); occ[ri] += 1 - smooth(.35 * reach, reach, h)
+    return 1 - occ / rays
 
 
-def compute(V, F, L, ref=None, verbose=True):
-    """Weights for mesh (V, F). The radius profiles are measured on `ref` (default: V itself)."""
-    t0 = time.time()
-    R = V if ref is None else ref
-    n = len(V)
-    nb = len(BONES)
-    W = np.zeros((n, nb), np.float32)
-    col = {b: i for i, b in enumerate(BONES)}
-
-    # ---------------------------------------------------------- part distances
-    trunk = Trunk(R, L["crotch_z"], L["c7t1"][2])
-    d_torso = trunk.ndist(V)
-    # neck + head column
-    neck = Segment(L["c7t1"] - np.array([0, 0, 0.03]), L["head_top"], R, cap=0.13, step=0.006)
-    d_neck, t_neck = neck.ndist(V)
-    d_trunk = np.minimum(d_torso, d_neck)
-
-    groups = {"trunk": d_trunk}
-    segs = {}
-    for S, f in (("Left", lambda p: p), ("Right", mir)):
-        sideR = R[(R[:, 0] > 0.0) if S == "Left" else (R[:, 0] < 0.0)]
-        gh, el, wr, tip = f(L["shoulder"]), f(L["elbow"]), f(L["wrist"]), f(L["tip_row"])
-        # the arm separates from the trunk ~ at the armpit: freeze the upper-arm profile until then
-        up = Segment(gh, el, sideR, cap=0.085, freeze_below=0.09)
-        fo = Segment(el, wr, sideR, cap=0.075)
-        ha = Segment(wr, tip + (tip - wr) * 0.05, sideR, cap=0.09)
-        d_up, t_up = up.ndist(V)
-        d_fo, t_fo = fo.ndist(V)
-        d_ha, t_ha = ha.ndist(V)
-        groups["arm" + S] = np.minimum(np.minimum(d_up, d_fo), d_ha)
-        hip, kn, an = f(L["hip"]), f(L["knee"]), f(L["ankle"])
-        th_ = Segment(hip, kn, sideR, cap=0.13, freeze_below=(L["hip"][2] - L["crotch_z"]) + 0.03)
-        sh_ = Segment(kn, an, sideR, cap=0.10)
-        heel, toe, toetip = f(L["heel"]), f(L["toe"]), f(L["toe_tip"])
-        foot_a = np.array([an[0], heel[1] - 0.01, 0.035])
-        ft = Segment(foot_a, toetip + np.array([0, -0.01, 0.0]), sideR, cap=0.09)
-        d_th, t_th = th_.ndist(V)
-        d_sh, t_sh = sh_.ndist(V)
-        d_ft, t_ft = ft.ndist(V)
-        groups["leg" + S] = np.minimum(np.minimum(d_th, d_sh), d_ft)
-        segs[S] = dict(up=(up, t_up), fo=(fo, t_fo), ha=(ha, t_ha), th=(th_, t_th), sh=(sh_, t_sh))
-
-    names = list(groups)
-    D = np.stack([groups[k] for k in names], 1)
-    D = np.maximum(D, 1e-4)
-    G = (D.min(1, keepdims=True) / D) ** K_GROUP
-    G /= G.sum(1, keepdims=True)
-    gi = {k: i for i, k in enumerate(names)}
-    # the limb/trunk boundary itself is smoothed over a few centimetres of surface first: a sharp membership
-    # step leaves torn-looking creases in the armpit and groin when the limb swings
-    P = laplacian(F, n)
-    for _ in range(GROUP_SMOOTH_ITERS):
-        G = 0.5 * G + 0.5 * (P @ G)
-    if verbose:
-        print(f"[skin] part distances {time.time() - t0:.1f}s; group shares:",
-              {k: round(float((G.argmax(1) == i).mean()), 3) for k, i in gi.items()})
-
-    # ---------------------------------------------------------- trunk chain
-    z = V[:, 2]
-    gtr = G[:, gi["trunk"]]
-    cuts = [L["l5s1"][2], L["l3l4"][2], L["t12l1"][2], L["c7t1"][2], L["c2c3"][2]]
-    widths = [0.035, 0.035, 0.04, 0.035, 0.025]
-    B = band_split(z, cuts, widths)          # Hips, Spine, Spine1, Spine2, Neck, Head
-    # neck and head only inside the neck column; outside it the shoulders/trapezius stay on Spine2
-    rho_neck = np.hypot(V[:, 0], V[:, 1] - np.interp(z, [L["c7t1"][2], L["c2c3"][2]], [L["c7t1"][1], L["c2c3"][1]]))
-    inside = 1 - smoothstep(0.065, 0.11, rho_neck)
-    # head vs neck: a plane through C2/C3 tilted down toward the front, so the jaw and chin ride the head
-    # while the throat stays on the neck
-    zp = (z - L["c2c3"][2]) + 0.45 * (L["c2c3"][1] - V[:, 1])
-    head = smoothstep(-0.02, 0.02, zp)
-    nh = B[:, 4] + B[:, 5]
-    B[:, 5] = nh * head
-    B[:, 4] = nh * (1 - head)
-    inside = np.maximum(inside, head * (z > L["c7t1"][2]))
-    for k in (4, 5):
-        moved = B[:, k] * (1 - inside)
-        B[:, k] -= moved
-        B[:, 3] += moved
-    # shoulder girdle (clavicle + scapula): lateral upper trunk, front above the upper chest, back over the scapula
-    cy = np.interp(z, trunk.zs, trunk.cen[:, 1])
-    front = V[:, 1] < cy
-    lat = smoothstep(0.055, 0.13, np.abs(V[:, 0]))
-    zf = smoothstep(L["sc"][2] - 0.07, L["sc"][2] - 0.01, z)
-    zb = smoothstep(L["t12l1"][2] + 0.06, L["t12l1"][2] + 0.16, z)
-    gird = lat * np.where(front, zf, zb) * (1 - smoothstep(L["c2c3"][2] - 0.04, L["c2c3"][2], z))
-    gird *= 0.85 * (1 - inside * smoothstep(L["c7t1"][2], L["c7t1"][2] + 0.04, z))
-    trunk_names = ["Hips", "Spine", "Spine1", "Spine2", "Neck", "Head"]
-    for k, b in enumerate(trunk_names):
-        W[:, col[b]] += gtr * B[:, k] * (1 - gird)
-    for S in ("Left", "Right"):
-        sgn = 1 if S == "Left" else -1
-        W[:, col[S + "Shoulder"]] += gtr * gird * (sgn * V[:, 0] > 0)
-
-    # ---------------------------------------------------------- limbs
-    for S, f in (("Left", lambda p: p), ("Right", mir)):
-        g = G[:, gi["arm" + S]]
-        up, t_up = segs[S]["up"]
-        fo, t_fo = segs[S]["fo"]
-        ha, t_ha = segs[S]["ha"]
-        # position along the arm: 0 at the shoulder joint, 1 at the elbow, 2 at the wrist, 3 at the finger tips
-        s = np.where(t_up < up.len, t_up / up.len, np.where(t_fo < fo.len, 1 + t_fo / fo.len, 2 + t_ha / ha.len))
-        s = np.clip(s, -0.5, 3)
-        # joints: elbow band +-0.035 m, wrist +-0.02 m
-        Bt = band_split(s, [1.0, 2.0], [0.035 / up.len, 0.022 / fo.len])
-        root = (1 - smoothstep(-0.10, 0.20, s)) * SHOULDER_ROOT   # girdle share under the deltoid's origin
-        arm_w = g * Bt[:, 0] * (1 - root)
-        W[:, col[S + "Shoulder"]] += g * Bt[:, 0] * root
-        split = chain_split(np.clip(t_up / up.len, 0, 1), CHAINS["Arm"])
-        for k, (b, _) in enumerate(CHAINS["Arm"]):
-            W[:, col[S + b]] += arm_w * split[:, k]
-        split = chain_split(np.clip(t_fo / fo.len, 0, 1), CHAINS["ForeArm"])
-        for k, (b, _) in enumerate(CHAINS["ForeArm"]):
-            W[:, col[S + b]] += g * Bt[:, 1] * split[:, k]
-        W[:, col[S + "Hand"]] += g * Bt[:, 2]
-
-        g = G[:, gi["leg" + S]]
-        th_, t_th = segs[S]["th"]
-        sh_, t_sh = segs[S]["sh"]
-        an = f(L["ankle"])
-        sl = np.where(t_th < th_.len, t_th / th_.len, 1 + t_sh / sh_.len)
-        Bl = band_split(sl, [1.0], [0.045 / th_.len])        # UpLeg | Leg (knee band +-4.5 cm)
-        # foot: by height above the floor (ankle band) and depth (toe joint band)
-        footness = 1 - smoothstep(an[2] - 0.03, an[2] + 0.03, z)
-        toe_y = L["toe"][1]
-        toeness = 1 - smoothstep(toe_y - 0.012, toe_y + 0.018, V[:, 1])
-        W[:, col[S + "UpLeg"]] += g * Bl[:, 0] * (1 - footness)
-        W[:, col[S + "Leg"]] += g * Bl[:, 1] * (1 - footness)
-        W[:, col[S + "Foot"]] += g * footness * (1 - toeness)
-        W[:, col[S + "ToeBase"]] += g * footness * toeness
-
-    W /= np.maximum(W.sum(1, keepdims=True), 1e-9)
-    # ---------------------------------------------------------- smoothing + 4 influences
-    for _ in range(SMOOTH_ITERS):
-        W = 0.5 * W + 0.5 * (P @ W)
-    order = np.argsort(-W, axis=1)[:, :4]
-    w4 = np.take_along_axis(W, order, 1)
-    w4[w4 < 0.01] = 0
-    w4 /= w4.sum(1, keepdims=True)
-    if verbose:
-        dom = np.bincount(order[:, 0], minlength=nb)
-        print(f"[skin] done in {time.time() - t0:.1f}s; vertices per dominant bone:",
-              {BONES[i]: int(c) for i, c in enumerate(dom) if c})
-        print(f"[skin] {100 * (w4[:, 0] < 0.95).mean():.0f}% of vertices blend two or more bones")
-    return order.astype(np.int16), w4.astype(np.float32), G, names
+def jitter(base):
+    import hashlib
+    h = int(hashlib.md5(base.encode()).hexdigest()[:8], 16); p, q = (h & 0xffff) / 65535 - .5, ((h >> 16) & 0xffff) / 65535 - .5
+    return np.array([1 + .16 * p, (1 + .16 * p) * (1 - .10 * q), (1 + .16 * p) * (1 - .14 * q)])
 
 
-def palette(nb):
-    rng = np.random.default_rng(3)
-    return rng.integers(60, 255, size=(nb, 3))
+def skeleton(want, L):
+    A = np.load(C.SOURCE); keys = [k[:-2] for k in A.files if k.startswith("b/") and k.endswith("#v")]
+    raw = [(k, A[k + "#v"].astype(float), A[k + "#f"].astype(np.int64)) for k in keys]
+    size = [len(f) for _, _, f in raw]; area = [trimesh.Trimesh(v, f, process=False).area for _, v, f in raw]
+    share = np.sqrt(np.array(area)) * np.sqrt(np.array(size)); wants = np.maximum(60, share / share.sum() * want)
+    pieces = []
+    for (k, v, f), w in zip(raw, wants):
+        _, node, rb = k.split("/"); q, g = simplify(v, f, int(w)); W = np.zeros((len(q), len(RIG))); W[:, IX[rb]] = 1
+        if rb.endswith("ForeArm"):
+            side = rb[:-7]; t = along(q, L, side, "ForeArm") * (.3 if "Ulna" in node else 1)      # the ulna is the axis of pronation
+            W[:] = 0
+            for j, (b, _) in enumerate(CHAINS["ForeArm"]):
+                W[:, IX[side + b]] = chain_split(t, CHAINS["ForeArm"])[:, j]
+        soft = any(s in node.lower() for s in ("cartilage", "disc", "symphysis", "ears"))
+        col = lin((.93, .92, .90)) if node.startswith("Sclera") else lin((.10, .07, .06)) if node.startswith("Cornea") else lin((.72, .50, .43)) if "ears" in node else CARTILAGE if soft else BONE
+        idx, ww = top4(W); pieces.append(dict(v=q, n=normals(q, g), f=g, idx=idx, w=ww, rgb=np.repeat(col[None], len(q), 0)))
+    return pieces
+
+
+def join(ps, keys):
+    out, n, F = {k: np.concatenate([p[k] for p in ps]) for k in keys}, 0, []
+    for p in ps:
+        F.append(p["f"] + n); n += len(p["v"])
+    out["f"] = np.vstack(F); return out
+
+
+def flip(p):
+    q = dict(p, v=p["v"] * [-1, 1, 1], n=p["n"] * [-1, 1, 1], f=p["f"][:, ::-1], idx=MIRROR[p["idx"]].astype(np.uint8))
+    return q
 
 
 def main():
-    argv = sys.argv[1:]
-    mesh = argv[argv.index("--mesh") + 1] if "--mesh" in argv else C.p("body.npz")
-    out = argv[argv.index("--out") + 1] if "--out" in argv else C.p("weights_full.npz")
-    d = np.load(mesh)
-    V, F = d["V"], d["F"]
-    L = load_landmarks()
-    ref = np.load(C.p("body.npz"))["V"]
-    idx, w, G, names = compute(V, F, L, ref=ref)
-    np.savez_compressed(out, idx=idx, w=w, bones=np.array(BONES))
-    print("[skin] wrote", out)
-    # LODs get the full-resolution weights of their nearest full-resolution vertex
-    from scipy.spatial import cKDTree
-    tree = cKDTree(V)
-    for lod in ("high", "mobile"):
-        f = C.p(f"lod_{lod}.npz")
-        if os.path.exists(f):
-            lv = np.load(f)["V"]
-            _, nn = tree.query(lv, workers=-1)
-            np.savez_compressed(C.p(f"weights_{lod}.npz"), idx=idx[nn], w=w[nn], bones=np.array(BONES))
-            print(f"[skin] transferred to {lod} ({len(lv)} verts)")
-    if "--png" in argv:
-        from preview import render, sheet
-        pal = palette(len(BONES))
-        colors = (pal[idx] * w[..., None]).sum(1)
-        gpal = np.array([[200, 200, 200], [230, 80, 70], [70, 120, 230], [90, 200, 90], [220, 200, 60]])
-        gcol = G @ gpal[: G.shape[1]]
-        ims = [render(V, F, v, res=650, colors=colors) for v in ("front", "back", "left")]
-        ims += [render(V, F, v, res=650, colors=gcol) for v in ("front", "back", "left")]
-        ims += [render(V, F, v, res=650, colors=gcol, center=np.array([0.2, 0.03, 1.3]), scale=0.45) for v in ("front", "back", "q")]
-        sheet(ims, 3, C.p("weights.png"))
+    t0 = time.time(); T = M.table(); F = np.load(C.p("fields.npz")); L = {k: np.array(x) for k, x in json.load(open(C.p("landmarks.json"))).items()}
+    names = [k[2:-2] for k in F.files if k.endswith("#v")]; base = {n: n[:-5] if n.endswith("_left") else n for n in names}
+    wants = {n: [] for n in names}
+    for lod, (sup, deep, _) in LODS.items():
+        for layer, total in (("superficial", sup), ("deep", deep)):
+            g = [n for n in names if T[base[n]]["layer"] == layer]; mult = [2 if T[base[n]]["paired"] else 1 for n in g]
+            tr = [len(F[f"m/{n}#f"]) for n in g]; each = budget(tr, total / (sum(m * t for m, t in zip(mult, tr)) / sum(tr)))
+            for n, e in zip(g, each):
+                wants[n].append(e)
+    jobs = sorted(((n, F[f"m/{n}#v"], F[f"m/{n}#f"], F[f"m/{n}#a"], F[f"m/{n}#i"], T[base[n]], wants[n]) for n in names), key=lambda j: -len(j[1]))
+    with ProcessPoolExecutor(6, initializer=init) as ex:
+        res = list(ex.map(muscle_job, jobs))
+    order = {r["id"]: i for i, r in enumerate(M.rows())}; res.sort(key=lambda r: order[base[r[0]]])
+    print(f"[skin] {len(res)} muscles weighted in {time.time() - t0:.0f}s")
+    lines = {}
+    for name, _, line, length, th in res:
+        lines[name] = dict(line=line, thickness=round(th, 4))
+        if name.endswith("_left"):
+            lines[base[name] + "_right"] = dict(thickness=round(th, 4), line=[dict(p=[-q["p"][0]] + q["p"][1:], b=MIRROR[q["b"]].tolist(), w=q["w"]) for q in line])
+    json.dump(dict(bones=RIG, muscles=lines), open(C.p("lines.json"), "w"))
+
+    for li, (lod, (_, _, sk)) in enumerate(LODS.items()):
+        P = []
+        for name, lods, *_ in res:
+            r = T[base[name]]; p = dict(lods[li], name=name, kind=r["kind"], layer=r["layer"], group=r["group"], side="left" if r["paired"] else "center")
+            P.append(p)
+            if r["paired"]:
+                P.append(dict(flip(p), name=base[name] + "_right", side="right"))
+        S = skeleton(sk, L); bone = join(S, ("v", "n", "idx", "w", "rgb"))
+        sv = lambda ps: (np.vstack([p["v"] for p in ps]), np.vstack([p["f"] + o for p, o in zip(ps, np.r_[0, np.cumsum([len(p["v"]) for p in ps])[:-1]])]))
+        # light reaches a layer as if the layers above it were taken away
+        deep = [p for p in P if p["layer"] == "deep"]
+        scenes = {"superficial": sv(P + [bone]), "deep": sv(deep + [bone])}
+        half = [p for p in P if p["side"] != "right"]
+        for layer in ("superficial", "deep"):
+            ps = [p for p in half if p["layer"] == layer]; v, n = np.vstack([p["v"] for p in ps]), np.vstack([p["n"] for p in ps])
+            ao = occlusion(v, n, *scenes[layer], .09); i = 0
+            for p in ps:
+                p["ao"] = ao[i:i + len(p["v"])]; i += len(p["v"])
+        bao = occlusion(bone["v"], bone["n"], bone["v"], bone["f"], .07)
+        by = {p["name"]: p for p in half}
+        for p in P:
+            b = p["name"].rsplit("_", 1)[0] if p["side"] != "center" else p["name"]
+            ao = by[b + "_left" if p["side"] != "center" else b]["ao"]; t = p["tendon"][:, None]
+            p["rgb"] = (BELLY * jitter(b) * (1 - t) + TENDON * t) * (.30 + .70 * np.clip(ao, 0, 1) ** .9)[:, None]
+        n = len(bone["v"])
+        P.append(dict(bone, rgb=bone["rgb"] * (.32 + .68 * bao)[:, None], uv=np.zeros((n, 2)), belly=np.zeros(n), tendon=np.ones(n), name="skeleton", kind="skeleton",
+                      layer="skeleton", group="skeleton", side="center"))
+        J = join(P, ("v", "n", "uv", "rgb", "belly", "tendon", "idx", "w")); cnt = [len(p["v"]) for p in P]
+        np.savez(C.p(f"body_{lod}.npz"), V=J["v"].astype(np.float32), N=J["n"].astype(np.float32), F=J["f"].astype(np.uint32), uv=J["uv"].astype(np.float32), rgb=J["rgb"].astype(np.float32),
+                 belly=J["belly"].astype(np.float32), tendon=J["tendon"].astype(np.float32), idx=J["idx"], w=J["w"], piece=np.repeat(np.arange(len(P)), cnt).astype(np.int32), bones=np.array(RIG),
+                 names=np.array([p["name"] for p in P]), kinds=np.array([p["kind"] for p in P]), layers=np.array([p["layer"] for p in P]), groups=np.array([p["group"] for p in P]), sides=np.array([p["side"] for p in P]))
+        tri = lambda l: sum(len(p["f"]) for p in P if p["layer"] == l)
+        print(f"[skin] {lod}: {len(P)} meshes, {sum(cnt)} vertices, {tri('superficial')} + {tri('deep')} + {tri('skeleton')} triangles ({time.time() - t0:.0f}s)")
 
 
 if __name__ == "__main__":
